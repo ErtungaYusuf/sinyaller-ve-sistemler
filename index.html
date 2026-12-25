@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinyaller ve sistemler çalışma kitabı</title>
+<meta name="description" content="Sinyaller ve Sistemler dersi için Türkçe, etkileşimli çalışma kitabı: 15 ders, her çözüm adımının yanında nedeni, etkileşimli grafikler, formül kağıdı ve deneme sınavı.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20fill%3D'%23ffd21f'%2F%3E%3Cpath%20d%3D'M3%2016C7%202%2012%202%2016%2016S25%2030%2029%2016'%20fill%3D'none'%20stroke%3D'%231c39d8'%20stroke-width%3D'4'%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14130e);--ink:light-dark(#16140c,#f6f1de);--soft:light-dark(#5b5746,#bdb69c);--field:light-dark(#ffd21f,#3d3200);--fill:light-dark(#ffd21f,#8a7000);--blue:light-dark(#1c39d8,#9aabff);--onblue:light-dark(#fff,#14130e);--line:light-dark(#d9d5c5,#3b382b);--panel:light-dark(#fff,#1d1b14);--tint:light-dark(#fff6cc,#262108)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible Next","Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3{font-family:Archivo,"Arial Black",sans-serif;font-stretch:112%;line-height:1.08;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(27px,3.6vw,38px)}h3{font-size:19px;margin-top:1.6em}
+p,li{max-width:68ch}p{margin:0 0 1em}ol,ul{padding-left:1.3em;margin:0 0 1em}li{margin-bottom:.35em}
+.hero,.trap,.plan{background:var(--field)}
+.hero .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);display:flex;gap:4px;padding:6px max(5vw,16px)}
+.scroll{overflow-x:auto;scrollbar-width:thin}.scroll a{flex:none}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;min-height:44px;font-size:15px}nav a:hover{text-decoration:underline}nav a.ok{background:var(--blue);color:var(--onblue)}
+.lesson{border-bottom:2px solid var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);align-items:start}
+.src{color:var(--soft);font-size:15px;margin:-.4em 0 1.2em}
+.lab{background:var(--panel);color:var(--ink);border:2px solid var(--ink);padding:16px}
+.lab h3{margin-top:0}.lab svg{display:block;width:100%;height:170px}.lab .say{font-weight:700;margin:.6em 0;min-height:3.2em}
+.cap{font-size:15px;color:var(--soft);margin:.4em 0 0}
+.trap{padding:14px 18px;margin:1.2em 0}.trap>b:first-child{display:block}
+label{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;min-height:44px;font-size:16px}
+label output{font-weight:700;text-align:right}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+input[type=text],select{font:inherit;font-size:16px;min-height:44px;width:100%;padding:6px 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
+label.w{grid-template-columns:7.5em minmax(0,1fr)}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0;text-align:left}
+button:hover{background:var(--tint)}button[aria-pressed=true],button.go{background:var(--blue);color:var(--onblue);border-color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:.6em 0}
+details{border-top:1px solid var(--line);padding:4px 0}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:10px 0;min-height:44px}details>div{padding:4px 0 12px 18px;overflow-x:auto;overflow-y:hidden}
+.q{border-top:1px solid var(--line);padding:14px 0}.q p{margin:0 0 .5em}.q button.yes{background:var(--blue);color:var(--onblue);border-color:var(--blue)}.q button.no{text-decoration:line-through;color:var(--soft);border-style:dashed}
+.q .why{display:none;margin-top:.6em}.q.done .why{display:block}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{border-bottom:2px solid var(--ink)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.7em 0}.katex{font-size:1.08em}
+.num td{text-align:center;padding:7px 10px}.num tr:last-child td{font-weight:700;border-top:2px solid var(--ink)}
+nav{scrollbar-width:thin}.goal{font-size:19px;font-weight:700;max-width:58ch;margin-bottom:1.5em}
+.two+.two,.st+.two,details+.two{margin-top:32px}.two>div>h3:first-child{margin-top:0}
+.st{list-style:none;padding:0;margin:0 0 1.5em;counter-reset:s;border-bottom:1px solid var(--line)}
+.st>li{counter-increment:s;display:grid;grid-template-columns:1.8em minmax(0,1fr);max-width:none;margin:0;padding:11px 0;border-top:1px solid var(--line)}
+.st>li::before{content:counter(s);font-weight:700;color:var(--blue)}
+.st .b{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:4px 32px}
+.st .b>div,.ans>div{overflow-x:auto;overflow-y:hidden;padding:4px 0}.st .b>p{margin:0;color:var(--soft);font-size:16px;line-height:1.55}
+.st>li.ans{grid-template-columns:auto minmax(0,1fr);gap:0 14px;background:var(--tint);padding:11px 14px}.st>li.ans::before{content:"Sonuç"}
+.st>li[hidden],.row[hidden]{display:none}
+details>.st{margin:0 0 12px}details>.row{margin:0 0 18px}.plan .st{background:var(--bg);padding:0 14px}.plan .st>li.ans{margin:0 -14px}
+button.g{display:block;margin-top:8px;padding:6px 12px;font-size:15px}
+.dia{display:block;width:100%;max-width:520px;height:auto;margin:8px 0 16px}.dia path,.dia circle,.dia rect{fill:none;stroke:var(--ink);stroke-width:2}.dia text{fill:var(--ink);font-size:16px}
+.alf svg{display:block;width:132px;height:88px}.alf td:nth-child(2){padding-right:8px}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.quad label.w{grid-template-columns:2.8em minmax(0,1fr)}
+@media(min-width:801px){.two>.stick{position:sticky;top:76px;max-height:calc(100vh - 88px);overflow-y:auto}}
+@media(max-width:800px){.two>.stick{order:-1}}@media(max-width:480px){.katex-display>.katex{font-size:1em}}
+@media(max-width:800px){.hero .in,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:15px}label{grid-template-columns:6em minmax(0,1fr) 3.2em}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--ink)"/></marker></defs></svg>
+<header class="band hero"><div class="in"><div>
+<h1>Sinyaller ve sistemler çalışma kitabı</h1>
+<p>Sinyaller ve Sistemler dersinin 147 sayfalık notunu sıfırdan öğretir. Her çözüm adım adımdır: önce <b>ne</b> yaptığımız, yanında o adımı <b>neden</b> attığımız yazar.</p>
+<p>İlk grafik dersin kalbi: <b>konvolüsyon</b>. Kaydır, örtüşen alan her an çıkışın değerini versin. Şimdi anlamaman normal, 8. derste bu grafiği adım adım çözeceksin.</p>
+<p id="prog"></p></div>
+<div class="lab" id="convlab"><label class="w" for="cp">Örnek<select id="cp"></select></label><svg id="c1" role="img" aria-label="Kayan sinyal ve sabit sinyal"></svg><svg id="c2" role="img" aria-label="Konvolüsyon sonucu"></svg><label for="ct">t anı<input type="range" id="ct" min="-4" max="5" step="0.05" value="0.8"><output id="cto"></output></label><div class="row"><button class="go" id="cplay">Oynat</button></div><p class="say" id="csay" aria-live="polite"></p></div></div></header>
+
+<nav class="scroll" id="nav" aria-label="Dersler"></nav>
+
+<section class="band" id="plan"><div class="in two"><div><h2>Nasıl çalışmalı</h2>
+<ol><li>Anlatımı oku, grafiği elinle oynat. Bir adımın sonucunu, nedenini okumadan <b>önce</b> tahmin etmeye çalış.</li><li>Kısa testi çöz. Yanlış yaparsan açıklamayı oku.</li><li>Alıştırmayı <b>kâğıtta</b> çöz. Takılırsan çözümü aç, yalnızca bir sonraki adımı gör, sonra kâğıda dön. Çözümü okumak çözmek değildir.</li><li>"Bitirdim"e ancak kâğıtta doğru yaptıysan bas.</li></ol>
+<p>Slaytlardaki bütün ödevlerin çözümü alıştırmalarda var. Bu çözümler hocanın değil, bu kitabın çözümleridir.</p></div>
+<div><h3>Sekiz oturumluk plan</h3><table><tr><th>Oturum</th><th>Ders</th><th>Hedef</th></tr>
+<tr><td>1</td><td>0, 1, 2</td><td>Euler'i kullanmak, periyot bulmak</td></tr><tr><td>2</td><td>3, 4</td><td>Enerji, güç, çift ve tek</td></tr><tr><td>3</td><td>5, 6</td><td>x(at+b) çizmek</td></tr><tr><td>4</td><td>7</td><td>Sistem oyununda 16 sistem</td></tr><tr><td>5</td><td>8, 9</td><td>Grafik konvolüsyon</td></tr><tr><td>6</td><td>10, 11</td><td>Ayrık konvolüsyon, fark denklemi</td></tr><tr><td>7</td><td>12, 13</td><td>Tablo ve özelliklerle Fourier</td></tr><tr><td>8</td><td>14, sınav</td><td>Denemeyi süre tutarak çözmek</td></tr></table></div></div></section>
+
+<main>
+<section class="band lesson" id="d0" data-t="Ön matematik"><div class="in"><h2>Ders 0. Önce beş araç</h2><p class="src">Slaytlar bunları bildiğini varsayıyor</p><p class="goal">Sonraki bütün çözümler bu beş araca dayanır. Bir adımı anlamazsan buraya dön.</p>
+<div class="two"><div>
+<h3>Araç 1: karmaşık sayı ve Euler</h3>
+<p>\(j\), karesi −1 olan sayıdır. \(z=a+jb\) sayısını düzlemde bir nokta gibi düşün: a kadar sağda, b kadar yukarıda.</p>
+<ul><li><b>Büyüklük</b> \(|z|=\sqrt{a^2+b^2}\): noktanın merkeze uzaklığı. Pisagor'dan gelir.</li><li><b>Faz</b> \(\varphi\): merkezden noktaya çizilen okun sağ eksenle yaptığı açı. \(a&gt;0\) iken \(\varphi=\arctan\frac ba\).</li></ul>
+<p>Euler formülü, yarıçapı 1 olan çemberde θ açısındaki noktayı verir. Noktanın yatay konumu cos, düşey konumu sin'dir:</p>
+<p>$$e^{j\theta}=\cos\theta+j\sin\theta$$</p>
+<p>Bundan çıkan üç sonucu sürekli kullanacaksın:</p>
+<ul><li>\(|e^{j\theta}|=1\). Açı ne olursa olsun nokta çemberin üzerindedir.</li><li>\(e^{j2\pi k}=1\), k tamsayı. Tam tur atan nokta başladığı yere döner.</li><li>\(\frac1j=-j\). Payı ve paydayı j ile çarp: \(\frac j{j^2}=\frac j{-1}\).</li></ul>
+</div><div>
+<div class="lab"><h3>Euler çemberi</h3><svg id="u0" style="height:300px" role="img" aria-label="Birim çember üzerinde dönen nokta, yatay izdüşümü cos, düşey izdüşümü sin"></svg><label for="ua">θ (derece)<input type="range" id="ua" min="0" max="360" step="5" value="50"><output id="uao"></output></label><p class="say" id="usay"></p></div>
+<div class="q" data-k="n0a" data-a="1"><p>\(|e^{j7}|\) kaçtır?</p><div class="row"><button>7</button><button>1</button><button>\(e^7\)</button></div><p class="why">Üste j girince nokta çemberin üzerinde döner, merkeze uzaklığı hep 1'dir. 7 yalnızca açıdır.</p></div>
+</div></div>
+<h3>Adım adım: cos ve sin'i üstellerle yazmak (s.7)</h3>
+<ol class="st">
+<li><div class="b"><div>\(e^{j\theta}=\cos\theta+j\sin\theta\)</div><p>Euler formülünün kendisi.</p></div></li>
+<li><div class="b"><div>\(e^{-j\theta}=\cos\theta-j\sin\theta\)</div><p>θ yerine −θ yazdık. \(\cos(-\theta)=\cos\theta\), ama \(\sin(-\theta)=-\sin\theta\).</p></div></li>
+<li><div class="b"><div>Topla: \(e^{j\theta}+e^{-j\theta}=2\cos\theta\)</div><p>Birinde \(+j\sin\theta\), öbüründe \(-j\sin\theta\) var, birbirini götürür.</p></div></li>
+<li><div class="b"><div>Çıkar: \(e^{j\theta}-e^{-j\theta}=2j\sin\theta\)</div><p>Bu kez cos'lar gider, sin'ler iki katına çıkar.</p></div></li>
+<li class="ans"><div>\(\cos\theta=\frac{e^{j\theta}+e^{-j\theta}}2,\qquad\sin\theta=\frac{e^{j\theta}-e^{-j\theta}}{2j}\)</div></li>
+</ol>
+<h3>Araç 2: üstelin integrali</h3>
+<p>$$\int e^{ct}dt=\frac{e^{ct}}c$$</p>
+<p>Neden doğru? Sağ tarafın türevini al: \(\frac{c\,e^{ct}}c=e^{ct}\), başladığın yere döndün. c karmaşık bir sayı olsa da aynısı geçerlidir. Fourier dönüşümü baştan sona bu integraldir.</p>
+<h3>Adım adım: \(\int_0^\infty e^{-3t}dt\)</h3>
+<ol class="st">
+<li><div class="b"><div>\(\left[\frac{e^{-3t}}{-3}\right]_0^\infty\)</div><p>Burada \(c=-3\).</p></div></li>
+<li><div class="b"><div>Üst sınır: \(\frac{e^{-\infty}}{-3}=0\)</div><p>Üssü eksi olan üstel söner. Üs artı olsaydı sonsuza gider, integral sonuç vermezdi.</p></div></li>
+<li><div class="b"><div>Alt sınır: \(\frac{e^0}{-3}=-\frac13\)</div><p>Her sayının 0. kuvveti 1'dir.</p></div></li>
+<li><div class="b"><div>\(0-\left(-\frac13\right)=\frac13\)</div><p>Üst sınır eksi alt sınır. İki eksi artı yapar. En sık işaret hatası buradadır.</p></div></li>
+<li class="ans"><div>Genel hali: \(\int_0^\infty e^{-at}dt=\frac1a\), yalnızca \(a&gt;0\) ise.</div></li>
+</ol>
+<div class="q" data-k="n0b" data-a="2"><p>\(\int_0^\infty e^{-5t}dt\) kaçtır?</p><div class="row"><button>5</button><button>\(-\frac15\)</button><button>\(\frac15\)</button></div><p class="why">\(0-\left(-\frac15\right)=\frac15\). Pozitif bir fonksiyonun alanı eksi çıkamaz. Eksi bulursan işaret hatası yapmışsındır.</p></div>
+<h3>Araç 3: kısmi integral</h3>
+<p>İki farklı türden fonksiyon çarpılıyorsa (t ile üstel, t ile sin) kullanılır: \(\int u\,dv=uv-\int v\,du\).</p>
+<h3>Adım adım: \(\int_0^\infty te^{-t}dt\)</h3>
+<ol class="st">
+<li><div class="b"><div>\(u=t,\quad dv=e^{-t}dt\)</div><p>u olarak türevi <b>basitleşeni</b> seç. t'nin türevi 1'dir, böylece çarpım kaybolur.</p></div></li>
+<li><div class="b"><div>\(du=dt,\quad v=-e^{-t}\)</div><p>u'nun türevini, dv'nin integralini aldık.</p></div></li>
+<li><div class="b"><div>\(\left[-te^{-t}\right]_0^\infty+\int_0^\infty e^{-t}dt\)</div><p>Formüle koyduk. Formüldeki eksi ile v'nin eksisi çarpıldı, integralin önü artı oldu.</p></div></li>
+<li><div class="b"><div>Köşeli parantez 0</div><p>\(t=0\)'da t sıfırdır. Sonsuzda üstel, t'nin büyümesinden çok daha hızlı söner.</p></div></li>
+<li><div class="b"><div>Kalan integral 1</div><p>Araç 2, \(a=1\).</p></div></li>
+<li class="ans"><div>\(\int_0^\infty te^{-t}dt=1\)</div></li>
+</ol>
+<h3>Araç 4: geometrik toplam</h3>
+<p>Her terimi bir öncekinin aynı katı olan toplamdır. Ayrık enerji, ayrık konvolüsyon ve kararlılık soruları hep buraya çıkar.</p>
+<h3>Adım adım: formül nereden geliyor (s.17)</h3>
+<ol class="st">
+<li><div class="b"><div>\(S=1+\alpha+\alpha^2+\dots+\alpha^{N-1}\)</div><p>Tam N terim var, çünkü üs 0'dan başlıyor.</p></div></li>
+<li><div class="b"><div>\(\alpha S=\alpha+\alpha^2+\dots+\alpha^N\)</div><p>Her terimi α ile çarptık. Liste bir adım kaydı.</p></div></li>
+<li><div class="b"><div>\(S-\alpha S=1-\alpha^N\)</div><p>Ortadaki bütün terimler iki satırda da var, birbirini götürür. Yalnızca en baştaki ve en sondaki kalır.</p></div></li>
+<li><div class="b"><div>\(S=\frac{1-\alpha^N}{1-\alpha}\)</div><p>Sol taraf \((1-\alpha)S\). Böldük. \(\alpha=1\) ise bölünemez, o zaman toplam düpedüz N'dir.</p></div></li>
+<li><div class="b"><div>\(|\alpha|&lt;1\) ve sonsuz terim varsa \(S=\frac1{1-\alpha}\)</div><p>1'den küçük sayının kuvvetleri 0'a gider: \(\alpha^N\to0\).</p></div></li>
+<li class="ans"><div>Formüldeki üs her zaman <b>terim sayısıdır</b>. k=0'dan n'e kadar n+1 terim vardır, o zaman üs n+1 olur.</div></li>
+</ol>
+<h3>Araç 5: kısmi kesirler</h3>
+<p>Çarpım halindeki bir paydayı, tablodan tersini bildiğin basit kesirlere ayırır. 14. dersin yarısı budur.</p>
+<h3>Adım adım: \(\frac{s+5}{(s+1)(s+3)}\)</h3>
+<ol class="st">
+<li><div class="b"><div>\(\frac{s+5}{(s+1)(s+3)}=\frac A{s+1}+\frac B{s+3}\)</div><p>Paydadaki her çarpana bir kesir. A ve B sayılarını arıyoruz.</p></div></li>
+<li><div class="b"><div>A için \((s+1)\)'i elinle kapat, kalana \(s=-1\) koy: \(A=\frac{-1+5}{-1+3}=2\)</div><p>İki tarafı \((s+1)\) ile çarpıp \(s=-1\) koymakla aynıdır. B'li terim 0 ile çarpıldığı için kaybolur.</p></div></li>
+<li><div class="b"><div>B için \((s+3)\)'ü kapat, \(s=-3\) koy: \(B=\frac{-3+5}{-3+1}=-1\)</div><p>Aynı numara, bu kez A'lı terim kaybolur.</p></div></li>
+<li><div class="b"><div>Kontrol, \(s=0\): solda \(\frac53\), sağda \(2-\frac13=\frac53\)</div><p>Kolay bir s koy. İki taraf eşitse çözüm doğrudur.</p></div></li>
+<li class="ans"><div>\(\frac2{s+1}-\frac1{s+3}\)</div></li>
+</ol>
+</div></section>
+<section class="band lesson" id="d1" data-t="Sinyal türleri"><div class="in"><h2>Ders 1. Sinyal ve sistem nedir</h2><p class="src">Slayt 1–5</p><p class="goal">Bir sinyalin analog mu, ayrık mı, sayısal mı olduğunu söyleyecek ve dizi gösterimini okuyacaksın.</p>
+<div class="two"><div>
+<p><b>Sinyal</b> bilgi taşıyan bir fonksiyondur: mikrofondaki gerilim, odanın sıcaklığı. <b>Sistem</b>, bir sinyali alıp başka bir sinyal üreten şeydir. Giriş hep x, çıkış hep y'dir: \(x(t)\to\boxed{\text{Sistem}}\to y(t)\).</p>
+<p>Bir sinyale iki <b>ayrı</b> soru sor:</p>
+<table><tr><th>Soru</th><th>Sürekli</th><th>Ayrık</th></tr><tr><td>Zaman her an var mı?</td><td>\(x(t)\)</td><td>\(x[n]\), n tamsayı</td></tr><tr><td>Genlik her değeri alır mı?</td><td>evet</td><td>belli basamaklar</td></tr></table>
+<p style="margin-top:1em">İkisi de sürekliyse <b>analog</b>, ikisi de ayrıksa <b>sayısal</b> denir. Zamanı ayrık, genliği sürekli olan ise yalnızca <b>ayrık zamanlıdır</b>.</p>
+</div><div>
+<div class="q" data-k="0" data-a="1"><p>Saat başı ölçülen ve virgülden sonrası sonsuz hassas yazılan sıcaklık nedir?</p><div class="row"><button>Analog</button><button>Ayrık zamanlı ama sayısal değil</button><button>Sayısal</button></div><p class="why">Zaman ayrık, genlik sürekli. Sayısal olması için genlik de yuvarlanmalı.</p></div>
+<div class="q" data-k="1" data-a="2"><p>\(\{3,\underset{\uparrow}{5},7\}\) dizisinde \(x[1]\) kaçtır?</p><div class="row"><button>3</button><button>5</button><button>7</button></div><p class="why">Ok 5'in altında, yani x[0]=5. Bir sağı x[1]=7.</p></div>
+</div></div>
+<h3>Adım adım: sıcaklık nasıl sayısal olur (s.4–5)</h3>
+<ol class="st">
+<li><div class="b"><div>Termometrenin gösterdiği sıcaklık her an var ve her değeri alabilir</div><p>Zaman da genlik de sürekli: analog.</p></div></li>
+<li><div class="b"><div>Saat başı oku: \(20.37,\;20.81,\;21.26\)</div><p>Buna <b>örnekleme</b> denir. Artık yalnızca n=0, 1, 2 anlarında değer var. Zaman ayrık oldu, genlik hâlâ sürekli.</p></div></li>
+<li><div class="b"><div>Tam sayıya yuvarla: \(20,\;21,\;21\)</div><p>Genlik de belli basamaklara oturdu: sayısal. Slayt 5'teki şekilde basamaklar −1, 0 ve 1.</p></div></li>
+</ol>
+<h3>Adım adım: \(\{1,2,2,\underset{\uparrow}{1},0,1,0,2\}\) dizisini okumak (s.4)</h3>
+<ol class="st">
+<li><div class="b"><div>Oku bul: \(x[0]=1\)</div><p>Ok her zaman n=0'ın yerini gösterir.</p></div></li>
+<li><div class="b"><div>Sağa say: \(x[1]=0,\;x[2]=1,\;x[3]=0,\;x[4]=2\)</div><p>Sağa her adım n'yi 1 artırır.</p></div></li>
+<li><div class="b"><div>Sola say: \(x[-1]=2,\;x[-2]=2,\;x[-3]=1\)</div><p>Sola her adım n'yi 1 azaltır.</p></div></li>
+<li><div class="b"><div>Listede olmayan her yer 0: \(x[5]=0,\;x[-4]=0\)</div><p>Bu bir anlaşmadır, yazılmayan değer sıfır sayılır.</p></div></li>
+<li class="ans"><div>Formül de liste de aynı sinyali anlatabilir: \(x[n]=(\frac12)^n,\;n\ge0\) ile \(\{1,\frac12,\frac14,\dots\}\) aynı şeydir.</div></li>
+</ol>
+</div></section>
+<section class="band lesson" id="d2" data-t="Periyot"><div class="in"><h2>Ders 2. Periyodik mi, periyodu kaç</h2><p class="src">Slayt 6–15</p><p class="goal">Tek dalganın, toplamların ve ayrık sinyallerin temel periyodunu bulacaksın.</p>
+<p>Sinyali T kadar kaydırınca tıpatıp aynısı çıkıyorsa sinyal periyodiktir: her t için \(x(t+T)=x(t)\). 2T ve 3T de aynı işi görür. En küçük pozitif T'ye <b>temel periyot</b> denir.</p>
+<p>f saniyedeki tur sayısıdır (Hz), ω saniyede taranan açıdır (rad/s). Bir tur \(2\pi\) radyan olduğundan \(\omega=2\pi f\) ve \(T=\frac1f=\frac{2\pi}\omega\).</p>
+<h3>Adım adım: \(A\sin(\omega t+\theta)\) için T nereden geliyor (s.9)</h3>
+<ol class="st">
+<li><div class="b"><div>\(A\sin(\omega(t+T)+\theta)\)</div><p>Tanımı deniyoruz: t yerine \(t+T\) yaz.</p></div></li>
+<li><div class="b"><div>\(=A\sin(\omega t+\theta+\omega T)\)</div><p>Parantezi açtık. Eskisine göre fazladan gelen tek şey \(\omega T\).</p></div></li>
+<li><div class="b"><div>\(\omega T=2\pi\) olmalı</div><p>sin'in içine \(2\pi\) eklemek tam bir turdur, değeri değiştirmez. En küçük tam tur budur.</p></div></li>
+<li><div class="b"><div>\(T=\frac{2\pi}\omega\)</div><p>İki tarafı ω'ya böldük.</p></div></li>
+<li class="ans"><div>A ve θ hesaba hiç girmedi. Periyot için yalnızca t'nin katsayısına bak.</div></li>
+</ol>
+<details><summary>Dört sinyal: \(e^{\sin t}\), \(te^{\sin t}\), \(je^{j5t}\), \(2\cos(10\pi t+\frac\pi6)\) (s.8)</summary>
+<ol class="st">
+<li><div class="b"><div>\(e^{\sin t}\): \(T=2\pi\)</div><p>t yalnızca sin'in içinde. sin t eski değerine dönünce \(e^{\sin t}\) de döner.</p></div></li>
+<li><div class="b"><div>\(te^{\sin t}\): periyodik değil</div><p>Baştaki t durmadan büyür, sinyal eski değerine dönemez.</p></div></li>
+<li><div class="b"><div>\(je^{j5t}\): \(T=\frac{2\pi}5\)</div><p>t'nin katsayısı 5. Baştaki j sabit bir çarpandır, periyoda karışmaz.</p></div></li>
+<li><div class="b"><div>\(2\cos(10\pi t+\frac\pi6)\): \(T=\frac{2\pi}{10\pi}=\frac15\)</div><p>\(\omega=10\pi\), π'ler sadeleşir. Slaytta \(\omega/T\) yazılmış, doğrusu \(2\pi/T\).</p></div></li>
+</ol>
+</details>
+<details><summary>\(e^{j\omega_0t}\) periyodik mi? (s.9, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(e^{j\omega_0(t+T)}=e^{j\omega_0t}\cdot e^{j\omega_0T}\)</div><p>Üsteki toplama, çarpma olarak ayrılır.</p></div></li>
+<li><div class="b"><div>\(e^{j\omega_0T}=1\) olmalı</div><p>Ancak o zaman ilk sinyale geri döneriz.</p></div></li>
+<li><div class="b"><div>\(|\omega_0|T=2\pi\)</div><p>Çember üzerinde bir tam tur (Ders 0).</p></div></li>
+<li class="ans"><div>\(T=\frac{2\pi}{|\omega_0|}\). ω₀ eksi olabilir ama periyot olamaz, mutlak değer bunun için.</div></li>
+</ol>
+</details>
+<div class="two"><div>
+<h3>Toplamın periyodu</h3>
+<p>Biri 2, öbürü 3 saniyede bir yanan iki lamba düşün. Birlikte yandıktan sonra yeniden birlikte yanmaları 6 saniye sürer. Çünkü 6, hem 2'nin hem 3'ün tam katıdır. Toplam sinyalde de aynı şeyi ararız: iki periyodun da <b>tam kat</b> sığdığı en kısa süre.</p>
+<h3>Kural nereden geliyor (s.10)</h3>
+<ol class="st">
+<li><div class="b"><div>\(T=mT_1=kT_2\)</div><p>T süresince birinci dalga m, ikinci dalga k <b>tam</b> tur atmalı. Biri yarım kalırsa toplam başa dönmez.</p></div></li>
+<li><div class="b"><div>\(\frac{T_1}{T_2}=\frac km\)</div><p>Aynı eşitliği böldük. Sağ taraf iki tamsayının oranı, yani <b>rasyonel</b>.</p></div></li>
+<li><div class="b"><div>Oran rasyonel değilse toplam periyodik değildir</div><p>Uygun m ve k yok demektir. İçinde π kalan oran rasyonel değildir.</p></div></li>
+<li><div class="b"><div>\(\frac km\) en sade haldeyse \(T=mT_1\)</div><p>Paydadaki sayı \(T_1\)'i çarpar. Sadeleştirmezsen temel periyodun bir katını bulursun.</p></div></li>
+</ol>
+</div><div>
+<div class="lab"><h3>İki dalgayı topla</h3><svg id="p1" role="img" aria-label="İki sinüzoidin toplamı"></svg><label for="pa">T₁<input type="range" id="pa" min="2" max="8" value="6"><output id="pao"></output></label><label for="pb">T₂<input type="range" id="pb" min="2" max="8" value="4"><output id="pbo"></output></label><p class="say" id="psay"></p></div>
+<div class="q" data-k="2" data-a="0"><p>\(\cos(3.5t)+3\sin(5\pi t)\) periyodik mi?</p><div class="row"><button>Hayır</button><button>Evet, 12π</button><button>Evet, 2π</button></div><p class="why">\(\frac{T_1}{T_2}=\frac{\omega_2}{\omega_1}=\frac{5\pi}{3.5}\). İçinde π kaldı, irrasyonel. Ortak kat yok.</p></div>
+</div></div>
+<h3>Adım adım: \(2\cos(10t+1)-2\sin(4t-1)\) (s.11)</h3>
+<ol class="st">
+<li><div class="b"><div>\(\omega_1=10,\;\omega_2=4\)</div><p>t'nin katsayılarını al. Öndeki 2'ler ve içerideki +1, −1 periyodu etkilemez.</p></div></li>
+<li><div class="b"><div>\(T_1=\frac{2\pi}{10}=\frac\pi5,\quad T_2=\frac{2\pi}4=\frac\pi2\)</div><p>Her terime tek başına \(T=2\pi/\omega\) uygula.</p></div></li>
+<li><div class="b"><div>\(\frac{T_1}{T_2}=\frac\pi5\cdot\frac2\pi=\frac25\)</div><p>Kesre bölmek ters çevirip çarpmaktır. π sadeleşti, oran rasyonel: periyodik.</p></div></li>
+<li><div class="b"><div>\(T=5T_1=5\cdot\frac\pi5=\pi\)</div><p>Payda 5, \(T_1\)'i çarpar. Kontrol: \(2T_2=2\cdot\frac\pi2=\pi\), aynı.</p></div></li>
+<li class="ans"><div>\(T=\pi\). Bu sürede birinci dalga 5, ikincisi 2 tam tur atar.</div></li>
+</ol>
+<h3>Üç terim: \(\cos2t+\cos3t+\cos5t\) (s.12)</h3>
+<ol class="st">
+<li><div class="b"><div>\(T_1=\pi,\;T_2=\frac{2\pi}3,\;T_3=\frac{2\pi}5\)</div><p>Her terim için \(2\pi/\omega\).</p></div></li>
+<li><div class="b"><div>\(\frac{T_1}{T_2}=\frac32,\quad\frac{T_1}{T_3}=\frac52\)</div><p>Birini referans seç ve hep üste yaz. Slayt da \(T_1\)'i seçiyor. İkisi de rasyonel.</p></div></li>
+<li><div class="b"><div>Paydalar 2 ve 2, EKOK'ları 2</div><p>\(T_1\)'i öyle bir tamsayıyla çarpmalıyız ki bütün oranlar tamsayıya dönsün.</p></div></li>
+<li><div class="b"><div>\(T=2T_1=2\pi\)</div><p>Bu sürede dalgalar 2, 3 ve 5 tam tur atar.</p></div></li>
+<li class="ans"><div>\(T=2\pi\)</div></li>
+</ol>
+<p><b>Hızlı kontrol (slaytta yok):</b> frekansların en büyük ortak böleni \(\omega_0\) ise \(T=\frac{2\pi}{\omega_0}\). s.11 için EBOB(10, 4) = 2 ve \(T=\pi\). s.12 için EBOB(2, 3, 5) = 1 ve \(T=2\pi\).</p>
+<details><summary>\(\cos3.5t+\sin2t+2\cos\frac{7t}6\). Buna \(3\sin5\pi t\) eklenirse ne olur? (s.13)</summary>
+<ol class="st">
+<li><div class="b"><div>\(T_1=\frac{2\pi}{3.5}=\frac{4\pi}7,\;T_2=\pi,\;T_3=2\pi\cdot\frac67=\frac{12\pi}7\)</div><p>Üçüncüde \(\omega=\frac76\). Kesre bölmek ters çevirip çarpmaktır.</p></div></li>
+<li><div class="b"><div>\(\frac{T_1}{T_2}=\frac47,\quad\frac{T_1}{T_3}=\frac{4\pi}7\cdot\frac7{12\pi}=\frac13\)</div><p>\(T_1\)'i üstte tuttuk ve sadeleştirdik.</p></div></li>
+<li><div class="b"><div>EKOK(7, 3) = 21</div><p>İki paydayı da yok eden en küçük sayı.</p></div></li>
+<li><div class="b"><div>\(T=21\cdot\frac{4\pi}7=12\pi\)</div><p>Kontrol: \(12\pi\) içinde ikinci dalga 12, üçüncü dalga 7 tam tur atar.</p></div></li>
+<li><div class="b"><div>\(3\sin5\pi t\) için \(T_4=\frac25\) ve \(\frac{T_1}{T_4}=\frac{10\pi}7\)</div><p>İçinde π kaldı, irrasyonel. Tek bir uyumsuz terim bütün toplamı bozar.</p></div></li>
+<li class="ans"><div>Üç terimle \(T=12\pi\). Dördüncü eklenince periyodik değil.</div></li>
+</ol>
+</details>
+<details><summary>\(\cos\frac\pi3t+\sin\frac\pi4t\) (s.14, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(T_1=\frac{2\pi}{\pi/3}=6,\quad T_2=\frac{2\pi}{\pi/4}=8\)</div><p>ω'ların içinde π olduğu için π'ler baştan sadeleşti.</p></div></li>
+<li><div class="b"><div>\(\frac{T_1}{T_2}=\frac68=\frac34\)</div><p>Mutlaka sadeleştir. 6/8 ile devam edersen 48 bulursun, o temel periyot değildir.</p></div></li>
+<li><div class="b"><div>\(T=4T_1=24\)</div><p>Kontrol: \(3T_2=24\).</p></div></li>
+<li class="ans"><div>\(T=24\)</div></li>
+</ol>
+</details>
+<h3>Ayrık zamanda bir şart daha: N tamsayı</h3>
+<p>\(x[n]\) yalnızca tamsayı n'lerde var. Bu yüzden periyot da tamsayı olmak zorunda.</p>
+<h3>Adım adım: ayrıkta kural</h3>
+<ol class="st">
+<li><div class="b"><div>\(\cos(\omega(n+N))=\cos(\omega n+\omega N)\)</div><p>Süreklideki işin aynısı, t yerine n.</p></div></li>
+<li><div class="b"><div>\(\omega N=2\pi k\)</div><p>k, atılan tur sayısı. Tek turda N tamsayı çıkmayabilir, o yüzden <b>birkaç</b> tur atmasına izin veriyoruz.</p></div></li>
+<li><div class="b"><div>\(\frac\omega{2\pi}=\frac kN\)</div><p>Kesri sadeleştir. Rasyonelse <b>payda N'dir</b>. Rasyonel değilse sinyal periyodik değildir.</p></div></li>
+<li class="ans"><div>\(\cos(3t)\) periyodiktir ama \(\cos(3n)\) değildir, çünkü \(\frac3{2\pi}\) irrasyoneldir.</div></li>
+</ol>
+<div class="q" data-k="n2" data-a="1"><p>\(\cos\frac{6\pi n}7\) için N kaçtır?</p><div class="row"><button>7/3</button><button>7</button><button>14</button></div><p class="why">\(\frac\omega{2\pi}=\frac37\), payda 7. Sinyal 3 tur atıp 7. örnekte başa döner. 7/3 tamsayı olmadığı için olamaz.</p></div>
+<details><summary>\(\cos\frac{\pi n}8\) (s.10, ödev) ve \(\cos\frac{\pi n}6\) (s.43)</summary>
+<ol class="st">
+<li><div class="b"><div>\(\frac{\pi/8}{2\pi}=\frac1{16}\), \(N=16\)</div><p>π'ler sadeleşti, rasyonel. Payda N'dir.</p></div></li>
+<li><div class="b"><div>\(\frac{\pi/6}{2\pi}=\frac1{12}\), \(N=12\)</div><p>Aynı yol.</p></div></li>
+</ol>
+</details>
+<details><summary>\(e^{j2\pi n/3}+e^{j3\pi n/4}\) (s.15, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>Birinci: \(\frac{2\pi/3}{2\pi}=\frac13\), \(N_1=3\)</div><p>Üstelde de n'nin katsayısı (j hariç) ω'dır.</p></div></li>
+<li><div class="b"><div>İkinci: \(\frac{3\pi/4}{2\pi}=\frac38\), \(N_2=8\)</div><p>3 tur atıp 8. örnekte başa döner.</p></div></li>
+<li><div class="b"><div>EKOK(3, 8) = 24</div><p>Ayrıkta periyotlar zaten tamsayı, doğrudan EKOK alınır.</p></div></li>
+<li class="ans"><div>\(N=24\)</div></li>
+</ol>
+</details>
+<details><summary>\(\cos^2\frac{\pi n}8\) (s.14)</summary>
+<ol class="st">
+<li><div class="b"><div>\(\cos^2\theta=\frac12(1+\cos2\theta)\)</div><p>Karesi alınmış cos'a \(2\pi/\omega\) doğrudan uygulanmaz. Önce kareyi aç.</p></div></li>
+<li><div class="b"><div>\(=\frac12+\frac12\cos\frac{\pi n}4\)</div><p>\(\theta=\frac{\pi n}8\) olduğundan \(2\theta=\frac{\pi n}4\).</p></div></li>
+<li><div class="b"><div>\(\frac{\pi/4}{2\pi}=\frac18\)</div><p>Sabit ½ periyodu etkilemez, yalnızca cos'a bak.</p></div></li>
+<li class="ans"><div>\(N=8\). Karesiz hali 16 idi. Kare almak alttaki tepeleri yukarı çevirir, desen iki kat sık tekrarlar.</div></li>
+</ol>
+</details>
+<details><summary>Slayt 9'daki çubuk grafik</summary>
+<ol class="st">
+<li><div class="b"><div>Deseni say: sıfır, kısa, orta, uzun, sonra yine sıfır</div><p>Ayrık grafikte periyot, desen başa dönene kadar geçen <b>çubuk sayısıdır</b>.</p></div></li>
+<li><div class="b"><div>Çubuk sayısına göre \(N=4,\;\omega=\frac{2\pi}4=\frac\pi2\)</div><p>Dört çubukta bir tekrar.</p></div></li>
+<li><div class="b"><div>Slayt ise \(N=2,\;\omega=\pi\) yazıyor</div><p>Eksende 0 ile 2 arasında dört aralık var, yani etiketler çubukları yarımşar sayıyor. Ayrık sinyalde n yarım olamaz, şekil kendi içinde tutarsız.</p></div></li>
+<li class="ans"><div>Yöntemi öğren: desendeki çubukları say. Hangisini kabul ettiğini hocana sor.</div></li>
+</ol>
+</details>
+</div></section>
+<section class="band lesson" id="d3" data-t="Enerji ve güç"><div class="in"><h2>Ders 3. Enerji sinyali mi, güç sinyali mi</h2><p class="src">Slayt 16–21</p><p class="goal">Bir sinyalin enerjisini ya da gücünü hesaplayıp türünü söyleyeceksin.</p>
+<div class="two"><div>
+<p>Alkış biter, buzdolabının uğultusu bitmez. Biten sinyalin <b>toplam enerjisini</b> ölçeriz. Bitmeyenin toplamı sonsuz çıkar, onun yerine <b>ortalama gücüne</b> bakarız.</p>
+<p>$$E=\int_{-\infty}^{\infty}|x(t)|^2dt\qquad P=\lim_{T\to\infty}\frac1T\int_{-T/2}^{T/2}|x(t)|^2dt$$</p>
+<p><b>Neden kare?</b> Eksi ve artı değerler birbirini götürmesin diye. Ayrıca 1 ohm'luk dirençte harcanan güç tam olarak \(v^2\)'dir.</p>
+<p><b>Neden mutlak değer?</b> Sinyal karmaşık olabilir. O zaman \(|x|\), noktanın merkeze uzaklığıdır (Ders 0).</p>
+<p>Ayrık sinyalde integral yerine toplam gelir. Ortalamada T yerine \(2N+1\)'e bölünür, çünkü −N'den N'e tam \(2N+1\) örnek vardır.</p>
+</div><div>
+<h3>Hangisini hesaplayacağım?</h3>
+<ol><li>Sinyal bitiyor ya da sönüyor mu? E'yi hesapla. Sonluysa <b>enerji sinyali</b>dir ve P=0'dır: sonlu enerjiyi sonsuz süreye böldük.</li><li>Aynı büyüklükte sonsuza dek sürüyor mu? P'yi hesapla. Sonluysa <b>güç sinyali</b>dir ve E=∞'dur.</li><li>Durmadan büyüyor mu? İkisi de sonsuzdur, <b>hiçbiri</b> değildir.</li></ol>
+<div class="q" data-k="3" data-a="1"><p>\(3\cos(\pi t/8)\) sinyalinin gücü?</p><div class="row"><button>9</button><button>4.5</button><button>3</button></div><p class="why">A²/2 = 9/2. Frekans gücü etkilemez.</p></div>
+<div class="q" data-k="4" data-a="2"><p>\(tu(t)\) hangi türdür?</p><div class="row"><button>Enerji</button><button>Güç</button><button>Hiçbiri</button></div><p class="why">Hem E hem P sonsuza gider. Hesabı aşağıda.</p></div>
+</div></div>
+<h3>Enerji örneği: \(e^{-at}u(t)\), \(a&gt;0\) (s.19)</h3>
+<ol class="st">
+<li><div class="b"><div>\(|x(t)|^2=e^{-2at}\), yalnızca \(t\ge0\)'da</div><p>Üstelin karesinde üs ikiye katlanır. \(u(t)\) negatif zamanı sildi, integral 0'dan başlar.</p></div></li>
+<li><div class="b"><div>\(E=\int_0^\infty e^{-2at}dt=\left[\frac{e^{-2at}}{-2a}\right]_0^\infty\)</div><p>Üstelin integrali (Ders 0), \(c=-2a\).</p></div></li>
+<li><div class="b"><div>\(E=0-\frac1{-2a}=\frac1{2a}\)</div><p>Sonsuzda söner, 0'da 1'dir.</p></div></li>
+<li class="ans"><div>\(E=\frac1{2a}\), sonlu: enerji sinyali. Önünde A varsa karesi de çarpılır: \(\frac{A^2}{2a}\).</div></li>
+</ol>
+<h3>Güç örneği: \(A\cos(\omega t+\theta)\) (s.19)</h3>
+<ol class="st">
+<li><div class="b"><div>\(P=\frac1T\int_0^TA^2\cos^2(\omega t+\theta)\,dt\)</div><p>Bütün periyotlar aynı olduğundan birinin ortalaması hepsinin ortalamasıdır. Limite gerek kalmadı.</p></div></li>
+<li><div class="b"><div>\(=\frac{A^2}{2T}\int_0^T\left[1+\cos(2\omega t+2\theta)\right]dt\)</div><p>\(\cos^2\alpha=\frac12(1+\cos2\alpha)\). Karesi alınmış cos'u integre etmenin yolu budur.</p></div></li>
+<li><div class="b"><div>cos'lu kısmın integrali 0</div><p>T süresinde iki tam dalga yapar. Eksenin üstündeki alan altındakini götürür.</p></div></li>
+<li><div class="b"><div>\(P=\frac{A^2}{2T}\cdot T=\frac{A^2}2\)</div><p>Geriye yalnızca 1'in integrali, yani T kaldı.</p></div></li>
+<li class="ans"><div>\(P=\frac{A^2}2\). Sonuçta ω ve θ yok: frekans ve faz gücü etkilemez.</div></li>
+</ol>
+<h3>Hiçbiri: \(tu(t)\) (s.21)</h3>
+<ol class="st">
+<li><div class="b"><div>\(E=\int_0^\infty t^2dt=\infty\)</div><p>\(\frac{t^3}3\) sınırsız büyür.</p></div></li>
+<li><div class="b"><div>\(P=\lim_{T\to\infty}\frac1T\int_0^{T/2}t^2dt=\lim_{T\to\infty}\frac{T^2}{24}=\infty\)</div><p>\(\frac1T\cdot\frac{(T/2)^3}3=\frac{T^2}{24}\). Sinyal büyümeyi bırakmadığı için ortalaması da büyür.</p></div></li>
+<li class="ans"><div>Ne enerji ne güç sinyali.</div></li>
+</ol>
+<div class="trap"><b>Tuzak</b>Kare almayı unutma. \(4(0.5)^n\) için toplanan şey \(4(0.5)^n\) değil, \(16(0.25)^n\)'dir. Katsayının da tabanın da karesi alınır.</div>
+<h3>Alıştırma</h3>
+<details><summary>\(4(0.5)^n,\;n\ge0\) (s.18)</summary>
+<ol class="st">
+<li><div class="b"><div>\(|x[n]|^2=16(0.25)^n\)</div><p>\(4^2=16\) ve \((0.5^n)^2=(0.25)^n\).</p></div></li>
+<li><div class="b"><div>\(E=16\sum_{n=0}^\infty(0.25)^n=\frac{16}{1-0.25}\)</div><p>Sonsuz geometrik toplam, \(\alpha=0.25&lt;1\).</p></div></li>
+<li class="ans"><div>\(E=\frac{64}3\approx21.3\), enerji sinyali.</div></li>
+</ol>
+</details>
+<details><summary>\(2\cos\frac{2\pi n}4\) (s.18)</summary>
+<ol class="st">
+<li><div class="b"><div>\(\frac\omega{2\pi}=\frac14\), \(N=4\)</div><p>Önce periyodu bul, ortalamayı bir periyotta alacağız.</p></div></li>
+<li><div class="b"><div>n=0, 1, 2, 3 için değerler: 2, 0, −2, 0</div><p>\(\cos0,\;\cos\frac\pi2,\;\cos\pi,\;\cos\frac{3\pi}2\) değerlerinin 2 katı.</p></div></li>
+<li><div class="b"><div>\(P=\frac{4+0+4+0}4=2\)</div><p>Karelerin ortalaması. \(\frac{A^2}2=2\) ile de tutuyor.</p></div></li>
+<li class="ans"><div>\(P=2\), güç sinyali.</div></li>
+</ol>
+</details>
+<details><summary>\(3e^{-t}u(t)\) (s.18)</summary>
+<ol class="st">
+<li><div class="b"><div>\(|x|^2=9e^{-2t}\)</div><p>3'ün karesi 9, üs ikiye katlandı.</p></div></li>
+<li><div class="b"><div>\(E=9\cdot\frac12\)</div><p>Az önce bulduğumuz \(\frac1{2a}\), \(a=1\).</p></div></li>
+<li class="ans"><div>\(E=4.5\), enerji sinyali.</div></li>
+</ol>
+</details>
+<details><summary>\(10e^{j2n}\) (s.20) ve \(2e^{j3n}\) (s.21)</summary>
+<ol class="st">
+<li><div class="b"><div>\(|10e^{j2n}|=10\cdot1\)</div><p>j'li üstelin büyüklüğü her zaman 1 (Ders 0).</p></div></li>
+<li><div class="b"><div>Her örneğin karesi 100, ortalaması da 100</div><p>Hepsi aynıysa ortalama o sayıdır.</p></div></li>
+<li><div class="b"><div>İkincide \(|2e^{j3n}|^2=4\)</div><p>Aynı yol.</p></div></li>
+<li class="ans"><div>\(P=100\) ve \(P=4\), ikisi de güç sinyali. \(\frac{A^2}2\) burada geçmez, o yalnızca gerçel cos ve sin içindir.</div></li>
+</ol>
+</details>
+<details><summary>−2 ile 2 arasında 5 olan tek darbe (s.20, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(|x|^2=25\), süresi 4</div><p>Darbe yalnızca −2 ile 2 arasında var.</p></div></li>
+<li><div class="b"><div>\(E=25\cdot4=100\)</div><p>Sabitin integrali, sabit çarpı uzunluktur.</p></div></li>
+<li class="ans"><div>Enerji sinyali.</div></li>
+</ol>
+</details>
+<details><summary>Aynı darbe 8 birimde bir tekrarlanıyor (s.20, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>Bir periyottaki enerji 100</div><p>Her 8 birimde tek darbe var, enerjisini az önce bulduk.</p></div></li>
+<li><div class="b"><div>\(P=\frac{100}8=12.5\)</div><p>Bir periyodun enerjisini periyoda böl.</p></div></li>
+<li class="ans"><div>Güç sinyali. Darbe aynı darbe, ama hiç bitmediği için türü değişti.</div></li>
+</ol>
+</details>
+<details><summary>\(e^{-0.5k},\;k\ge0\) (s.20, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(|x|^2=e^{-k}=(e^{-1})^k\)</div><p>Karede üs ikiye katlanır. Sonra geometrik toplam biçimine getirdik.</p></div></li>
+<li><div class="b"><div>\(E=\frac1{1-e^{-1}}\)</div><p>\(\alpha=e^{-1}\approx0.37\), 1'den küçük.</p></div></li>
+<li class="ans"><div>\(E\approx1.58\), enerji sinyali.</div></li>
+</ol>
+</details>
+</div></section>
+<section class="band lesson" id="d4" data-t="Çift ve tek"><div class="in"><h2>Ders 4. Çift ve tek bileşenler</h2><p class="src">Slayt 22–27</p><p class="goal">Herhangi bir sinyali simetrik iki parçaya ayıracaksın. 13. derste bu ayrım hesabı yarıya indirecek.</p>
+<div class="two"><div>
+<p><b>Çift</b> sinyal aynada aynı görünür: \(x(-t)=x(t)\). Örnek cos. <b>Tek</b> sinyal aynada eksi işaretli görünür: \(x(-t)=-x(t)\). Örnek sin.</p>
+<p>Tek sinyal \(t=0\)'da 0 olmak zorundadır, çünkü \(x(0)=-x(0)\) eşitliğini yalnızca 0 sağlar.</p>
+<p>Çoğu sinyal ne çifttir ne tek. Ama her sinyal bir çift ve bir tek parçanın toplamıdır (e "even", o "odd" demektir):</p>
+<p>$$x_e(t)=\frac{x(t)+x(-t)}2\qquad x_o(t)=\frac{x(t)-x(-t)}2$$</p>
+<h3>Bu formüller neden çalışıyor?</h3>
+<ol class="st">
+<li><div class="b"><div>\(x_e(-t)=\frac{x(-t)+x(t)}2=x_e(t)\)</div><p>t yerine −t yazınca iki terim yer değiştirir, toplam aynı kalır. Yani parça gerçekten çift.</p></div></li>
+<li><div class="b"><div>\(x_o(-t)=\frac{x(-t)-x(t)}2=-x_o(t)\)</div><p>Bu kez çıkarmanın sırası ters döndü, işaret değişti. Yani parça gerçekten tek.</p></div></li>
+<li><div class="b"><div>\(x_e(t)+x_o(t)=\frac{2x(t)}2=x(t)\)</div><p>Toplarken \(x(-t)\)'ler birbirini götürür, geriye sinyalin kendisi kalır.</p></div></li>
+</ol>
+</div><div>
+<div class="lab"><h3>Sinyali parçala</h3><label class="w" for="es">Sinyal<select id="es"></select></label><p class="cap">x(t)</p><svg id="e1" style="height:110px"></svg><p class="cap">Çift kısım</p><svg id="e2" style="height:110px"></svg><p class="cap">Tek kısım</p><svg id="e3" style="height:110px"></svg></div>
+<div class="q" data-k="5" data-a="1"><p>Birim basamağın çift kısmı nedir?</p><div class="row"><button>u(t)/2</button><button>Her yerde ½</button><button>0</button></div><p class="why">Her t'de u(t) ve u(−t)'den biri 1, biri 0. Toplamın yarısı ½.</p></div>
+</div></div>
+<h3>Grafikle: birim basamak \(u(t)\) (s.23–24)</h3>
+<ol class="st">
+<li><div class="b"><div>\(u(-t)\)'yi çiz: solda 1, sağda 0</div><p>Düşey eksene göre ayna görüntüsü.</p></div></li>
+<li><div class="b"><div>Topla, yarıla: her yerde \(\frac{1+0}2=\frac12\)</div><p>Her t'de ikisinden biri 1, öbürü 0. Çift kısım sabit ½.</p></div></li>
+<li><div class="b"><div>Çıkar, yarıla: sağda \(\frac{1-0}2=\frac12\), solda \(\frac{0-1}2=-\frac12\)</div><p>Sıra önemli: önce \(x(t)\), sonra eksi \(x(-t)\).</p></div></li>
+<li><div class="b"><div>Kontrol: sağda \(\frac12+\frac12=1\), solda \(\frac12-\frac12=0\)</div><p>İki parçanın toplamı \(u(t)\)'yi geri vermeli, verdi.</p></div></li>
+</ol>
+<h3>Formülle: \(10\sin t+5\cos t-2\cos t\sin t\) (s.23)</h3>
+<ol class="st">
+<li><div class="b"><div>\(x(-t)=-10\sin t+5\cos t+2\cos t\sin t\)</div><p>sin işaret değiştirir, cos değiştirmez. Çarpımda bir tane sin var, o yüzden çarpım da işaret değiştirir.</p></div></li>
+<li><div class="b"><div>Topla, yarıla: \(x_e=5\cos t\)</div><p>İşaret değiştirenler birbirini götürdü.</p></div></li>
+<li><div class="b"><div>Çıkar, yarıla: \(x_o=10\sin t-2\cos t\sin t\)</div><p>Bu kez cos gitti.</p></div></li>
+<li class="ans"><div>Kısa yol: her terime tek tek "çift mi, tek mi" diye bak. Çarpımda kural işaret kuralı gibidir: çift·çift = çift, tek·tek = çift, tek·çift = tek.</div></li>
+</ol>
+<h3>Dizi ile: n=1, 2, 3'te 2, 4, 2 (s.25)</h3>
+<ol class="st">
+<li><div class="b"><div>\(x[-n]\): n=−1, −2, −3'te 2, 4, 2</div><p>n=1'deki değer −1'e, 2'deki −2'ye, 3'teki −3'e gider.</p></div></li>
+<li><div class="b"><div>Topla, yarıla: \(\{1,2,1,\underset{\uparrow}{0},1,2,1\}\)</div><p>İki liste hiç üst üste gelmiyor. Her yerde tek bir değer var, onun yarısı alınıyor.</p></div></li>
+<li><div class="b"><div>Çıkar, yarıla: \(\{-1,-2,-1,\underset{\uparrow}{0},1,2,1\}\)</div><p>Solda yalnızca \(-x[-n]\) var, eksi oradan gelir.</p></div></li>
+<li><div class="b"><div>Kontrol: n=2'de \(2+2=4\), n=−2'de \(2-2=0\)</div><p>Toplam x'i geri veriyor.</p></div></li>
+</ol>
+<h3>Alıştırma</h3>
+<details><summary>\(t^2+4t-10\) (s.26, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(x(-t)=t^2-4t-10\)</div><p>Kare eksiyi yutar, 4t işaret değiştirir, sabit aynı kalır.</p></div></li>
+<li><div class="b"><div>\(x_e=\frac{2t^2-20}2=t^2-10\)</div><p>+4t ile −4t birbirini götürdü.</p></div></li>
+<li><div class="b"><div>\(x_o=\frac{8t}2=4t\)</div><p>Kare ve sabit gitti.</p></div></li>
+<li class="ans"><div>\(x_e=t^2-10,\;x_o=4t\). Polinomda kısa yol: çift üslü terimler ve sabit çift, tek üslüler tektir.</div></li>
+</ol>
+</details>
+<details><summary>0 ile 1 arasında 1 olan darbe (s.26, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(x(-t)\): −1 ile 0 arasında 1</div><p>Ayna görüntüsü.</p></div></li>
+<li><div class="b"><div>Çift: −1 ile 1 arasında ½</div><p>Sağda x'in yarısı, solda aynanın yarısı.</p></div></li>
+<li><div class="b"><div>Tek: 0…1'de ½, −1…0'da −½</div><p>Solda yalnızca çıkarılan ayna var.</p></div></li>
+</ol>
+</details>
+<details><summary>n=0…5'te 4 olan dizi (s.26, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>Ayna: n=−5…0'da 4</div><p>Dikkat, n=0 aynada kendi üzerine düşer.</p></div></li>
+<li><div class="b"><div>Çift: n=0'da \(\frac{4+4}2=4\), \(1\le|n|\le5\)'te 2</div><p>İki liste yalnızca n=0'da üst üste biner.</p></div></li>
+<li><div class="b"><div>Tek: n=0'da \(\frac{4-4}2=0\), sağda 2, solda −2</div><p>Tek dizi n=0'da zaten 0 olmak zorunda.</p></div></li>
+</ol>
+</details>
+<details><summary>\(e^{jt}\) (s.27)</summary>
+<ol class="st">
+<li><div class="b"><div>\(x(-t)=e^{-jt}\)</div><p>t yerine −t.</p></div></li>
+<li><div class="b"><div>\(x_e=\frac{e^{jt}+e^{-jt}}2=\cos t\)</div><p>Ders 0'daki cos formülünün ta kendisi.</p></div></li>
+<li><div class="b"><div>\(x_o=\frac{e^{jt}-e^{-jt}}2=j\sin t\)</div><p>sin formülünün paydası \(2j\)'dir. Burada 2'ye böldüğümüz için bir j artıyor.</p></div></li>
+<li class="ans"><div>Euler formülü, \(e^{jt}\)'nin çift ve tek parçalarına ayrılmış halidir.</div></li>
+</ol>
+</details>
+<details><summary>İki tek sinyalin çarpımı neden çifttir? (s.27)</summary>
+<ol class="st">
+<li><div class="b"><div>\(z(t)=x(t)\,y(t)\), ikisi de tek</div><p>Çarpıma tek bir ad verdik.</p></div></li>
+<li><div class="b"><div>\(z(-t)=x(-t)\,y(-t)=[-x(t)]\,[-y(t)]\)</div><p>Tek olma tanımını ikisine de uyguladık.</p></div></li>
+<li><div class="b"><div>\(=x(t)\,y(t)=z(t)\)</div><p>Eksi çarpı eksi artıdır.</p></div></li>
+<li class="ans"><div>Çift. Örneğin \(t\sin t\) çifttir.</div></li>
+</ol>
+</details>
+</div></section>
+<section class="band lesson" id="d5" data-t="Temel sinyaller"><div class="in"><h2>Ders 5. Dersin alfabesi: δ, u, r, Π, Λ</h2><p class="src">Slayt 28–46</p><p class="goal">Bir şekli formülle, bir formülü şekille yazabileceksin. Konvolüsyon ve Fourier bu alfabeyle yazılır.</p>
+<div class="two"><div>
+<table class="alf"><tr><th>Sinyal</th><th>Şekli</th><th>Ne yapar</th></tr>
+<tr><td>\(u(t)\)<br>basamak</td><td><svg id="m1"></svg></td><td>0'da açılan anahtar. Bir sinyali onunla çarpmak negatif zamanı siler.</td></tr>
+<tr><td>\(\delta(t)\)<br>impuls</td><td><svg id="m2"></svg></td><td>Sonsuz kısa, sonsuz yüksek vuruş. Alanı 1. Okla çizilir, yanına alanı yazılır.</td></tr>
+<tr><td>\(r(t)=tu(t)\)<br>rampa</td><td><svg id="m3"></svg></td><td>0'dan başlar, her birimde 1 artar.</td></tr>
+<tr><td>\(\Pi(t/\tau)\)<br>dikdörtgen</td><td><svg id="m4"></svg></td><td>Yüksekliği 1, <b>toplam</b> genişliği τ.</td></tr>
+<tr><td>\(\Lambda(t/\tau)\)<br>üçgen</td><td><svg id="m5"></svg></td><td>Tepesi 1, <b>iki yana da</b> τ gider. Toplam genişliği 2τ.</td></tr></table>
+</div><div>
+<h3>Türev zinciri</h3>
+<p>r'nin eğimi solda 0, sağda 1'dir. Bu tam olarak u'dur. u ise bir anda 0'dan 1'e sıçrar, yani eğimi o anda sonsuzdur. Bu da δ'dır.</p>
+<p>$$r(t)\;\xrightarrow{\;\text{türev}\;}\;u(t)\;\xrightarrow{\;\text{türev}\;}\;\delta(t)$$</p>
+<p>Ters yöne integralle gidilir.</p>
+<h3>İmpulsun tek işi: değer seçmek</h3>
+<p>Genişliği ε, yüksekliği \(\frac1\varepsilon\) olan bir darbe düşün. Alanı hep 1'dir. ε'u küçülttükçe incelir ve uzar, δ bunun sınır halidir. Bu ince darbeyi \(\varphi(t)\) ile çarpıp integral alırsan \(\varphi\)'nin yalnızca o noktadaki değerini görürsün:</p>
+<p>$$\int_{-\infty}^\infty\varphi(t)\,\delta(t-a)\,dt=\varphi(a)$$</p>
+<div class="q" data-k="6" data-a="0"><p>\(\int t^4\delta(t-2)dt\)</p><div class="row"><button>16</button><button>2</button><button>0</button></div><p class="why">t=2 seçilir: 2⁴=16.</p></div>
+</div></div>
+<h3>Adım adım: \(\int_{-\infty}^\infty t^4\,\delta(t-2)\,dt\) (s.36)</h3>
+<ol class="st">
+<li><div class="b"><div>İçini sıfırla: \(t-2=0\), \(t=2\)</div><p>İmpuls yalnızca içi 0 olduğunda vardır. Vuruşun yeri burası.</p></div></li>
+<li><div class="b"><div>\(t=2\) integral sınırlarının içinde</div><p>Dışında olsaydı integral vuruşu hiç görmez, sonuç 0 olurdu.</p></div></li>
+<li><div class="b"><div>\(2^4=16\)</div><p>\(t=2\) dışında her yer 0 ile çarpıldı. Geriye \(t^4\)'ün 2'deki değeri çarpı impulsun alanı (1) kaldı.</p></div></li>
+</ol>
+<details><summary>\(\int_{-\infty}^\infty\sin3t\;\delta(t-\frac\pi2)\,dt\) (s.36)</summary>
+<ol class="st">
+<li><div class="b"><div>Vuruş \(t=\frac\pi2\)'de</div><p>İçini sıfır yapan t.</p></div></li>
+<li><div class="b"><div>\(\sin\frac{3\pi}2=-1\)</div><p>\(\sin3t\)'de t yerine \(\frac\pi2\) koyduk. 270°, çemberin en alt noktasıdır.</p></div></li>
+<li class="ans"><div>−1</div></li>
+</ol>
+</details>
+<details><summary>\(\int\sin(t^3+\frac\pi2)\,\delta(t)\,dt\) ve \(\int_0^{10}(t^2+4t-2)\,\delta(t-1)\,dt\) (s.36, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>İlkinde vuruş \(t=0\)'da: \(\sin(0+\frac\pi2)=1\)</div><p>Fonksiyonda t yerine 0 koyduk.</p></div></li>
+<li><div class="b"><div>İkincisinde vuruş \(t=1\)'de ve 1, 0 ile 10'un arasında</div><p>Sınırları her zaman kontrol et. Vuruş −1'de olsaydı sonuç 0 olurdu.</p></div></li>
+<li><div class="b"><div>\(1^2+4\cdot1-2=3\)</div><p>t yerine 1 koyduk.</p></div></li>
+<li class="ans"><div>1 ve 3</div></li>
+</ol>
+</details>
+<details><summary>\(\int t^2\,\delta(3t-6)\,dt\) (s.30'daki kural için ek soru)</summary>
+<ol class="st">
+<li><div class="b"><div>\(3t-6=3(t-2)\)</div><p>t'nin katsayısı 1 değilse önce paranteze al.</p></div></li>
+<li><div class="b"><div>\(\delta(3(t-2))=\frac13\delta(t-2)\)</div><p>Kural: \(\delta(at)=\frac{\delta(t)}{|a|}\). Zamanı 3 kat sıkıştırınca ince darbe 3 kat daralır, boyu aynı kalır, alanı üçte bire iner.</p></div></li>
+<li><div class="b"><div>\(\frac13\cdot2^2=\frac43\)</div><p>Değer seçme özelliği.</p></div></li>
+<li class="ans"><div>\(\frac43\)</div></li>
+</ol>
+</details>
+<h3>Bir şekli basamakla yazmak</h3>
+<p>Soldan sağa yürü. Sinyal her sıçradığında \((\text{sıçrama miktarı})\cdot u(t-\text{yer})\) ekle.</p>
+<h3>Adım adım: 2 ile 5 arasında 10 olan darbe ve türevi (s.37–38)</h3>
+<ol class="st">
+<li><div class="b"><div>\(t=2\)'de 0'dan 10'a çıkıyor: \(+10u(t-2)\)</div><p>\(u(t-2)\), 2'de açılan anahtardır. İçi \(t=2\)'de sıfırlanır.</p></div></li>
+<li><div class="b"><div>\(t=5\)'te 10'dan 0'a iniyor: \(-10u(t-5)\)</div><p>Açılan basamak kendiliğinden kapanmaz. Söndürmek için aynı boyda eksi basamak eklenir.</p></div></li>
+<li><div class="b"><div>\(v(t)=10u(t-2)-10u(t-5)\)</div><p>Dene: \(t=3\)'te \(10-0=10\), \(t=6\)'da \(10-10=0\). Her bölgeden bir t seçip denemek en iyi kontroldür.</p></div></li>
+<li><div class="b"><div>\(v'(t)=10\delta(t-2)-10\delta(t-5)\)</div><p>Basamağın türevi impulstur. Sıçramanın boyu impulsun katsayısı olur: yukarı artı, aşağı eksi.</p></div></li>
+</ol>
+<details><summary>0–2'de 10, 2–4'te −10 olan \(i(t)\)'yi yaz, integralini bul (s.38, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>Sıçramalar: \(t=0\)'da +10, \(t=2\)'de −20, \(t=4\)'te +10</div><p>Sıçrama = sonraki değer − önceki değer. 2'de \(-10-10=-20\), 4'te \(0-(-10)=10\).</p></div></li>
+<li><div class="b"><div>\(i(t)=10u(t)-20u(t-2)+10u(t-4)\)</div><p>Her sıçramaya bir basamak.</p></div></li>
+<li><div class="b"><div>İntegrali: \(10r(t)-20r(t-2)+10r(t-4)\)</div><p>Basamağın integrali rampadır. Katsayılar ve kaymalar aynen kalır.</p></div></li>
+<li><div class="b"><div>0–2 arası \(10t\), \(t=2\)'de 20</div><p>Burada yalnızca ilk rampa başlamış.</p></div></li>
+<li><div class="b"><div>2–4 arası \(10t-20(t-2)=40-10t\), \(t=4\)'te 0</div><p>İkinci rampa, eğimi 10'dan −10'a çevirdi.</p></div></li>
+<li><div class="b"><div>\(t&gt;4\): \(40-10t+10(t-4)=0\)</div><p>Üçüncü rampa, eğimi sıfırladı.</p></div></li>
+<li class="ans"><div>Tabanı 0–4, tepesi \(t=2\)'de 20 olan üçgen.</div></li>
+</ol>
+</details>
+<div class="two"><div>
+<h3>Kaymış darbe ve üçgen</h3>
+<p>Parantezin içini sıfır yapan t <b>merkezdir</b>. Paydadaki τ genişliği, öndeki çarpan yüksekliği verir.</p>
+<h3>\(3\Pi\left(\frac{t-4}2\right)\) (s.39)</h3>
+<ol class="st">
+<li><div class="b"><div>Merkez: \(t-4=0\), yani \(t=4\)</div><p>Π'nin ortası, içi 0 olduğunda gelir.</p></div></li>
+<li><div class="b"><div>\(\tau=2\), iki yana \(\frac\tau2=1\)'er birim</div><p>Dikdörtgende τ <b>toplam</b> genişliktir.</p></div></li>
+<li class="ans"><div>3 ile 5 arasında 3, dışarıda 0.</div></li>
+</ol>
+<h3>\(2\Lambda\left(\frac{t-3}2\right)\) ve kenar denklemleri (s.39–40)</h3>
+<ol class="st">
+<li><div class="b"><div>Merkez 3, iki yana \(\tau=2\)'şer birim: taban 1…5</div><p>Üçgende τ tabanın <b>yarısıdır</b>. Π ile farkı burada.</p></div></li>
+<li><div class="b"><div>Tepe \(t=3\)'te 2</div><p>Öndeki çarpan.</p></div></li>
+<li><div class="b"><div>Sol kenarın eğimi \(\frac{2-0}{3-1}=1\)</div><p>Eğim = yükseklik farkı / zaman farkı. (1, 0)'dan (3, 2)'ye çıkıyor.</p></div></li>
+<li><div class="b"><div>Sol kenar \(t-1\), sağ kenar \(5-t\)</div><p>Eğimini bildiğin doğruyu 0 olduğu noktadan yaz: \(1\cdot(t-1)\). Sağda eğim −1 ve 5'te sıfır.</p></div></li>
+</ol>
+<details><summary>\(5\Pi(\frac{t-2}4)\) ve \(3\Lambda(\frac{t-2}3)\) (s.40, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>Π: merkez 2, iki yana 2'şer. 0–4 arasında 5</div><p>\(\tau=4\) toplam genişlik, yarısı 2.</p></div></li>
+<li><div class="b"><div>Λ: merkez 2, iki yana 3'er. Taban −1…5, tepe \(t=2\)'de 3</div><p>\(\tau=3\) yarım taban.</p></div></li>
+<li><div class="b"><div>Λ'nın kenarları \(t+1\) ve \(5-t\)</div><p>Eğim \(\frac33=1\). Sol kenar −1'de, sağ kenar 5'te sıfırlanır.</p></div></li>
+</ol>
+</details>
+</div><div>
+<div class="lab"><h3>Darbe laboratuvarı</h3><label class="w" for="sk">Şekil<select id="sk"><option value="0">Π, dikdörtgen</option><option value="1">Λ, üçgen</option></select></label><svg id="s1" style="height:200px" role="img" aria-label="Kaymış darbe"></svg><label for="sa">Yükseklik<input type="range" id="sa" min="1" max="5" value="3"><output id="sao"></output></label><label for="sc">Merkez<input type="range" id="sc" min="-4" max="5" value="4"><output id="sco"></output></label><label for="sw">τ<input type="range" id="sw" min="2" max="4" step="1" value="2"><output id="swo"></output></label><p class="say" id="ssay"></p></div>
+<div class="q" data-k="7" data-a="2"><p>\(3\Pi\left(\frac{t-4}{2}\right)\) nerede sıfırdan farklı?</p><div class="row"><button>2–6</button><button>4–6</button><button>3–5</button></div><p class="why">Merkez 4, toplam genişlik 2: iki yana birer birim.</p></div>
+<div class="q" data-k="8" data-a="1"><p>\(2\Lambda\left(\frac{t-3}{2}\right)\) tabanı?</p><div class="row"><button>2–4</button><button>1–5</button><button>0–6</button></div><p class="why">Merkez 3, üçgen iki yana τ=2'şer birim gider.</p></div>
+</div></div>
+<h3>Ayrık karşılıkları</h3>
+<p>\(\delta[n]\) sonsuz değildir: n=0'da düpedüz 1, başka her yerde 0. \(u[n]\), \(n\ge0\)'da 1'dir. \(r[n]=n\,u[n]\).</p>
+<p>\(\delta[n]=u[n]-u[n-1]\) olduğunu dene: n=0'da \(1-0=1\), n=1'de \(1-1=0\), n=−1'de \(0-0=0\).</p>
+<h3>Adım adım: grafiği impulslarla yazmak (s.45)</h3>
+<ol class="st">
+<li><div class="b"><div>Her çubuk için \((\text{boy})\cdot\delta[n-\text{yer}]\) yaz</div><p>\(\delta[n-3]\) yalnızca n=3'te 1'dir. Boyla çarpınca tam o çubuğu verir.</p></div></li>
+<li><div class="b"><div>n=0'da 1, n=3'te 2: \(x[n]=\delta[n]+2\delta[n-3]\)</div><p>İki çubuk, iki terim.</p></div></li>
+<li><div class="b"><div>n=−2, −1, 0, 2'de 1, 2, 3, 2: \(y[n]=\delta[n+2]+2\delta[n+1]+3\delta[n]+2\delta[n-2]\)</div><p>Yer −2 ise \(n-(-2)=n+2\). Soldaki çubuklar parantezde artı ile görünür.</p></div></li>
+<li class="ans"><div>Genel hali \(x[n]=\sum_kx[k]\,\delta[n-k]\) (s.42). 10. dersteki konvolüsyon bu cümleden doğar.</div></li>
+</ol>
+<details><summary>Slayt 46'daki iki grafik (ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>x: n=−1'de yaklaşık 0.6, n=1'de yaklaşık 1.5</div><p>Slaytta değer yazmıyor, boylar grafikten ölçüldü. Yöntem önemli, sayılar yaklaşık.</p></div></li>
+<li><div class="b"><div>\(x[n]\approx0.6\,\delta[n+1]+1.5\,\delta[n-1]\)</div><p>Yer −1 için \(n+1\) yazılır.</p></div></li>
+<li><div class="b"><div>y: n=±2'de yaklaşık 1.5, n=±1'de yaklaşık 0.9, n=0'da 0</div><p>Soldan sağa beş çubuk oku.</p></div></li>
+<li><div class="b"><div>\(y[n]\approx1.5\,\delta[n+2]+0.9\,\delta[n+1]+0.9\,\delta[n-1]+1.5\,\delta[n-2]\)</div><p>n=0'da boy 0 olduğu için terim yok.</p></div></li>
+</ol>
+</details>
+<details><summary>\(y[n]=2r[1-n]\) (s.44)</summary>
+<ol class="st">
+<li><div class="b"><div>\(r[m]\): \(m\ge0\) ise m, değilse 0. Burada \(m=1-n\)</div><p>Rampanın tanımını iç ifadeye uygula.</p></div></li>
+<li><div class="b"><div>\(1-n\ge0\) demek \(n\le1\) demektir</div><p>Rampanın açık olduğu bölge.</p></div></li>
+<li><div class="b"><div>\(n\le1\) için \(y[n]=2(1-n)=2-2n\), yoksa 0</div><p>m yerine \(1-n\) koyup 2 ile çarptık.</p></div></li>
+<li><div class="b"><div>\(y[1]=0,\;y[0]=2,\;y[-1]=4\)</div><p>Birkaç değer hesapla. Sola doğru büyüyor, çünkü içerideki eksi aynaladı.</p></div></li>
+</ol>
+</details>
+<details><summary>\(z[n]=r[n+2]\) (s.45, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(n+2\ge0\) demek \(n\ge-2\) demektir</div><p>Rampa −2'de açılır.</p></div></li>
+<li><div class="b"><div>\(z[n]=(n+2)\,u[n+2]\)</div><p>Değerler: \(z[-2]=0,\;z[-1]=1,\;z[0]=2\).</p></div></li>
+<li class="ans"><div>Rampanın 2 birim <b>sola</b> kaymış hali.</div></li>
+</ol>
+</details>
+</div></section>
+<section class="band lesson" id="d6" data-t="Dönüşümler"><div class="in"><h2>Ders 6. x(at+b) çizmek</h2><p class="src">Slayt 47–53</p><p class="goal">Bir sinyalin kaydırılmış, sıkıştırılmış ve aynalanmış halini hatasız çizeceksin. Konvolüsyonda h(t−τ)'yu çizmek için bu şart.</p>
+<div class="two"><div>
+<p>Parantezin <b>içi</b> zamanı (yatayı), <b>dışı</b> genliği (düşeyi) değiştirir.</p>
+<h3>İçerideki işlem neden ters görünür?</h3>
+<ul><li>\(y(t)=x(t-3)\) ise \(y(3)=x(0)\). Eskiden 0'da olan olay artık 3'te oluyor. Eksi yazdık ama sinyal <b>sağa</b> gitti.</li><li>\(y(t)=x(2t)\) ise \(y(1)=x(2)\). Eskiden 2'de olan olay artık 1'de. 2 ile çarptık ama sinyal <b>daraldı</b>.</li><li>\(y(t)=x(-t)\) ise \(y(-1)=x(1)\). Sağdaki sola geçti: ayna.</li></ul>
+<h3>Yöntem</h3>
+<ol><li>a'yı paranteze al: \(x(at+b)=x\big(a(t+\tfrac ba)\big)\).</li><li>\(|a|&gt;1\) ise sıkıştır, \(|a|&lt;1\) ise genişlet. a eksiyse ayrıca aynala.</li><li>\(\frac ba\) artıysa sola, eksiyse sağa o kadar kaydır.</li><li>En son dışarısı: A ile çarp, B kadar yukarı kaydır.</li></ol>
+<h3>\(x(2t-6)\), her adımın resmiyle (s.50–51)</h3>
+<ol class="st">
+<li><div class="b"><div>\(x(t)\): 0–1'de \(3t\), 1–2'de 3. Köşeleri 0, 1, 2 <button class="g" data-x="1,0,1,0">Grafikte gör</button></div><p>Köşe, şeklin değiştiği yerdir. Köşeleri doğru taşırsan sinyali doğru çizersin.</p></div></li>
+<li><div class="b"><div>\(2t-6=2(t-3)\)</div><p>Kaymayı görmek için t'nin katsayısını paranteze al. Kayma 6 değil, <b>3</b>.</p></div></li>
+<li><div class="b"><div>\(x(2t)\): köşeler 0, ½, 1 <button class="g" data-x="2,0,1,0">Grafikte gör</button></div><p>2 kat sıkıştı, her köşe yarısına geldi.</p></div></li>
+<li><div class="b"><div>\(x(2(t-3))\): köşeler 3, 3½, 4 <button class="g" data-x="2,-6,1,0">Grafikte gör</button></div><p>Sıkışmış sinyali 3 sağa kaydırdık.</p></div></li>
+<li><div class="b"><div>Kontrol: \(2t-6=0,1,2\) için \(t=3,\;3.5,\;4\)</div><p>Parantezin içini eski köşelere eşitle. Yönteme güvenmediğinde yalnızca bunu yap, her zaman doğru çıkar.</p></div></li>
+<li><div class="b"><div>Formül: 3–3.5'te \(3(2t-6)=6t-18\), 3.5–4'te 3</div><p>Slaytın 2. yöntemi. Formülde t gördüğün yere \(2t-6\) yaz, aralığa da: \(0&lt;2t-6&lt;1\).</p></div></li>
+</ol>
+<h3>\(x(\frac t2+1)\) (s.51–52)</h3>
+<ol class="st">
+<li><div class="b"><div>\(\frac t2+1=\frac12(t+2)\)</div><p>½'yi paranteze al. Kontrol: \(\frac12\cdot2=1\).</p></div></li>
+<li><div class="b"><div>\(x(\frac t2)\): köşeler 0, 2, 4 <button class="g" data-x="0.5,0,1,0">Grafikte gör</button></div><p>Katsayı 1'den küçük, sinyal 2 kat <b>genişler</b>.</p></div></li>
+<li><div class="b"><div>2 sola: köşeler −2, 0, 2 <button class="g" data-x="0.5,1,1,0">Grafikte gör</button></div><p>Parantezde +2 var. İçerideki artı sola götürür.</p></div></li>
+<li><div class="b"><div>Formül: −2…0'da \(3(\frac t2+1)=1.5t+3\), 0…2'de 3</div><p>Uçları dene: \(t=-2\)'de 0, \(t=0\)'da 3.</p></div></li>
+</ol>
+<h3>\(-1+2x(t)\) (s.52)</h3>
+<ol class="st">
+<li><div class="b"><div>2 ile çarp: tepe 3 iken 6 oldu <button class="g" data-x="1,0,2,0">Grafikte gör</button></div><p>İşlem önceliği: çarpma toplamadan önce gelir.</p></div></li>
+<li><div class="b"><div>1 aşağı indir: tepe 5 <button class="g" data-x="1,0,2,-1">Grafikte gör</button></div><p>Dışarıdaki toplama düşeyde kaydırır. Burada yön ters değildir.</p></div></li>
+<li><div class="b"><div>Sinyalin olmadığı yerler −1</div><p>\(-1+2\cdot0=-1\). En çok unutulan yer burasıdır.</p></div></li>
+<li class="ans"><div>0–1'de \(6t-1\), 1–2'de 5, dışarıda −1.</div></li>
+</ol>
+<div class="trap"><b>Tuzak</b>\(x(2t-6)\) 6 birim değil <b>3 birim</b> sağa kayar. Önce 6 sağa kaydırıp <b>sonra</b> sıkıştırırsan da doğru sonuca varırsın (6, 7, 8 yarıya inince 3, 3½, 4). Yanlış olan, önce sıkıştırıp sonra 6 kaydırmaktır.</div>
+<h3>Alıştırma, aynı x(t) ile (s.52, ödev)</h3>
+<details><summary>\(x(2t+4)\)</summary>
+<ol class="st">
+<li><div class="b"><div>\(2t+4=2(t+2)\)</div><p>Kayma 4 değil, 2. Artı olduğu için sola.</p></div></li>
+<li><div class="b"><div>Köşeler 0, ½, 1, sonra −2, −1½, −1 <button class="g" data-x="2,4,1,0">Grafikte gör</button></div><p>Önce 2 kat sıkıştır, sonra 2 sola kaydır.</p></div></li>
+<li><div class="b"><div>−2…−1.5'te \(3(2t+4)=6t+12\), −1.5…−1'de 3</div><p>Uçları dene: \(t=-2\)'de 0, \(t=-1.5\)'te 3.</p></div></li>
+</ol>
+</details>
+<details><summary>\(-2x(t-1)\)</summary>
+<ol class="st">
+<li><div class="b"><div>1 sağa: köşeler 1, 2, 3 <button class="g" data-x="1,-1,1,0">Grafikte gör</button></div><p>İçeride −1 var, sağa.</p></div></li>
+<li><div class="b"><div>−2 ile çarp: tepe −6 <button class="g" data-x="1,-1,-2,0">Grafikte gör</button></div><p>Eksi, sinyali yatay eksenin altına çevirir. 2 boyunu iki katına çıkarır.</p></div></li>
+<li><div class="b"><div>1–2'de \(-2\cdot3(t-1)=-6(t-1)\), 2–3'te −6</div><p>Formülde t yerine \(t-1\).</p></div></li>
+</ol>
+</details>
+<details><summary>\(2+x(-t)\)</summary>
+<ol class="st">
+<li><div class="b"><div>Aynala: köşeler 0, −1, −2 <button class="g" data-x="-1,0,1,0">Grafikte gör</button></div><p>Her köşe işaret değiştirir.</p></div></li>
+<li><div class="b"><div>2 yukarı: dışarısı da 2 olur <button class="g" data-x="-1,0,1,2">Grafikte gör</button></div><p>Sinyalin 0 olduğu yerlere de 2 eklenir.</p></div></li>
+<li><div class="b"><div>−1…0'da \(2+3(-t)=2-3t\), −2…−1'de 5</div><p>Dene: \(t=-1\)'de \(2+3=5\), iki parça birleşiyor.</p></div></li>
+</ol>
+</details>
+</div><div class="stick">
+<div class="lab" id="tlab"><h3>A·x(at+b)+B laboratuvarı</h3><svg id="t1" style="height:230px" role="img" aria-label="Özgün ve dönüştürülmüş sinyal"></svg><p class="cap">Kesikli çizgi: slayt 50'deki x(t). Kalın mavi: sonuç.</p><label for="ta">a<input type="range" id="ta" min="-2" max="2" step="0.5" value="2"><output id="tao"></output></label><label for="tb">b<input type="range" id="tb" min="-6" max="6" step="1" value="-6"><output id="tbo"></output></label><label for="tA">A<input type="range" id="tA" min="-2" max="2" step="1" value="1"><output id="tAo"></output></label><label for="tB">B<input type="range" id="tB" min="-3" max="3" step="1" value="0"><output id="tBo"></output></label><p class="say" id="tsay"></p></div>
+</div></div>
+<div class="q" data-k="n6" data-a="2"><p>x(t)'nin 0'daki köşesi \(x(-t+2)\)'de nereye gider?</p><div class="row"><button>−2</button><button>0</button><button>2</button></div><p class="why">\(-t+2=0\) için \(t=2\). Parantezin içini eski köşeye eşitlemek her zaman yeter.</p></div>
+<h3>Ayrıkta: \(x=\{\underset{\uparrow}{3},3,2,1,1\}\) için \(x[n-3]\), \(x[-n+3]\), \(x[2n]\) (s.53)</h3>
+<ol class="st">
+<li><div class="b"><div>\(x[n-3]\): aynı değerler n=3…7'de</div><p>Süreklideki gibi 3 sağa.</p></div></li>
+<li><div class="b"><div>\(x[-n+3]\): ilk eleman n=3'e, son eleman n=−1'e gider</div><p>\(-n+3=0\) için \(n=3\), \(-n+3=4\) için \(n=-1\).</p></div></li>
+<li><div class="b"><div>Yani n=−1…3'te \(\{1,1,2,3,3\}\)</div><p>n'nin önündeki eksi, listeyi ters çevirdi.</p></div></li>
+<li><div class="b"><div>\(x[2n]\): \(\{x[0],x[2],x[4]\}=\{3,2,1\}\)</div><p>n=1 için \(x[2]\) okunur. \(x[1]\) ve \(x[3]\) hiç okunmaz, bu örnekler <b>kaybolur</b>.</p></div></li>
+</ol>
+<details><summary>Aynı x ile \(x[-n]\), \(x[n+2]\), \(x[n/2]\) (s.53, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(x[-n]\): n=−4…0'da \(\{1,1,2,3,3\}\)</div><p>Her eleman, işareti değişmiş indise gider.</p></div></li>
+<li><div class="b"><div>\(x[n+2]\): n=−2…2'de \(\{3,3,2,1,1\}\)</div><p>2 sola.</p></div></li>
+<li><div class="b"><div>\(x[n/2]\): n=0, 2, 4, 6, 8'de 3, 3, 2, 1, 1. Tek n'lerde 0</div><p>n=1 için \(x[\frac12]\) gerekir, öyle bir örnek yok. Araya sıfır konur.</p></div></li>
+</ol>
+</details>
+</div></section>
+<section class="band lesson" id="d7" data-t="Sistem özellikleri"><div class="in"><h2>Ders 7. Sisteme sorulan dört soru</h2><p class="src">Slayt 54–68</p><p class="goal">Bir sistemin lineer, zamanla değişmez, nedensel ve kararlı olup olmadığını <b>kanıtlayarak</b> söyleyeceksin. Her özelliğin değişmeyen bir testi var.</p>
+<h3>1. Lineer mi?</h3>
+<p>Girişleri karıştırıp sisteme vermek ile, ayrı ayrı verip çıkışları karıştırmak hep aynı sonucu veriyorsa sistem lineerdir: \(T\{ax_1+bx_2\}=a\,T\{x_1\}+b\,T\{x_2\}\).</p>
+<h3>Test, \(y=x^2\) üzerinde (s.55)</h3>
+<ol class="st">
+<li><div class="b"><div>Önce karıştır, sonra sisteme ver: \((ax_1+bx_2)^2=a^2x_1^2+2ab\,x_1x_2+b^2x_2^2\)</div><p>Formülde x gördüğün yere \(ax_1+bx_2\) yaz.</p></div></li>
+<li><div class="b"><div>Önce sisteme ver, sonra karıştır: \(a\,x_1^2+b\,x_2^2\)</div><p>Her girişin kendi çıkışını al, a ve b ile çarpıp topla.</p></div></li>
+<li><div class="b"><div>Eşit değiller</div><p>Birincide a yerine \(a^2\) var, üstüne \(2ab\,x_1x_2\) fazladan gelmiş.</p></div></li>
+<li class="ans"><div>Lineer değil.</div></li>
+</ol>
+<h3>Aynı test, \(y[n]=x[n-2]\) üzerinde (s.56)</h3>
+<ol class="st">
+<li><div class="b"><div>Önce karıştır: \(ax_1[n-2]+bx_2[n-2]\)</div><p>Karışımın tamamı 2 adım gecikti.</p></div></li>
+<li><div class="b"><div>Önce sisteme ver: \(a\,x_1[n-2]+b\,x_2[n-2]\)</div><p>Her biri ayrı ayrı 2 adım gecikti.</p></div></li>
+<li><div class="b"><div>Aynılar</div><p>Gecikme, girişleri birbirine bulaştırmaz.</p></div></li>
+<li class="ans"><div>Lineer.</div></li>
+</ol>
+<details><summary>\(y=2x+3\) (s.58)</summary>
+<ol class="st">
+<li><div class="b"><div>Önce karıştır: \(2(ax_1+bx_2)+3\)</div><p>3 bir kez eklendi.</p></div></li>
+<li><div class="b"><div>Önce sisteme ver: \(a(2x_1+3)+b(2x_2+3)=2(ax_1+bx_2)+3a+3b\)</div><p>3 her çıkışta ayrı ayrı eklendi.</p></div></li>
+<li><div class="b"><div>\(3\ne3a+3b\)</div><p>\(a=b=1\) için bile 3 ile 6 karşılaşıyor.</p></div></li>
+<li class="ans"><div>Lineer değil, grafiği düz çizgi olsa da. Hızlı eleme: giriş 0 iken çıkış 3. Lineer sistemde 0 girişin çıkışı 0 olmak zorundadır.</div></li>
+</ol>
+</details>
+<details><summary>\(y=t\,x(t)\) ve \(y=x[n]\,u[n-1]\) (s.56, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(t(ax_1+bx_2)=a\,(tx_1)+b\,(tx_2)\)</div><p>t, x'ten bağımsız bir katsayıdır ve toplama dağılır.</p></div></li>
+<li><div class="b"><div>\((ax_1+bx_2)\,u[n-1]=a\,x_1u[n-1]+b\,x_2u[n-1]\)</div><p>Aynı neden, katsayı bu kez \(u[n-1]\).</p></div></li>
+<li class="ans"><div>İkisi de lineer. Zamana bağlı katsayı lineerliği bozmaz, zamanla değişmezliği bozar.</div></li>
+</ol>
+</details>
+<details><summary>\(y'+3y=x\) (s.57)</summary>
+<ol class="st">
+<li><div class="b"><div>\(y_1'+3y_1=x_1,\quad y_2'+3y_2=x_2\)</div><p>Her giriş, kendi çıkışıyla denklemi sağlar.</p></div></li>
+<li><div class="b"><div>İlkini a, ikincisini b ile çarpıp topla: \((ay_1+by_2)'+3(ay_1+by_2)=ax_1+bx_2\)</div><p>Toplamın türevi, türevlerin toplamıdır.</p></div></li>
+<li><div class="b"><div>Bu denklem "giriş \(ax_1+bx_2\) iken çıkış \(ay_1+by_2\)" diyor</div><p>Lineerliğin tanımı tam olarak budur.</p></div></li>
+<li class="ans"><div>Lineer (başlangıç koşulları sıfırken).</div></li>
+</ol>
+</details>
+<h3>2. Zamanla değişmez mi?</h3>
+<p>Aynı girişi 2 saniye geç verince çıkış da aynen 2 saniye geç geliyorsa sistem zamanla değişmez. İki hesap yap ve karşılaştır:</p>
+<ol><li><b>Girişi geciktir:</b> x'in parantezinin içinden \(t_0\) çıkar, başka hiçbir yere dokunma.</li><li><b>Çıkışı geciktir:</b> y'nin formülündeki <b>her</b> t yerine \(t-t_0\) yaz.</li></ol>
+<h3>\(y(t)=x(t)\cos\omega_ct\) (s.63)</h3>
+<ol class="st">
+<li><div class="b"><div>Girişi geciktir: \(x(t-t_0)\cos\omega_ct\)</div><p>Yalnızca x değişti. cos sistemin parçasıdır, girişin geciktiğinden haberi yoktur.</p></div></li>
+<li><div class="b"><div>Çıkışı geciktir: \(x(t-t_0)\cos\omega_c(t-t_0)\)</div><p>Bu kez bütün t'ler değişti.</p></div></li>
+<li><div class="b"><div>Farklılar</div><p>cos'ların içleri tutmuyor.</p></div></li>
+<li class="ans"><div>Zamanla değişir. İpucu: x'in önünde t'ye bağlı katsayı varsa sistem zamanla değişir.</div></li>
+</ol>
+<h3>\(y(t)=x(2t)\) (s.64–65)</h3>
+<ol class="st">
+<li><div class="b"><div>Girişi geciktir: \(x(2t-t_0)\)</div><p>Parantezin içi \(2t\) idi, ondan \(t_0\) çıkardık.</p></div></li>
+<li><div class="b"><div>Çıkışı geciktir: \(x(2(t-t_0))=x(2t-2t_0)\)</div><p>t yerine \(t-t_0\) koyduk, 2 ikisine de dağıldı.</p></div></li>
+<li><div class="b"><div>Farklılar</div><p>Girişi 2 geciktirirsen çıkış yalnızca 1 gecikir, çünkü sistem zamanı sıkıştırıyor. Slayt 65'teki iki şekil bunu gösterir.</p></div></li>
+<li class="ans"><div>Zamanla değişir.</div></li>
+</ol>
+<details><summary>\(y[n]=3x[n-1]\) (s.63)</summary>
+<ol class="st">
+<li><div class="b"><div>Girişi geciktir: \(3x[n-1-n_0]\)</div><p>Parantezin içinden \(n_0\) çıkardık.</p></div></li>
+<li><div class="b"><div>Çıkışı geciktir: \(3x[(n-n_0)-1]\)</div><p>n yerine \(n-n_0\).</p></div></li>
+<li class="ans"><div>İkisi de \(3x[n-1-n_0]\). Zamanla değişmez.</div></li>
+</ol>
+</details>
+<details><summary>\(y(t)=\int_{-\infty}^tx(\tau)\,d\tau\) (s.62, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>Girişi geciktir: \(\int_{-\infty}^tx(\tau-t_0)\,d\tau\)</div><p>Yalnızca x'in içi değişti.</p></div></li>
+<li><div class="b"><div>\(\sigma=\tau-t_0\) de: \(\int_{-\infty}^{t-t_0}x(\sigma)\,d\sigma\)</div><p>Değişken değişince üst sınır da değişir: \(\tau=t\) iken \(\sigma=t-t_0\).</p></div></li>
+<li><div class="b"><div>Çıkışı geciktir: \(\int_{-\infty}^{t-t_0}x(\tau)\,d\tau\)</div><p>t yalnızca üst sınırda vardı.</p></div></li>
+<li class="ans"><div>Aynılar, τ ile σ yalnızca addır. Zamanla değişmez.</div></li>
+</ol>
+</details>
+<details><summary>\(y'+y=x\) (s.62)</summary>
+<ol class="st">
+<li><div class="b"><div>Denklemde her t yerine \(t-t_0\) yaz: \(y'(t-t_0)+y(t-t_0)=x(t-t_0)\)</div><p>Denklem her an için geçerli, o an için de.</p></div></li>
+<li><div class="b"><div>Yani giriş \(x(t-t_0)\) iken çıkış \(y(t-t_0)\)</div><p>Değişmezliğin tanımı.</p></div></li>
+<li class="ans"><div>Zamanla değişmez, çünkü katsayılar sabit. \(y'+t\,y=x\) olsaydı t katsayısı bunu bozardı.</div></li>
+</ol>
+</details>
+<h3>3. Nedensel mi?</h3>
+<p>Çıkışı hesaplamak için girişin <b>geleceğini</b> bilmek gerekiyor mu? x'in parantezinin içine bak: <b>her</b> t için t'den büyük olmamalı. Bir tane kötü t bulman yeter.</p>
+<div class="scroll"><table><tr><th>Sistem</th><th>Deneme</th><th>Sonuç</th></tr>
+<tr><td>\(x(t-1)\) (s.59)</td><td>\(t-1\) her zaman geçmişte</td><td>nedensel</td></tr>
+<tr><td>\(x(t+2)\) (s.59)</td><td>\(y(0)=x(2)\), gelecek</td><td>değil</td></tr>
+<tr><td>\(x[-n]\) (s.59)</td><td>\(y[4]=x[-4]\) geçmiş, ama \(y[-4]=x[4]\) gelecek</td><td>değil. Negatif n'leri de dene</td></tr>
+<tr><td>\(x[1-n]\) (s.59)</td><td>\(y[0]=x[1]\), gelecek</td><td>değil</td></tr>
+<tr><td>\(x[n/2]\) (s.59)</td><td>\(y[-2]=x[-1]\), gelecek</td><td>değil. Slaytta nedensel yazıyor</td></tr>
+<tr><td>\(x(t)\cos(t+1)\) (s.60)</td><td>x'in içi yalnızca t</td><td>nedensel. cos'un içi önemsiz, o giriş değil katsayı</td></tr>
+<tr><td>\(2x(t)-x(t-1)+3x(t-2)\) (s.60, ödev)</td><td>içler t, \(t-1\), \(t-2\)</td><td>nedensel</td></tr>
+<tr><td>\(2x^2[n+1]\) (s.60, ödev)</td><td>\(y[0]=2x^2[1]\), gelecek</td><td>değil</td></tr></table></div>
+<h3>4. Kararlı mı?</h3>
+<p>Sınırlı <b>her</b> giriş sınırlı çıkış vermeli. İki farklı kanıt yolu var:</p>
+<ul><li><b>Kararlı demek için:</b> \(|x|\le B\) varsay ve \(|y|\) için bir üst sınır bul.</li><li><b>Kararsız demek için:</b> çıkışı sonsuza götüren <b>tek</b> bir sınırlı giriş bul. Önce \(x=1\) ve \(x=u(t)\)'yi dene.</li></ul>
+<h3>Kararlı örnek: \(y=e^{x(t)}\) (s.68)</h3>
+<ol class="st">
+<li><div class="b"><div>\(-B\le x(t)\le B\)</div><p>Girişin sınırlı olduğunu varsaydık. B herhangi bir sayı olabilir.</p></div></li>
+<li><div class="b"><div>\(e^{x(t)}\le e^B\)</div><p>Üstel artan bir fonksiyondur, en büyük değerini x en büyükken alır.</p></div></li>
+<li class="ans"><div>\(|y|\le e^B\). Büyük olabilir ama sonludur: kararlı.</div></li>
+</ol>
+<h3>Kararsız örnek: \(y=t\,x(t)\) (s.68)</h3>
+<ol class="st">
+<li><div class="b"><div>\(x(t)=1\) seç</div><p>Olabilecek en sakin sınırlı giriş.</p></div></li>
+<li><div class="b"><div>\(y(t)=t\)</div><p>Zaman geçtikçe sınırsız büyür.</p></div></li>
+<li class="ans"><div>Kararsız. Tek örnek yetti.</div></li>
+</ol>
+<details><summary>\(\int_{-\infty}^tx(\tau)\,d\tau\) ve \(2n\,x[n]\) (s.66, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(x=u(t)\) ver: \(y=t\,u(t)\)</div><p>Basamağın integrali rampadır, sonsuza gider.</p></div></li>
+<li><div class="b"><div>\(x[n]=1\) ver: \(y[n]=2n\)</div><p>n büyüdükçe büyür.</p></div></li>
+<li class="ans"><div>İkisi de kararsız.</div></li>
+</ol>
+</details>
+<details><summary>\(\sin[x(t)]\) ve \(x[1-n]\) (s.66)</summary>
+<ol class="st">
+<li><div class="b"><div>\(|\sin(\cdot)|\le1\)</div><p>İçine ne gelirse gelsin.</p></div></li>
+<li><div class="b"><div>\(|x[1-n]|\le B\)</div><p>Değerler aynı, yalnızca sıraları değişti.</p></div></li>
+<li class="ans"><div>İkisi de kararlı.</div></li>
+</ol>
+</details>
+<h3>Dört soru birden</h3>
+<h3>\(y[n]=x[1-n]\) (s.67)</h3>
+<ol class="st">
+<li><div class="b"><div>Lineer: iki yoldan da \(ax_1[1-n]+bx_2[1-n]\)</div><p>Yalnızca indis değişiyor, değerler birbirine karışmıyor.</p></div></li>
+<li><div class="b"><div>Zamanla değişir: girişi geciktir \(x[1-n-n_0]\), çıkışı geciktir \(x[1-(n-n_0)]=x[1-n+n_0]\)</div><p>\(n_0\)'ların işareti ters. Ayna, gecikmeyi öbür yöne çevirir.</p></div></li>
+<li><div class="b"><div>Nedensel değil: \(y[0]=x[1]\)</div><p>0 anında 1 anını bilmesi gerekir.</p></div></li>
+<li><div class="b"><div>Kararlı: \(|y|\le B\)</div><p>Değerler değişmiyor.</p></div></li>
+</ol>
+<details><summary>\(y(t)=\frac{x(t)}{1+x(t-1)}\) (s.67, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>Lineer değil</div><p>Girişi 2 katına çıkar: \(\frac{2x(t)}{1+2x(t-1)}\). Lineer olsaydı \(\frac{2x(t)}{1+x(t-1)}\) çıkmalıydı.</p></div></li>
+<li><div class="b"><div>Zamanla değişmez</div><p>İki hesap da \(\frac{x(t-t_0)}{1+x(t-1-t_0)}\) verir. x'in dışında hiç t yok.</p></div></li>
+<li><div class="b"><div>Nedensel</div><p>x'in içleri t ve \(t-1\).</p></div></li>
+<li><div class="b"><div>Kararsız</div><p>Giriş sabit −1 olsun, sınırlıdır. Payda \(1-1=0\) olur, çıkış sonsuza gider.</p></div></li>
+</ol>
+</details>
+<div class="two"><div>
+<h3>Bir bakışta ipuçları</h3>
+<table><tr><th>Görürsen</th><th>Bozulan özellik</th></tr><tr><td>\(x^2\), \(\sin x\), \(e^x\), iki x'in çarpımı, eklenen sabit</td><td>lineerlik</td></tr><tr><td>x'in önünde t ya da n, \(x(2t)\), \(x(-t)\)</td><td>zamanla değişmezlik</td></tr><tr><td>\(x(t+1)\), \(x(2t)\), \(x(-t)\)</td><td>nedensellik</td></tr><tr><td>\(\int_{-\infty}^t\), t ile çarpma, sıfır olabilen payda</td><td>kararlılık</td></tr></table>
+<div class="trap"><b>Tuzak</b>Sayıyla deneme (1→1, 2→4, 3→9) yalnızca lineer <b>olmadığını</b> kanıtlar. Denemenin tutması lineer olduğunu göstermez, onun için harflerle test gerekir.</div>
+<p>İpuçları hızlı tahmin içindir. Sınavda puanı kanıt alır, yukarıdaki iki satırlık testleri yaz.</p>
+</div><div>
+<div class="lab"><h3>Sistem oyunu</h3><p id="gk" class="cap"></p><div id="gs" style="font-size:1.2em;min-height:3.4em"></div><div id="gb"></div><div class="row"><button class="go" id="gc">Kontrol et</button><button id="gn">Sıradaki sistem</button></div><p id="gw" class="say" aria-live="polite"></p></div>
+</div></div>
+</div></section>
+<section class="band lesson" id="d8" data-t="Konvolüsyon"><div class="in"><h2>Ders 8. Konvolüsyon integrali</h2><p class="src">Slayt 69–83</p><p class="goal">Girişi ve impuls cevabını bildiğin bir sistemin çıkışını hesaplayacaksın. Dersin kalbi burası, acele etme.</p>
+<h3>Formül nereden geliyor?</h3>
+<p>Odada bir kez el çırp ve yankıyı dinle. O yankı, odanın tek vuruşa verdiği cevaptır: <b>impuls cevabı</b> h(t). Müzik ise art arda sayısız vuruştur. Her vuruş kendi yankısını başlatır, duyduğun şey bu yankıların toplamıdır. Bu toplamın adı konvolüsyondur.</p>
+<h3>Beş adımda konvolüsyon (s.69)</h3>
+<ol class="st">
+<li><div class="b"><div>\(x(t)=\int x(\tau)\,\delta(t-\tau)\,d\tau\)</div><p>Her sinyal yan yana dizilmiş vuruşlardır (Ders 5). τ anındaki vuruşun büyüklüğü \(x(\tau)\).</p></div></li>
+<li><div class="b"><div>\(\delta(t)\to h(t)\)</div><p>h'nin tanımı: tek vuruş girince çıkan sinyal.</p></div></li>
+<li><div class="b"><div>\(\delta(t-\tau)\to h(t-\tau)\)</div><p>Sistem <b>zamanla değişmez</b>: τ kadar geç gelen vuruşun yankısı da τ kadar geç başlar.</p></div></li>
+<li><div class="b"><div>\(x(\tau)\,\delta(t-\tau)\to x(\tau)\,h(t-\tau)\)</div><p>Sistem <b>lineer</b>: vuruş kaç kat güçlüyse yankı o kadar kat güçlü.</p></div></li>
+<li><div class="b"><div>\(y(t)=\int_{-\infty}^{\infty}x(\tau)\,h(t-\tau)\,d\tau\)</div><p>Yine lineerlik: vuruşların toplamına verilen cevap, cevapların toplamıdır.</p></div></li>
+<li class="ans"><div>\(y=x*h\). İki özelliği de kullandık. Bu yüzden konvolüsyon yalnızca LTI (lineer ve zamanla değişmez) sistemlerde geçerlidir.</div></li>
+</ol>
+<p><b>τ ile t'yi karıştırma.</b> t, çıkışı okuduğun andır ve integral boyunca <b>sabittir</b>. τ ise geçmişteki vuruşları tek tek gezen değişkendir. Sonuçta τ kalmaz, yalnızca t kalır.</p>
+<div class="two"><div>
+<h3>h(t−τ) nasıl çizilir?</h3>
+<ol class="st">
+<li><div class="b"><div>\(h(\tau)\)</div><p>Yatay eksenin adını τ yap. Şekil aynı kalır (kesikli çizgi).</p></div></li>
+<li><div class="b"><div>\(h(-\tau)\)</div><p><b>Katla:</b> düşey eksene göre aynala. Kaydırıcı \(t=0\)'dayken gördüğün budur.</p></div></li>
+<li><div class="b"><div>\(h(t-\tau)=h(-(\tau-t))\)</div><p><b>Ötele:</b> τ'dan t çıkarılıyor, yani katlanmış şekil t kadar sağa gider. t eksiyse sola.</p></div></li>
+<li><div class="b"><div>h'nin c noktası \(\tau=t-c\)'ye gelir</div><p>Parantezin içini c'ye eşitle: \(t-\tau=c\). h, 0 ile 2 arasındaysa pencere \(t-2\) ile t arasında olur.</p></div></li>
+</ol>
+</div><div>
+<div class="lab"><h3>Katla ve ötele</h3><svg id="k1" style="height:210px" role="img" aria-label="h(τ) ve katlanıp ötelenmiş h(t−τ)"></svg><label for="kt">t<input type="range" id="kt" min="-3" max="4" step="0.5" value="0"><output id="kto"></output></label><p class="say" id="ksay"></p></div>
+</div></div>
+<h3>Grafik yöntemin tarifi</h3>
+<ol><li>Kolay olanı seç, katla ve t kadar ötele. Hangisini seçersen seç sonuç aynıdır: \(x*h=h*x\).</li><li><b>Aralıkları bul:</b> x'in her köşesini h'nin her köşesiyle topla. Çıkan sayılar, y'nin formülünün değiştiği yerlerdir.</li><li><b>Her aralıkta sınırları bul:</b> alt sınır iki başlangıcın <b>büyüğü</b>, üst sınır iki bitişin <b>küçüğüdür</b>. Alt sınır üst sınırı geçiyorsa örtüşme yoktur, sonuç 0.</li><li>İki sinyalin formülünü çarp, bu sınırlarda integral al.</li><li>Kontrol et: komşu formüller sınırda aynı değeri vermeli.</li></ol>
+<div class="two"><div>
+<h3>x=u(t), h: −2…0'da \(2+t\), 0…2'de 2 (s.75–78)</h3>
+<ol class="st">
+<li><div class="b"><div>Aralıklar: \(0+\{-2,0,2\}\), yani −2, 0 ve 2</div><p>Basamağın tek köşesi 0'da, h'nin köşeleri −2, 0 ve 2'de.</p></div></li>
+<li><div class="b"><div>x'i katla: \(u(t-\tau)\), t'nin solunda 1 <button class="g" data-c="0,-3">Grafikte gör</button></div><p>Basamak katlanınca da 1'dir, integral kolay kalır. Pencere −∞ ile t arası.</p></div></li>
+<li><div class="b"><div>\(t&lt;-2\): \(y=0\) <button class="g" data-c="0,-2.5">Grafikte gör</button></div><p>h −2'de başlıyor, basamağın ucu oraya henüz varmadı. Çarpım her yerde 0.</p></div></li>
+<li><div class="b"><div>\(-2&lt;t&lt;0\): \(\int_{-2}^t(2+\tau)\,d\tau\) <button class="g" data-c="0,-1">Grafikte gör</button></div><p>Alt sınır h'nin başlangıcı, üst sınır basamağın ucu. Bu bölgede \(h(\tau)=2+\tau\).</p></div></li>
+<li><div class="b"><div>\(=\left[2\tau+\frac{\tau^2}2\right]_{-2}^t=\frac{t^2}2+2t+2\)</div><p>\(\tau=t\) koy: \(2t+\frac{t^2}2\). \(\tau=-2\) koy: \(-4+2=-2\). Çıkarınca +2.</p></div></li>
+<li><div class="b"><div>\(0&lt;t&lt;2\): \(\int_{-2}^0(2+\tau)\,d\tau+\int_0^t2\,d\tau=2+2t\) <button class="g" data-c="0,1">Grafikte gör</button></div><p>h'nin formülü 0'da değişiyor, integral orada ikiye bölünür. İlk parça üçgenin tamamı: \(\frac{2\cdot2}2=2\).</p></div></li>
+<li><div class="b"><div>\(t&gt;2\): \(2+2\cdot2=6\) <button class="g" data-c="0,3">Grafikte gör</button></div><p>Basamak h'nin tamamını kapladı, alan artık değişmez.</p></div></li>
+<li><div class="b"><div>Kontrol: \(t=0\)'da 2 ve 2, \(t=2\)'de 6 ve 6</div><p>Komşu formüller sınırlarda tutuyor.</p></div></li>
+</ol>
+<h3>\(e^{-at}u(t)*u(t)\), \(a&gt;0\) (s.79–80)</h3>
+<ol class="st">
+<li><div class="b"><div>\(t&lt;0\): \(y=0\) <button class="g" data-c="1,-1">Grafikte gör</button></div><p>Üstel 0'da başlar, basamağın ucu henüz solda.</p></div></li>
+<li><div class="b"><div>\(t&gt;0\): \(\int_0^te^{-a\tau}d\tau\) <button class="g" data-c="1,1.5">Grafikte gör</button></div><p>Alt sınır üstelin başlangıcı, üst sınır basamağın ucu.</p></div></li>
+<li><div class="b"><div>\(=\left[\frac{e^{-a\tau}}{-a}\right]_0^t=\frac{1-e^{-at}}a\)</div><p>Ders 0'daki üstel integral. \(\frac{e^{-at}-1}{-a}\)'da eksiyi paya dağıttık.</p></div></li>
+<li><div class="b"><div>\(t\to\infty\): \(y\to\frac1a\) <button class="g" data-c="1,5.5">Grafikte gör</button></div><p>Üstel söner, alan artık büyümez. Kondansatörün dolma eğrisi de budur.</p></div></li>
+<li class="ans"><div>\(y(t)=\frac1a\left(1-e^{-at}\right)u(t)\)</div></li>
+</ol>
+<h3>0–1'de \(t^2\) ile −1…1 birim darbe (s.81–83)</h3>
+<ol class="st">
+<li><div class="b"><div>Aralıklar: \(\{0,1\}+\{-1,1\}\), yani −1, 0, 1, 2</div><p>Dört toplam: \(0-1,\;1-1,\;0+1,\;1+1\).</p></div></li>
+<li><div class="b"><div>Darbeyi katla, ötele: pencere \(t-1\) ile \(t+1\) arası</div><p>Darbe simetrik, katlamak onu değiştirmez.</p></div></li>
+<li><div class="b"><div>\(t&lt;-1\): 0 <button class="g" data-c="2,-1.5">Grafikte gör</button></div><p>Pencerenin sağ ucu \(t+1\) henüz 0'a varmadı.</p></div></li>
+<li><div class="b"><div>\(-1&lt;t&lt;0\): \(\int_0^{t+1}\tau^2d\tau=\frac{(t+1)^3}3\) <button class="g" data-c="2,-0.5">Grafikte gör</button></div><p>Başlangıçların büyüğü 0, bitişlerin küçüğü \(t+1\).</p></div></li>
+<li><div class="b"><div>\(0&lt;t&lt;1\): \(\int_0^1\tau^2d\tau=\frac13\) <button class="g" data-c="2,0.5">Grafikte gör</button></div><p>Pencere sinyali tamamen örttü, alan sabit.</p></div></li>
+<li><div class="b"><div>\(1&lt;t&lt;2\): \(\int_{t-1}^1\tau^2d\tau=\frac13-\frac{(t-1)^3}3\) <button class="g" data-c="2,1.5">Grafikte gör</button></div><p>Pencerenin sol ucu \(t-1\) içeri girdi, alan azalıyor.</p></div></li>
+<li><div class="b"><div>\(t&gt;2\): 0. Kontrol: \(t=0\) ve \(t=1\)'de ⅓, \(t=2\)'de 0</div><p>Komşu formüller sınırlarda tutuyor.</p></div></li>
+</ol>
+<details><summary>0–1 birim darbe ile 0–2'de t (s.78, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>Aralıklar: \(\{0,1\}+\{0,2\}\), yani 0, 1, 2, 3. Pencere \(t-1\) ile t arası</div><p>Kısa olanı, yani darbeyi katlayıp öteledik.</p></div></li>
+<li><div class="b"><div>\(0&lt;t&lt;1\): \(\int_0^t\tau\,d\tau=\frac{t^2}2\) <button class="g" data-c="3,0.6">Grafikte gör</button></div><p>Pencerenin sol ucu hâlâ dışarıda, alt sınır 0.</p></div></li>
+<li><div class="b"><div>\(1&lt;t&lt;2\): \(\int_{t-1}^t\tau\,d\tau=\frac{t^2-(t-1)^2}2=t-\frac12\) <button class="g" data-c="3,1.5">Grafikte gör</button></div><p>Pencere tamamen içeride. Kareyi aç: \(t^2-(t^2-2t+1)=2t-1\), yarısı \(t-\frac12\).</p></div></li>
+<li><div class="b"><div>\(2&lt;t&lt;3\): \(\int_{t-1}^2\tau\,d\tau=2-\frac{(t-1)^2}2\) <button class="g" data-c="3,2.5">Grafikte gör</button></div><p>Pencerenin sağ ucu sinyali geçti, üst sınır 2'de kaldı.</p></div></li>
+<li><div class="b"><div>Kontrol: \(t=1\)'de ½ ve ½, \(t=2\)'de 1.5 ve 1.5, \(t=3\)'te 0</div><p>Dışarıda da 0. Alanı \(1\times2=2\) olmalı, o da tutuyor.</p></div></li>
+</ol>
+</details>
+<details><summary>0–1'de \(\sin\pi t\) ile 0–1 birim darbe (s.84, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>Aralıklar: \(\{0,1\}+\{0,1\}\), yani 0, 1, 2. Pencere \(t-1\) ile t arası</div><p>Yine darbeyi katladık.</p></div></li>
+<li><div class="b"><div>\(0&lt;t&lt;1\): \(\int_0^t\sin\pi\tau\,d\tau=\left[\frac{-\cos\pi\tau}\pi\right]_0^t=\frac{1-\cos\pi t}\pi\) <button class="g" data-c="4,0.6">Grafikte gör</button></div><p>sin'in integrali −cos'tur, içerideki π bölen olur. \(-\cos0=-1\), çıkarınca +1.</p></div></li>
+<li><div class="b"><div>\(1&lt;t&lt;2\): \(\int_{t-1}^1\sin\pi\tau\,d\tau=\frac{\cos\pi(t-1)-\cos\pi}\pi\) <button class="g" data-c="4,1.4">Grafikte gör</button></div><p>Alt sınır pencerenin sol ucu, üst sınır sinyalin sonu.</p></div></li>
+<li><div class="b"><div>\(=\frac{1-\cos\pi t}\pi\)</div><p>\(-\cos\pi=+1\). \(\cos(\pi t-\pi)=-\cos\pi t\), çünkü yarım tur işareti çevirir.</p></div></li>
+<li class="ans"><div>İki aralıkta da aynı ifade: 0–2'de \(\frac{1-\cos\pi t}\pi\), dışarıda 0.</div></li>
+</ol>
+</details>
+</div><div class="stick">
+<div class="lab" id="vlab"><label class="w" for="vp">Örnek<select id="vp"></select></label><svg id="v1" role="img" aria-label="Kayan sinyal ve sabit sinyal"></svg><svg id="v2" role="img" aria-label="Konvolüsyon sonucu"></svg><label for="vt">t anı<input type="range" id="vt" min="-4" max="5" step="0.05" value="0.8"><output id="vto"></output></label><div class="row"><button class="go" id="vplay">Oynat</button></div><p class="say" id="vsay" aria-live="polite"></p></div>
+<p class="cap">Çözümdeki "Grafikte gör" düğmeleri bu grafiği o adımın anına getirir.</p>
+</div></div>
+<div class="two"><div>
+<h3>Üç kontrol</h3>
+<ul><li>y'nin başlangıcı başlangıçların toplamı, bitişi bitişlerin toplamıdır.</li><li>Aralık sınırlarında iki komşu formül aynı değeri verir.</li><li>y'nin alanı = x'in alanı × h'nin alanı.</li></ul>
+<div class="q" data-k="9" data-a="2"><p>0–2 aralığındaki sinyal ile 1–4 aralığındakinin konvolüsyonu nerede var?</p><div class="row"><button>0–4</button><button>1–2</button><button>1–6</button></div><p class="why">Başlangıç 0+1, bitiş 2+4.</p></div>
+</div><div>
+<h3>Özellikler (s.70–71)</h3>
+<ul><li>\(x*h=h*x\), \(x*(h_1+h_2)=x*h_1+x*h_2\)</li><li>\(x(t)*\delta(t-t_0)=x(t-t_0)\)</li><li>\(x(t)*u(t)=\int_{-\infty}^tx(\tau)\,d\tau\)</li><li>\(x(t-a)*h(t-b)=y(t-a-b)\), gecikmeler toplanır</li><li>\(y(at)=|a|\;x(at)*h(at)\)</li></ul>
+<div class="q" data-k="10" data-a="0"><p>\(e^{-t}u(t)*\delta(t-3)\)</p><div class="row"><button>\(e^{-(t-3)}u(t-3)\)</button><button>\(e^{-3}\)</button><button>\(e^{-t}u(t-3)\)</button></div><p class="why">Kaymış impuls sinyali olduğu gibi taşır: her t yerine t−3.</p></div>
+</div></div>
+<h3>\(x(t)*\delta(t-t_0)=x(t-t_0)\) neden doğru? (s.70)</h3>
+<ol class="st">
+<li><div class="b"><div>\(\int x(\tau)\,\delta(t-\tau-t_0)\,d\tau\)</div><p>Konvolüsyonun tanımı: ikinci sinyalde t yerine \(t-\tau\).</p></div></li>
+<li><div class="b"><div>İçi \(\tau=t-t_0\)'da sıfır olur</div><p>Vuruşun yeri.</p></div></li>
+<li><div class="b"><div>\(=x(t-t_0)\)</div><p>İmpuls, x'in o noktadaki değerini seçer (Ders 5).</p></div></li>
+</ol>
+<h3>Grafiksiz çözüm: basamaklar sınırı belirler</h3>
+<h3>\(h=e^{-3t}u(t)\), giriş \(u(t)\) (s.73)</h3>
+<ol class="st">
+<li><div class="b"><div>\(y(t)=\int_{-\infty}^\infty u(\tau)\,e^{-3(t-\tau)}\,u(t-\tau)\,d\tau\)</div><p>h'deki <b>her</b> t yerine \(t-\tau\) yaz, basamağın içine de.</p></div></li>
+<li><div class="b"><div>\(u(\tau)\) için \(\tau&gt;0\), \(u(t-\tau)\) için \(\tau&lt;t\)</div><p>Çarpım ancak iki basamak da 1 iken vardır: \(0&lt;\tau&lt;t\). Slaytta bu koşul hatalı yazılmış.</p></div></li>
+<li><div class="b"><div>\(y=e^{-3t}\int_0^te^{3\tau}d\tau\)</div><p>\(e^{-3(t-\tau)}=e^{-3t}e^{3\tau}\). İçinde τ olmayan çarpan integralin dışına çıkar.</p></div></li>
+<li><div class="b"><div>\(=e^{-3t}\cdot\frac{e^{3t}-1}3\)</div><p>Üstelin integrali, \(c=3\).</p></div></li>
+<li><div class="b"><div>\(=\frac13\left(1-e^{-3t}\right)\)</div><p>Çarpmayı dağıt: \(e^{-3t}\cdot e^{3t}=1\).</p></div></li>
+<li class="ans"><div>\(y(t)=\frac13(1-e^{-3t})u(t)\). Sondaki \(u(t)\), \(t&lt;0\) iken \(0&lt;\tau&lt;t\) aralığı boş olduğu için var.</div></li>
+</ol>
+<h3>\(e^{-t^2}*2t^2\) (s.72)</h3>
+<ol class="st">
+<li><div class="b"><div>\(y(t)=\int_{-\infty}^\infty e^{-\tau^2}\cdot2(t-\tau)^2d\tau\)</div><p>Kolay olan \(2t^2\)'yi kaydırdık. Üsteli kaydırsaydık içindeki kareyi açmak zorunda kalırdık.</p></div></li>
+<li><div class="b"><div>\(2(t-\tau)^2=2t^2-4t\tau+2\tau^2\)</div><p>Kareyi aç. Amaç, t'li çarpanları integralin dışına alabilmek.</p></div></li>
+<li><div class="b"><div>\(2t^2\int e^{-\tau^2}d\tau-4t\int\tau e^{-\tau^2}d\tau+2\int\tau^2e^{-\tau^2}d\tau\)</div><p>İntegral τ üzerinden, t ise sabit.</p></div></li>
+<li><div class="b"><div>Birincisi \(\sqrt\pi\)</div><p>Gauss integrali. Hazır bilinen bir sonuçtur.</p></div></li>
+<li><div class="b"><div>İkincisi 0</div><p>\(\tau e^{-\tau^2}\) tek fonksiyondur. Sol yarısı sağ yarısını götürür (Ders 4).</p></div></li>
+<li><div class="b"><div>Üçüncüsü \(\frac{\sqrt\pi}2\)</div><p>Bu da hazır sonuç. Kısmi integralle \(u=\tau\) seçerek gösterilir.</p></div></li>
+<li class="ans"><div>\(y(t)=2\sqrt\pi\,t^2+\sqrt\pi\)</div></li>
+</ol>
+<details><summary>\(e^{-2t^2}*t\) (s.72, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(\int e^{-2\tau^2}(t-\tau)\,d\tau\)</div><p>Yine kolay olanı, t'yi kaydır.</p></div></li>
+<li><div class="b"><div>\(t\int e^{-2\tau^2}d\tau-\int\tau e^{-2\tau^2}d\tau\)</div><p>Dağıttık ve sabit olan t'yi dışarı aldık.</p></div></li>
+<li><div class="b"><div>İkincisi 0</div><p>Tek fonksiyonun simetrik aralıktaki integrali.</p></div></li>
+<li><div class="b"><div>\(\int e^{-2\tau^2}d\tau=\sqrt{\frac\pi2}\)</div><p>Genel hali \(\int e^{-a\tau^2}d\tau=\sqrt{\frac\pi a}\), burada \(a=2\).</p></div></li>
+<li class="ans"><div>\(y(t)=\sqrt{\frac\pi2}\;t\approx1.253\,t\)</div></li>
+</ol>
+</details>
+<details><summary>\(tu(t)*u(t)\) (s.74, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(\int_0^t\tau\,d\tau\)</div><p>İki basamak sınırı yine 0…t yaptı. Bu aralıkta \(u(t-\tau)=1\), geriye τ kaldı.</p></div></li>
+<li><div class="b"><div>\(=\frac{t^2}2\)</div><p>Düz integral.</p></div></li>
+<li class="ans"><div>\(\frac{t^2}2u(t)\). Bir sinyali \(u(t)\) ile konvolüsyona sokmak, onun integralini almaktır.</div></li>
+</ol>
+</details>
+</div></section>
+<section class="band lesson" id="d9" data-t="h(t) okumak"><div class="in"><h2>Ders 9. h(t)'ye bakıp sistemi tanımak</h2><p class="src">Slayt 84–89 ve 97–100</p><p class="goal">Bir LTI sistemin belleğini, nedenselliğini ve kararlılığını yalnızca h'ye bakarak söyleyecek, blokları tek bir h'de birleştireceksin.</p>
+<div class="two"><div>
+<p>Konvolüsyonu şöyle yaz: \(y(t)=\int h(\tau)\,x(t-\tau)\,d\tau\). \(x(t-\tau)\), girişin <b>τ saniye önceki</b> değeridir. \(h(\tau)\) da o değere verilen ağırlıktır. Yani h, "geçmişin hangi anını ne kadar önemsiyorum" listesidir. Üç kural da buradan çıkar:</p>
+<table><tr><th>Özellik</th><th>Koşul</th><th>Neden</th></tr><tr><td>Belleksiz</td><td>h yalnızca \(K\delta(t)\)</td><td>Ağırlık yalnızca \(\tau=0\)'da, yani şimdide olmalı.</td></tr><tr><td>Nedensel</td><td>\(t&lt;0\)'da \(h=0\)</td><td>Negatif τ gelecek demektir, ağırlığı 0 olmalı.</td></tr><tr><td>Kararlı</td><td>\(\int|h|\,dt&lt;\infty\)</td><td>\(|x|\le B\) ise \(|y|\le B\int|h|\,dt\). Alan sonluysa çıkış sınırlıdır.</td></tr></table>
+<p style="margin-top:1em">Ayrıkta aynısı geçerli: \(K\delta[n]\), \(n&lt;0\)'da \(h[n]=0\) ve \(\sum|h[n]|&lt;\infty\).</p>
+</div><div>
+<div class="trap"><b>Slaytta hata: s.88 ve s.100</b>\(e^{-t}u(t)\) ve \(nu[n]\) için "belleksiz" yazıyor. İkisi de sıfırdan başka anlarda sıfır değil, yani <b>bellekli</b>. s.87 ve s.99'daki kural doğru olan. Hocana sormaya değer.</div>
+<div class="q" data-k="11" data-a="1"><p>\(h(t)=e^{2t}u(t)\)</p><div class="row"><button>Kararlı, nedensel</button><button>Kararsız, nedensel</button><button>Kararlı, nedensel değil</button></div><p class="why">t&lt;0'da 0 olduğundan nedensel. Üstel büyür, alanı sonsuz, kararsız.</p></div>
+</div></div>
+<h3>Adım adım: \(h(t)=e^{-t}u(t)\) (s.88)</h3>
+<ol class="st">
+<li><div class="b"><div>Bellek: \(h(1)=e^{-1}\approx0.37\ne0\)</div><p>1 saniye önceki girişe 0.37 ağırlık veriyor, yani geçmişi hatırlıyor: bellekli.</p></div></li>
+<li><div class="b"><div>Nedensellik: \(t&lt;0\)'da \(u(t)=0\)</div><p>Geleceğe hiç ağırlık yok: nedensel.</p></div></li>
+<li><div class="b"><div>Kararlılık: \(\int_0^\infty e^{-t}dt=1\)</div><p>Alan sonlu: kararlı.</p></div></li>
+</ol>
+<details><summary>\(h(t)=4\delta(t)\) (s.89)</summary>
+<ol class="st">
+<li><div class="b"><div>\(y(t)=x(t)*4\delta(t)=4x(t)\)</div><p>Çıkış yalnızca şu andaki girişe bağlı: belleksiz.</p></div></li>
+<li><div class="b"><div>\(t&lt;0\)'da \(h=0\)</div><p>Nedensel.</p></div></li>
+<li><div class="b"><div>\(\int4\delta(t)\,dt=4\)</div><p>Sonlu: kararlı. Bu sistem 4 kat yükselten bir yükselteçtir.</p></div></li>
+</ol>
+</details>
+<details><summary>\(h(t)=\cos(\pi t)\,u(t+1)\) (s.89, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>Bellekli</div><p>\(t=0\) dışında da sıfırdan farklı.</p></div></li>
+<li><div class="b"><div>Nedensel değil</div><p>\(u(t+1)\) −1'de açılır. −1 ile 0 arasında \(h\ne0\), gelecekteki girişe ağırlık veriyor.</p></div></li>
+<li><div class="b"><div>Kararsız</div><p>\(|\cos\pi t|\) hiç sönmez. Her periyot aynı alanı ekler, toplam sonsuz olur.</p></div></li>
+</ol>
+</details>
+<details><summary>\(h[n]=n\,u[n]\) ve \(h[n]=\alpha^{n-1}u[n-2]\), \(|\alpha|&lt;1\) (s.100)</summary>
+<ol class="st">
+<li><div class="b"><div>\(nu[n]\): bellekli ve nedensel</div><p>\(h[1]=1\ne0\), \(n&lt;0\)'da 0.</p></div></li>
+<li><div class="b"><div>\(\sum_{n\ge0}n=\infty\)</div><p>Terimler büyüdükçe toplam da büyür: kararsız.</p></div></li>
+<li><div class="b"><div>\(\alpha^{n-1}u[n-2]\): bellekli ve nedensel</div><p>n=2'de başlar, öncesi 0.</p></div></li>
+<li><div class="b"><div>\(\sum_{n\ge2}|\alpha|^{n-1}=|\alpha|+|\alpha|^2+\dots=\frac{|\alpha|}{1-|\alpha|}\)</div><p>\(|\alpha|\) parantezine alınca geometrik toplam kalır. Sonlu: kararlı.</p></div></li>
+</ol>
+</details>
+<h3>Blokları birleştirmek (s.84–87)</h3>
+<p><b>Seri</b> bağlıda ilkinin çıkışı ikincinin girişidir: \(h=h_1*h_2\). <b>Paralel</b> bağlıda çıkışlar toplanır: \(h=h_1+h_2\).</p>
+<h3>Sık lazım olan sonuç: \(e^{-at}u(t)*e^{-bt}u(t)\), \(a\ne b\)</h3>
+<ol class="st">
+<li><div class="b"><div>\(\int_0^te^{-a\tau}\,e^{-b(t-\tau)}\,d\tau\)</div><p>İkincisini kaydırdık. Basamaklar sınırı 0…t yaptı.</p></div></li>
+<li><div class="b"><div>\(=e^{-bt}\int_0^te^{(b-a)\tau}d\tau\)</div><p>\(e^{-bt}\)'de τ yok, dışarı çıktı. Kalan üsler toplandı: \(-a\tau+b\tau\).</p></div></li>
+<li><div class="b"><div>\(=e^{-bt}\cdot\frac{e^{(b-a)t}-1}{b-a}\)</div><p>Üstelin integrali, \(c=b-a\).</p></div></li>
+<li><div class="b"><div>\(=\frac{e^{-at}-e^{-bt}}{b-a}\)</div><p>Dağıt: \(e^{-bt}\cdot e^{bt-at}=e^{-at}\).</p></div></li>
+<li class="ans"><div>\(\frac{e^{-at}-e^{-bt}}{b-a}\,u(t)\)</div></li>
+</ol>
+<h3>Dört blok: \(3\delta(t)\) ile \(2e^{-t}u(t)\) seri, \(4e^{-2t}u(t)\) ile \(e^{-3t}u(t)\) seri, iki kol paralel (s.85–86)</h3>
+<ol class="st">
+<li><div class="b"><div>Birinci kol: \(3\delta(t)*2e^{-t}u(t)=6e^{-t}u(t)\)</div><p>δ ile konvolüsyon sinyali değiştirmez, yalnızca 3 ile çarpar.</p></div></li>
+<li><div class="b"><div>İkinci kol: \(4\cdot\frac{e^{-2t}-e^{-3t}}{3-2}\,u(t)\)</div><p>Az önceki sonuç, \(a=2\) ve \(b=3\).</p></div></li>
+<li><div class="b"><div>Topla</div><p>Kollar paralel, çıkışlar toplanır.</p></div></li>
+<li class="ans"><div>\(h(t)=6e^{-t}u(t)+4\left(e^{-2t}-e^{-3t}\right)u(t)\)</div></li>
+</ol>
+<details><summary>\(2e^{-t}u(t)\) ile \(4e^{-2t}u(t)\) seri (s.87, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(2\cdot4\cdot\left[e^{-t}u(t)*e^{-2t}u(t)\right]\)</div><p>Sabit çarpanlar konvolüsyonun dışına çıkar.</p></div></li>
+<li><div class="b"><div>\(=8\cdot\frac{e^{-t}-e^{-2t}}{2-1}\)</div><p>\(a=1\), \(b=2\).</p></div></li>
+<li class="ans"><div>\(h(t)=8\left(e^{-t}-e^{-2t}\right)u(t)\)</div></li>
+</ol>
+</details>
+<h3>Basamak cevabı (s.98–99)</h3>
+<p>Sisteme basamak verince çıkan sinyale <b>basamak cevabı</b> s denir. Basamakla konvolüsyon biriktirmektir, o yüzden s, h'nin birikmiş toplamıdır. Geri dönmek için art arda iki değerin farkını al:</p>
+<p>$$s[n]=\sum_{k=-\infty}^nh[k]\qquad h[n]=s[n]-s[n-1]$$</p>
+<h3>\(h[n]=3\delta[n]+\delta[n-1]\)</h3>
+<ol class="st">
+<li><div class="b"><div>\(s[n]=3u[n]+u[n-1]\)</div><p>\(\delta[n]*u[n]=u[n]\) ve \(\delta[n-1]*u[n]=u[n-1]\).</p></div></li>
+<li><div class="b"><div>\(s[0]=3,\;s[1]=4,\;s[2]=4\)</div><p>h'nin değerleri (3, sonra 1) birikti ve 4'te durdu.</p></div></li>
+<li><div class="b"><div>Geri dön: \(3-0=3,\quad4-3=1,\quad4-4=0\)</div><p>Farklar h'yi aynen geri verdi.</p></div></li>
+</ol>
+</div></section>
+<section class="band lesson" id="d10" data-t="Ayrık konvolüsyon"><div class="in"><h2>Ders 10. Ayrık konvolüsyon</h2><p class="src">Slayt 90–97</p><p class="goal">Kısa dizileri tabloyla, formüllü dizileri geometrik toplamla konvolüsyona sokacaksın.</p>
+<p>$$y[n]=\sum_{k=-\infty}^{\infty}x[k]\,h[n-k]$$</p>
+<p>Fikir 8. dersle aynı, integral yerine toplam geldi. Bir dizinin her elemanı bir vuruştur. Her vuruş, öbür dizinin kendi boyunda bir <b>kopyasını</b> başlatır. Kopyalar toplanır.</p>
+<div class="two"><div>
+<h3>Kısa dizi: x, n=1, 2, 3'te 1. h, n=0, 1, 2'de 1 (s.92–94)</h3>
+<ol class="st">
+<li><div class="b"><div>\(h[n]=\delta[n]+\delta[n-1]+\delta[n-2]\)</div><p>Grafiği impulslarla yaz (Ders 5). Slaytın bir satırında son terim yanlışlıkla \(\delta[n-1]\) yazılmış.</p></div></li>
+<li><div class="b"><div>\(y[n]=x[n]+x[n-1]+x[n-2]\)</div><p>\(x*\delta[n-k]=x[n-k]\). h'nin her impulsu x'in kaymış bir kopyasını üretir.</p></div></li>
+<li><div class="b"><div>Kopyalar n=1–3, 2–4 ve 3–5'te</div><p>Tablonun satırları tam olarak bunlar.</p></div></li>
+<li><div class="b"><div>Sütunları topla: n=1…5 için 1, 2, 3, 2, 1</div><p>En çok kopya n=3'te üst üste biniyor.</p></div></li>
+<li><div class="b"><div>Kontrol: uzunluk \(3+3-1=5\), başlangıç \(1+0=1\), toplam \(3\cdot3=9\)</div><p>Üçü de tutuyor.</p></div></li>
+<li class="ans"><div>\(y=\delta[n-1]+2\delta[n-2]+3\delta[n-3]+2\delta[n-4]+\delta[n-5]\)</div></li>
+</ol>
+<h3>Kontroller neden çalışır?</h3>
+<ul><li><b>Uzunluk \(L_x+L_h-1\):</b> ilk kopya \(L_x\) uzunluğundadır, kalan \(L_h-1\) kopya onu birer adım uzatır.</li><li><b>İlk indis, ilk indislerin toplamı:</b> en erken vuruşun en erken cevabı.</li><li><b>Toplam, toplamların çarpımı:</b> h'nin her elemanı x'in bütün toplamını kendisiyle çarpıp ekler.</li></ul>
+</div><div>
+<div class="lab"><h3>Kendi dizini dene</h3><label class="w" for="dx">x[n]<input type="text" id="dx" value="1, 1, 1" inputmode="text"></label><label class="w" for="dxs">x başlangıcı<input type="text" id="dxs" value="1"></label><label class="w" for="dh">h[n]<input type="text" id="dh" value="1, 1, 1"></label><label class="w" for="dhs">h başlangıcı<input type="text" id="dhs" value="0"></label><div class="scroll" id="dt"></div><svg id="d1s" role="img" aria-label="Konvolüsyon sonucu çubukları"></svg><p class="cap">Hazır değerler slayt 92–94'teki örnek.</p></div>
+<div class="q" data-k="n10" data-a="1"><p>x'in 4 elemanı var, n=−1'de başlıyor. h'nin 3 elemanı var, n=2'de başlıyor. y nerede?</p><div class="row"><button>−1…4</button><button>1…6</button><button>2…7</button></div><p class="why">Başlangıç −1+2=1, uzunluk 4+3−1=6: 1'den 6'ya.</p></div>
+</div></div>
+<details><summary>\(\{1,1\}*\{3,2,1\}\) (s.95, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>Kopyalar: \(\{3,3\}\), 1 sağda \(\{2,2\}\), 2 sağda \(\{1,1\}\)</div><p>h'nin her elemanı, x'in kendisiyle çarpılmış bir kopyasını verir.</p></div></li>
+<li><div class="b"><div>Sütunlar: 3, \(3+2=5\), \(2+1=3\), 1</div><p>Üst üste binen kopyaları topla.</p></div></li>
+<li><div class="b"><div>Kontrol: toplam \(2\cdot6=12\) ve \(3+5+3+1=12\)</div><p>Tutuyor.</p></div></li>
+<li class="ans"><div>\(\{3,5,3,1\}\)</div></li>
+</ol>
+</details>
+<h3>Formüllü diziler: geometrik toplam</h3>
+<h3>\(u[n]*u[n]\) (s.91–92)</h3>
+<ol class="st">
+<li><div class="b"><div>\(\sum_{k=-\infty}^{\infty}u[k]\,u[n-k]\)</div><p>Tanım.</p></div></li>
+<li><div class="b"><div>\(u[k]\) için \(k\ge0\), \(u[n-k]\) için \(k\le n\)</div><p>Sürekli haldeki gibi, basamaklar yalnızca sınırı belirler.</p></div></li>
+<li><div class="b"><div>\(\sum_{k=0}^n1=n+1\)</div><p>0'dan n'e kadar n+1 tane 1 topladık. n'yi de saymayı unutma.</p></div></li>
+<li class="ans"><div>\((n+1)\,u[n]\)</div></li>
+</ol>
+<h3>\((0.7)^nu[n]*(0.2)^nu[n]\) (s.95–96)</h3>
+<ol class="st">
+<li><div class="b"><div>\(\sum_{k=0}^n(0.7)^k(0.2)^{n-k}\)</div><p>Basamaklar sınırı 0…n yaptı. İkinci dizide n yerine \(n-k\) yazdık.</p></div></li>
+<li><div class="b"><div>\(=(0.2)^n\sum_{k=0}^n\left(\frac{0.7}{0.2}\right)^k\)</div><p>\((0.2)^{n-k}=(0.2)^n(0.2)^{-k}\). k içermeyen dışarı çıktı, kalan iki kuvvet tek tabanda birleşti.</p></div></li>
+<li><div class="b"><div>\(=(0.2)^n\cdot\frac{3.5^{\,n+1}-1}{3.5-1}\)</div><p>Geometrik toplam, \(\alpha=3.5\). n+1 terim var, üs n+1. Slaytta \(n-1\) yazılmış.</p></div></li>
+<li><div class="b"><div>\(=\frac{(0.2)^{n+1}\left(3.5^{\,n+1}-1\right)}{0.5}\)</div><p>Payı ve paydayı 0.2 ile çarptık: \(0.2\cdot2.5=0.5\).</p></div></li>
+<li><div class="b"><div>\(=2\left[(0.7)^{n+1}-(0.2)^{n+1}\right]\)</div><p>\(0.2\cdot3.5=0.7\) olduğundan kuvvetler birleşti.</p></div></li>
+<li class="ans"><div>\(2\left[(0.7)^{n+1}-(0.2)^{n+1}\right]u[n]\). Kontrol, n=0: \(2(0.7-0.2)=1\), yani \(x[0]\,h[0]\).</div></li>
+</ol>
+<p>Aynı hesap harflerle: \(a^nu[n]*b^nu[n]=\frac{a^{n+1}-b^{n+1}}{a-b}\,u[n]\), \(a\ne b\).</p>
+<details><summary>\(u[n]*a^nu[n]\) ve \(4^nu[n]*u[n]\) (s.92 ve s.96, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(\sum_{k=0}^na^k=\frac{1-a^{n+1}}{1-a}\)</div><p>\(u[n-k]\) yalnızca sınırı koydu, içeride \(a^k\) kaldı.</p></div></li>
+<li><div class="b"><div>\(a=4\) için \(\frac{1-4^{n+1}}{1-4}=\frac{4^{n+1}-1}3\)</div><p>Payı ve paydayı −1 ile çarptık.</p></div></li>
+<li><div class="b"><div>Kontrol, n=1: elle \(1+4=5\), formülle \(\frac{16-1}3=5\)</div><p>Küçük bir n'yi elle hesaplamak en iyi kontroldür.</p></div></li>
+<li class="ans"><div>\(\frac{1-a^{n+1}}{1-a}u[n]\) ve \(\frac{4^{n+1}-1}3u[n]\)</div></li>
+</ol>
+</details>
+<details><summary>Paralel bloklar: \(h[n]=(\frac14)^nu[n]+4^nu[-n]\), giriş \(u[n]\) (s.97, slaytta yarım kalmış)</summary>
+<ol class="st">
+<li><div class="b"><div>\(y[n]=\sum_{k\le n}h[k]\)</div><p>Basamakla konvolüsyon birikmiş toplamdır (Ders 9). İki parçayı ayrı ayrı biriktirelim.</p></div></li>
+<li><div class="b"><div>Sağ parça, \(n\ge0\): \(\sum_{k=0}^n(\frac14)^k=\frac43\left(1-(\frac14)^{n+1}\right)\)</div><p>Geometrik toplam: \(1-\frac14=\frac34\)'e bölmek \(\frac43\) ile çarpmaktır. \(n&lt;0\)'da henüz 0.</p></div></li>
+<li><div class="b"><div>Sol parça, \(n&lt;0\): \(\sum_{k=-\infty}^n4^k=4^n\left(1+\frac14+\frac1{16}+\dots\right)=\frac{4^{n+1}}3\)</div><p>n'den geriye doğru say, her adım 4'e böler. Sonsuz toplam \(\frac43\).</p></div></li>
+<li><div class="b"><div>Sol parça, \(n\ge0\): \(\frac43\)</div><p>Bu parça n=0'da bitiyor, tamamı birikti.</p></div></li>
+<li><div class="b"><div>\(n\ge0\) için topla: \(\frac43-\frac13(\frac14)^n+\frac43\)</div><p>\(\frac43\cdot(\frac14)^{n+1}=\frac13(\frac14)^n\).</p></div></li>
+<li><div class="b"><div>Kontrol: \(y[-1]=\frac13\), \(y[0]=\frac83-\frac13=\frac73\), farkları 2</div><p>\(h[0]=1+1=2\) olmalıydı, tutuyor.</p></div></li>
+<li class="ans"><div>\(n&lt;0\)'da \(\frac{4^{n+1}}3\), \(n\ge0\)'da \(\frac83-\frac13(\frac14)^n\)</div></li>
+</ol>
+</details>
+</div></section>
+<section class="band lesson" id="d11" data-t="Fark denklemleri"><div class="in"><h2>Ders 11. Fark denklemleri</h2><p class="src">Slayt 101–109</p><p class="goal">Bir şemadan denklemi yazacak, denklemi hem elle hem formülle çözecek, impuls cevabını bulacaksın.</p>
+<p>Banka hesabı gibi düşün: bugünkü bakiye = dünkü bakiyenin a katı + bugün yatan para. \(y[n]=a\,y[n-1]+x[n]\). Çıkış kendi geçmişini de kullanıyorsa denklem <b>recursive</b> (yinelemeli), yalnızca girişi kullanıyorsa <b>nonrecursive</b>dir.</p>
+<h3>Şemadan denkleme (s.102–103)</h3>
+<div class="two"><div>
+<svg class="dia" viewBox="0 0 440 172" role="img" aria-label="x[n] toplayıcıya girer, çıkış y[n] gecikme ve a katsayısıyla geri beslenir"><text x="0" y="45" text-anchor="start">x[n]</text><path d="M38 40L58 40" marker-end="url(#ok)"/><circle cx="75" cy="40" r="15"/><text x="75" y="46" text-anchor="middle">Σ</text><path d="M90 40L392 40" marker-end="url(#ok)"/><text x="398" y="45" text-anchor="start">y[n]</text><path d="M330 40L330 130"/><path d="M330 130L255 130" marker-end="url(#ok)"/><rect x="177" y="112" width="76" height="36"/><text x="215" y="135" text-anchor="middle">gecikme</text><path d="M177 130L75 130"/><path d="M75 130L75 114"/><path d="M53 114L97 114L75 76Z"/><text x="75" y="107" text-anchor="middle">a</text><path d="M75 76L75 57" marker-end="url(#ok)"/><text x="122" y="152" text-anchor="middle">y[n−1]</text></svg>
+</div><div>
+<ol class="st">
+<li><div class="b"><div>Σ'nın çıkışı \(y[n]\)</div><p>Denklemi hep toplayıcının çıkışından başlayarak yaz: çıkış = giren okların toplamı.</p></div></li>
+<li><div class="b"><div>Soldan giren ok: \(x[n]\)</div><p>Olduğu gibi geliyor.</p></div></li>
+<li><div class="b"><div>Alttan giren ok: \(a\,y[n-1]\)</div><p>Oku geriye doğru takip et. Gecikme kutusu indisi 1 azaltır, üçgen içindeki sayıyla çarpar.</p></div></li>
+<li class="ans"><div>\(y[n]=a\,y[n-1]+x[n]\)</div></li>
+</ol>
+</div></div>
+<details><summary>İki gecikmeli şema (s.102, ödev)</summary>
+<svg class="dia" viewBox="0 0 440 172" role="img" aria-label="İki toplayıcılı şema, y[n−1] a2 ile, y[n−2] a1 ile geri beslenir"><text x="0" y="45" text-anchor="start">x[n]</text><path d="M38 40L58 40" marker-end="url(#ok)"/><circle cx="75" cy="40" r="15"/><text x="75" y="46" text-anchor="middle">Σ</text><path d="M90 40L208 40" marker-end="url(#ok)"/><circle cx="225" cy="40" r="15"/><text x="225" y="46" text-anchor="middle">Σ</text><path d="M240 40L392 40" marker-end="url(#ok)"/><text x="398" y="45" text-anchor="start">y[n]</text><path d="M372 40L372 130"/><path d="M372 130L340 130" marker-end="url(#ok)"/><rect x="262" y="112" width="76" height="36"/><text x="300" y="135" text-anchor="middle">gecikme</text><path d="M262 130L190 130" marker-end="url(#ok)"/><path d="M225 130L225 114"/><path d="M203 114L247 114L225 76Z"/><text x="225" y="107" text-anchor="middle">a₂</text><path d="M225 76L225 57" marker-end="url(#ok)"/><rect x="112" y="112" width="76" height="36"/><text x="150" y="135" text-anchor="middle">gecikme</text><path d="M112 130L75 130"/><path d="M75 130L75 114"/><path d="M53 114L97 114L75 76Z"/><text x="75" y="107" text-anchor="middle">a₁</text><path d="M75 76L75 57" marker-end="url(#ok)"/><text x="236" y="166" text-anchor="middle">y[n−1]</text><text x="84" y="166" text-anchor="middle">y[n−2]</text></svg>
+<ol class="st">
+<li><div class="b"><div>Sağdaki Σ: çıkışı \(y[n]\), alttan \(a_2\,y[n-1]\) giriyor</div><p>Birinci gecikmeden çıkan ok \(a_2\) üçgeninden geçiyor.</p></div></li>
+<li><div class="b"><div>Soldaki Σ: alttan \(a_1\,y[n-2]\) giriyor</div><p>İkinci gecikme bir adım daha geriye götürdü.</p></div></li>
+<li><div class="b"><div>Soldaki Σ'nın çıkışı \(x[n]+a_1\,y[n-2]\)</div><p>Bu da sağdaki Σ'nın öbür girişi. Yerine koy.</p></div></li>
+<li class="ans"><div>\(y[n]=a_2\,y[n-1]+a_1\,y[n-2]+x[n]\)</div></li>
+</ol>
+</details>
+<details><summary>Ara değişkenli şema (s.103, ödev)</summary>
+<svg class="dia" viewBox="0 0 440 172" role="img" aria-label="q[n] gecikerek 2 ile ilk toplayıcıya, 3 ile ikinci toplayıcıya gider"><text x="0" y="45" text-anchor="start">x[n]</text><path d="M38 40L58 40" marker-end="url(#ok)"/><circle cx="75" cy="40" r="15"/><text x="75" y="46" text-anchor="middle">Σ</text><path d="M90 40L318 40" marker-end="url(#ok)"/><circle cx="335" cy="40" r="15"/><text x="335" y="46" text-anchor="middle">Σ</text><path d="M350 40L392 40" marker-end="url(#ok)"/><text x="398" y="45" text-anchor="start">y[n]</text><path d="M205 40L205 72" marker-end="url(#ok)"/><rect x="167" y="74" width="76" height="36"/><text x="205" y="97" text-anchor="middle">gecikme</text><path d="M205 110L205 140"/><path d="M75 140L335 140"/><path d="M75 140L75 114"/><path d="M53 114L97 114L75 76Z"/><text x="75" y="107" text-anchor="middle">2</text><path d="M75 76L75 57" marker-end="url(#ok)"/><path d="M335 140L335 114"/><path d="M313 114L357 114L335 76Z"/><text x="335" y="107" text-anchor="middle">3</text><path d="M335 76L335 57" marker-end="url(#ok)"/><text x="205" y="30" text-anchor="middle">q[n]</text><text x="205" y="162" text-anchor="middle">q[n−1]</text></svg>
+<ol class="st">
+<li><div class="b"><div>Soldaki Σ: \(q[n]=x[n]+2q[n-1]\)</div><p>q, iki toplayıcı arasındaki telin adı.</p></div></li>
+<li><div class="b"><div>Sağdaki Σ: \(y[n]=q[n]+3q[n-1]\)</div><p>Aynı gecikmenin çıkışı iki üçgene birden gidiyor.</p></div></li>
+<li><div class="b"><div>q'dan kurtulmak için \(y[n]-2y[n-1]\)'i hesapla</div><p>İlk denklem \(q[n]-2q[n-1]=x[n]\) diyor. y'den aynı kalıbı kuruyoruz ki q'lar x'e dönsün.</p></div></li>
+<li><div class="b"><div>\(=\left(q[n]-2q[n-1]\right)+3\left(q[n-1]-2q[n-2]\right)\)</div><p>\(y[n]\) ve \(y[n-1]\)'i ikinci denklemden yerine koyup grupladık.</p></div></li>
+<li><div class="b"><div>\(=x[n]+3x[n-1]\)</div><p>Birinci parantez ilk denklem, ikincisi onun bir adım gecikmişi.</p></div></li>
+<li class="ans"><div>\(y[n]=2y[n-1]+x[n]+3x[n-1]\)</div></li>
+</ol>
+</details>
+<div class="two"><div>
+<h3>Tam çözüm = özel + homojen</h3>
+<p><b>Özel çözüm</b>, girişin zorladığı davranıştır. <b>Homojen çözüm</b>, giriş yokken sistemin kendi başına yaptığıdır. İkisini toplar, bilinmeyen katsayıyı başlangıç koşulundan bulursun.</p>
+<p>Aşağıdaki çözüm harflerle. Önce tabloda sayıları izle: her satır bir öncekinin a katı artı yeni giriş. Son sütun formülün verdiği değerdir, ikisi hep aynı çıkmalı.</p>
+<div class="q" data-k="12" data-a="1"><p>\(y[n]=0.5y[n-1]+\delta[n]\), y[−1]=0. \(y[2]\)?</p><div class="row"><button>0.5</button><button>0.25</button><button>1</button></div><p class="why">1, 0.5, 0.25.</p></div>
+</div><div>
+<div class="lab"><h3>Elle yürüt: y[n] = a·y[n−1] + K·bⁿ</h3><div class="quad"><label class="w" for="ra">a<input type="text" id="ra" value="-0.5"></label><label class="w" for="rb">b<input type="text" id="rb" value="-0.8"></label><label class="w" for="rk">K<input type="text" id="rk" value="1"></label><label class="w" for="ry">y[−1]<input type="text" id="ry" value="0"></label></div><div class="scroll" id="rt"></div><p class="cap">Hazır değerler slayt 106'daki ödev. Ondalık için nokta kullan.</p></div>
+</div></div>
+<h3>\(y[n]-a\,y[n-1]=Kb^nu[n]\), \(y[-1]=y_{-1}\) (s.103–106)</h3>
+<ol class="st">
+<li><div class="b"><div>Özel çözüm için \(y_p=Ab^n\) dene</div><p>Giriş \(b^n\) ise çıkışta da \(b^n\) vardır: kaydırınca \(b^{n-1}=\frac{b^n}b\), yani aynı aileden kalır. Bilinmeyen yalnızca A.</p></div></li>
+<li><div class="b"><div>\(Ab^n-aAb^{n-1}=Kb^n\)</div><p>Denenen çözümü denkleme koyduk.</p></div></li>
+<li><div class="b"><div>\(A\left(1-\frac ab\right)=K\), yani \(A=\frac{Kb}{b-a}\)</div><p>Her terimi \(b^n\)'ye böldük. \(b=a\) ise payda 0 olur, bu yol tıkanır.</p></div></li>
+<li><div class="b"><div>Homojen için \(y_h=Bz^n\): \(Bz^n-aBz^{n-1}=0\), yani \(z=a\)</div><p>Sağ tarafı 0 yaptık ve \(Bz^{n-1}\)'e böldük.</p></div></li>
+<li><div class="b"><div>\(y[n]=Ba^n+\frac K{b-a}\,b^{n+1}\)</div><p>İki parçayı topladık. \(\frac{Kb}{b-a}b^n\)'deki b, kuvvete katıldı.</p></div></li>
+<li><div class="b"><div>\(y[0]=a\,y_{-1}+K\)</div><p>B'yi bulmak için bir bilgi lazım. Denklemde n=0 koyduk, \(b^0=1\).</p></div></li>
+<li><div class="b"><div>\(B=a\,y_{-1}+K-\frac{Kb}{b-a}=a\,y_{-1}-\frac{Ka}{b-a}\)</div><p>Çözümde de n=0 koyup eşitledik. \(K-\frac{Kb}{b-a}=\frac{K(b-a)-Kb}{b-a}=\frac{-Ka}{b-a}\).</p></div></li>
+<li class="ans"><div>\(y[n]=\underbrace{y_{-1}\,a^{n+1}}_{\text{başlangıçtan}}+\underbrace{K\,\frac{b^{n+1}-a^{n+1}}{b-a}}_{\text{girişten}},\quad n\ge0\)</div></li>
+</ol>
+<details><summary>\(y[n]+0.5y[n-1]=(-0.8)^nu[n]\) (s.106, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(a=-0.5,\;b=-0.8,\;K=1\)</div><p>Kalıp \(y[n]-a\,y[n-1]\). Bizde +0.5 var, demek ki \(-a=0.5\).</p></div></li>
+<li><div class="b"><div>\(b-a=-0.8+0.5=-0.3\)</div><p>Eksi eksi artı. İşareti kaçırma.</p></div></li>
+<li><div class="b"><div>\(y[n]=y_{-1}(-0.5)^{n+1}+\frac{(-0.8)^{n+1}-(-0.5)^{n+1}}{-0.3}\)</div><p>Formüle koyduk.</p></div></li>
+<li><div class="b"><div>Kontrol, \(y_{-1}=0\): \(y[0]=\frac{-0.8+0.5}{-0.3}=1\), \(y[1]=\frac{0.64-0.25}{-0.3}=-1.3\)</div><p>Elle: \(y[0]=1\), \(y[1]=-0.5\cdot1-0.8=-1.3\). Yukarıdaki tabloda da aynısı var.</p></div></li>
+<li class="ans"><div>\(y[n]=y_{-1}(-0.5)^{n+1}+\frac{(-0.5)^{n+1}-(-0.8)^{n+1}}{0.3},\quad n\ge0\)</div></li>
+</ol>
+</details>
+<h3>İmpuls girişi: \(y[n]-a\,y[n-1]=K\delta[n]\), \(y[-1]=\alpha\) (s.106–108)</h3>
+<ol class="st">
+<li><div class="b"><div>\(y[0]=a\alpha+K\)</div><p>Denklemi \(y[n]=a\,y[n-1]+K\delta[n]\) diye yaz ve sırayla yürü. \(\delta[0]=1\).</p></div></li>
+<li><div class="b"><div>\(y[1]=a\,y[0]=a^2\alpha+aK\)</div><p>\(\delta[1]=0\), giriş bitti. Artık her adım yalnızca a ile çarpıyor.</p></div></li>
+<li><div class="b"><div>\(y[2]=a\,y[1]=a^3\alpha+a^2K\)</div><p>Kalıp göründü: α'nın yanındaki kuvvet n+1, K'nın yanındaki n.</p></div></li>
+<li><div class="b"><div>\(y[n]=\alpha\,a^{n+1}+Ka^n\)</div><p>İlk terim başlangıç koşulundan, ikincisi girişten gelir.</p></div></li>
+<li class="ans"><div>Başlangıç sıfır ve \(K=1\) ise bu, impuls cevabıdır: \(h[n]=a^nu[n]\).</div></li>
+</ol>
+<details><summary>Aynı sistemde basamak cevabından h'ye dön (s.108–109)</summary>
+<ol class="st">
+<li><div class="b"><div>\(s[n]=\sum_{k=0}^na^k=\frac{1-a^{n+1}}{1-a}\)</div><p>s, h'nin birikmiş toplamıdır (Ders 9).</p></div></li>
+<li><div class="b"><div>\(s[n]-s[n-1]=\frac{(1-a^{n+1})-(1-a^n)}{1-a}\)</div><p>Paydalar aynı, payları çıkardık.</p></div></li>
+<li><div class="b"><div>\(=\frac{a^n-a^{n+1}}{1-a}=\frac{a^n(1-a)}{1-a}=a^n\)</div><p>1'ler gitti, \(a^n\) parantezine alıp sadeleştirdik.</p></div></li>
+<li class="ans"><div>\(h[n]=a^nu[n]\). Elle yürüyerek bulduğumuzun aynısı.</div></li>
+</ol>
+</details>
+<details><summary>\(y[n]-0.5y[n-1]+0.06y[n-2]=x[n-1]\) için \(h[n]\)? (s.109, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(h[0]=\delta[-1]=0\)</div><p>\(x=\delta\) koyduk. Giriş bir adım gecikmeli, n=0'da henüz vuruş yok.</p></div></li>
+<li><div class="b"><div>\(h[1]=0.5h[0]+\delta[0]=1\)</div><p>Vuruş n=1'de geliyor.</p></div></li>
+<li><div class="b"><div>\(n\ge2\)'de sağ taraf 0. \(h=z^n\) dene: \(z^2-0.5z+0.06=0\)</div><p>\(z^{n-2}\)'ye böldük, ikinci derece denklem kaldı.</p></div></li>
+<li><div class="b"><div>\(z=\frac{0.5\pm\sqrt{0.25-0.24}}2\), yani 0.3 ve 0.2</div><p>Kök formülü, \(\sqrt{0.01}=0.1\).</p></div></li>
+<li><div class="b"><div>\(h[n]=A(0.3)^n+B(0.2)^n\)</div><p>İki kök, iki bilinmeyen. İki de bilgimiz var: \(h[0]\) ve \(h[1]\).</p></div></li>
+<li><div class="b"><div>\(h[0]=0\) ise \(B=-A\). \(h[1]=1\) ise \(0.3A-0.2A=1\), \(A=10\)</div><p>İkisini sırayla kullandık.</p></div></li>
+<li><div class="b"><div>Kontrol, n=2: denklemden \(0.5\cdot1-0.06\cdot0=0.5\), formülden \(10(0.09-0.04)=0.5\)</div><p>Tutuyor.</p></div></li>
+<li class="ans"><div>\(h[n]=10\left[(0.3)^n-(0.2)^n\right]u[n]\)</div></li>
+</ol>
+</details>
+</div></section>
+<section class="band lesson" id="d12" data-t="Fourier"><div class="in"><h2>Ders 12. Fourier dönüşümü</h2><p class="src">Slayt 110–119, 122–125, 141–142</p><p class="goal">Bir sinyalin hangi frekanslardan oluştuğunu hesaplayacak, en çok kullanılan dönüşümleri kendin türeteceksin.</p>
+<div class="two"><div>
+<p>Prizma beyaz ışığı renklerine ayırır. Fourier dönüşümü de sinyali frekanslarına ayırır. \(X(\omega)\), "bu sinyalde ω frekansından ne kadar var" sorusunun cevabıdır.</p>
+<p>$$X(\omega)=\int_{-\infty}^{\infty}x(t)\,e^{-j\omega t}dt$$</p>
+<p>$$x(t)=\frac1{2\pi}\int_{-\infty}^{\infty}X(\omega)\,e^{j\omega t}d\omega$$</p>
+<h3>Neden çarpıp integral alıyoruz?</h3>
+<p>Aradığın frekansta bir dalga al, sinyalle çarp, alanı topla. Sinyalde o frekans <b>varsa</b> iki dalga birlikte inip çıkar. Artı çarpı artı da, eksi çarpı eksi de artıdır, alan büyür. <b>Yoksa</b> artı ve eksi parçalar birbirini götürür, alan 0'a yaklaşır.</p>
+<p>Grafikteki sinyalin içinde 3 rad/s'lik bir dalga var. ω'yı gezdir, alanın nerede büyüdüğüne bak.</p>
+<p>\(e^{-j\omega t}=\cos\omega t-j\sin\omega t\), aynı aramayı hem cos hem sin ile yapar. Böylece dalga hangi noktadan başlarsa başlasın kaçmaz.</p>
+</div><div>
+<div class="lab"><h3>Frekans ara</h3><p class="cap">Kesikli: sinyal. Dolgu: sinyal × cos ωt</p><svg id="q1" role="img" aria-label="Sinyal ile aranan dalganın çarpımı"></svg><p class="cap">Dolgunun net alanı: X(ω)</p><svg id="q2" style="height:150px" role="img" aria-label="Net alanın frekansa göre grafiği"></svg><label for="qw">ω<input type="range" id="qw" min="0" max="6" step="0.1" value="1"><output id="qwo"></output></label><p class="say" id="qsay"></p></div>
+</div></div>
+<h3>En çok kullanılan dönüşüm: \(e^{-at}u(t)\), \(a&gt;0\) (s.113)</h3>
+<ol class="st">
+<li><div class="b"><div>\(X(\omega)=\int_0^\infty e^{-at}\,e^{-j\omega t}dt\)</div><p>\(u(t)\) negatif zamanı sildi, alt sınır 0 oldu.</p></div></li>
+<li><div class="b"><div>\(=\int_0^\infty e^{-(a+j\omega)t}dt\)</div><p>Çarpılan üstellerin üsleri toplanır.</p></div></li>
+<li><div class="b"><div>\(=\left[\frac{e^{-(a+j\omega)t}}{-(a+j\omega)}\right]_0^\infty\)</div><p>Üstelin integrali (Ders 0), \(c=-(a+j\omega)\). c'nin karmaşık olması bir şeyi değiştirmez.</p></div></li>
+<li><div class="b"><div>Üst sınır 0</div><p>Büyüklüğü \(e^{-at}\cdot|e^{-j\omega t}|=e^{-at}\). \(a&gt;0\) olduğu için söner.</p></div></li>
+<li><div class="b"><div>\(0-\frac1{-(a+j\omega)}=\frac1{a+j\omega}\)</div><p>Alt sınırda \(e^0=1\). İki eksi artı yaptı.</p></div></li>
+<li class="ans"><div>\(e^{-at}u(t)\leftrightarrow\frac1{a+j\omega}\)</div></li>
+</ol>
+<div class="two"><div>
+<h3>Darbe: −a ile a arasında 1 (s.125)</h3>
+<ol class="st">
+<li><div class="b"><div>\(X(\omega)=\int_{-a}^ae^{-j\omega t}dt=\left[\frac{e^{-j\omega t}}{-j\omega}\right]_{-a}^a\)</div><p>Darbenin dışında sinyal 0, o yüzden sınırlar −a ve a.</p></div></li>
+<li><div class="b"><div>\(=\frac{e^{-j\omega a}-e^{j\omega a}}{-j\omega}=\frac{e^{j\omega a}-e^{-j\omega a}}{j\omega}\)</div><p>Üst eksi alt. Sonra payı ve paydayı −1 ile çarptık.</p></div></li>
+<li><div class="b"><div>\(=\frac{2j\sin a\omega}{j\omega}=\frac{2\sin a\omega}\omega\)</div><p>Euler: \(e^{j\theta}-e^{-j\theta}=2j\sin\theta\).</p></div></li>
+<li><div class="b"><div>\(X(0)=2a\)</div><p>\(\omega=0\) koyunca \(\frac00\) çıkar. Kısa yol: \(X(0)=\int x(t)dt\), yani sinyalin alanı. Genişlik 2a, yükseklik 1.</p></div></li>
+<li><div class="b"><div>İlk sıfır \(\omega=\frac\pi a\)</div><p>sin, π'nin katlarında 0'dır: \(a\omega=\pi\).</p></div></li>
+<li class="ans"><div>a büyüdükçe ilk sıfır içeri gelir. Zamanda geniş olan frekansta dardır, dar olan geniştir.</div></li>
+</ol>
+</div><div>
+<div class="lab"><h3>Dar darbe, geniş spektrum</h3><p class="cap">Zaman: −a ile a arasında 1</p><svg id="f1" style="height:120px"></svg><p class="cap">Frekans: 2 sin(aω)/ω</p><svg id="f2" style="height:190px"></svg><label for="fa">a<input type="range" id="fa" min="0.3" max="3" step="0.1" value="1"><output id="fao"></output></label><p class="say" id="fsay"></p></div>
+<div class="q" data-k="13" data-a="2"><p>Bir darbe iki kat uzarsa ilk sıfırı ne olur?</p><div class="row"><button>İki kat uzaklaşır</button><button>Değişmez</button><button>Yarıya iner</button></div><p class="why">İlk sıfır π/a. a iki katına çıkınca yarıya iner.</p></div>
+</div></div>
+<h3>İmpuls, sabit ve \(e^{j\omega_0t}\) (s.110–112)</h3>
+<ol class="st">
+<li><div class="b"><div>\(\delta(t)\to\int\delta(t)\,e^{-j\omega t}dt=e^0=1\)</div><p>İmpuls \(t=0\)'daki değeri seçer (Ders 5). Tek bir vuruşta bütün frekanslar eşit miktarda vardır.</p></div></li>
+<li><div class="b"><div>\(\delta(t-t_0)\to e^{-j\omega t_0}\)</div><p>Bu kez \(t=t_0\)'daki değer seçildi.</p></div></li>
+<li><div class="b"><div>Sabit 1 için \(\int e^{-j\omega t}dt\) doğrudan hesaplanamaz</div><p>Dalga hiç sönmez, integral bir değere oturmaz. O yüzden tersten gideriz.</p></div></li>
+<li><div class="b"><div>\(X=2\pi\delta(\omega)\) olsaydı: \(x(t)=\frac1{2\pi}\int2\pi\delta(\omega)\,e^{j\omega t}d\omega=e^0=1\)</div><p>Ters dönüşüm tam 1 verdi. Demek ki \(1\leftrightarrow2\pi\delta(\omega)\): sabit sinyalde yalnızca 0 frekansı vardır.</p></div></li>
+<li><div class="b"><div>\(e^{j\omega_0t}\leftrightarrow2\pi\delta(\omega-\omega_0)\)</div><p>Aynı hesap. İmpuls bu kez \(\omega_0\)'ı seçer, geriye \(e^{j\omega_0t}\) kalır.</p></div></li>
+</ol>
+<h3>\(\cos\omega_0t\) ve \(\sin\omega_0t\) (s.112–113 ve 130)</h3>
+<ol class="st">
+<li><div class="b"><div>\(\cos\omega_0t=\frac12e^{j\omega_0t}+\frac12e^{-j\omega_0t}\)</div><p>Euler (Ders 0). Üstelin dönüşümünü az önce bulduk, cos'u ona çevirmek yeter.</p></div></li>
+<li><div class="b"><div>\(\to\frac12\cdot2\pi\,\delta(\omega-\omega_0)+\frac12\cdot2\pi\,\delta(\omega+\omega_0)\)</div><p>Dönüşüm lineerdir, her üsteli ayrı dönüştür.</p></div></li>
+<li><div class="b"><div>\(=\pi\left[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)\right]\)</div><p>Bir kosinüs, spektrumda \(\pm\omega_0\)'da iki çizgidir.</p></div></li>
+<li><div class="b"><div>sin'de çarpan \(\frac1{2j}\): \(\frac{2\pi}{2j}=\frac\pi j=-j\pi\)</div><p>\(\frac1j=-j\) (Ders 0).</p></div></li>
+<li class="ans"><div>\(\sin\omega_0t\leftrightarrow-j\pi\left[\delta(\omega-\omega_0)-\delta(\omega+\omega_0)\right]\)</div></li>
+</ol>
+<h3>Genlik ve faz</h3>
+<p>\(X\) karmaşık bir sayıdır: \(X=|X|e^{j\varphi}\). Genlik \(|X|\) o frekanstan ne kadar olduğunu, faz \(\varphi\) o dalganın ne kadar kaydığını söyler.</p>
+<h3>\(X(f)=\frac1{2+jf}\) (s.114–116)</h3>
+<ol class="st">
+<li><div class="b"><div>\(|X|^2=X\cdot X^*=\frac1{(2+jf)(2-jf)}=\frac1{4+f^2}\)</div><p>\(X^*\) eşleniktir: j'nin işareti değişir. Çarpınca j'ler gider.</p></div></li>
+<li><div class="b"><div>\(|X|=\frac1{\sqrt{4+f^2}}\)</div><p>Karekök aldık. Paydada Pisagor var: \(\sqrt{2^2+f^2}\).</p></div></li>
+<li><div class="b"><div>\(\frac1{2+jf}=\frac{2-jf}{4+f^2}\)</div><p>Faz için payı ve paydayı eşlenikle çarp, gerçel ve sanal kısım ayrılsın.</p></div></li>
+<li><div class="b"><div>\(\varphi=\arctan\frac{-f}2=-\arctan\frac f2\)</div><p>Faz = arctan(sanal / gerçel). \(4+f^2\)'ler sadeleşti.</p></div></li>
+<li><div class="b"><div>\(f=0\): 0.5 ve 0°. \(f=2\): \(\frac1{\sqrt8}\approx0.35\) ve −45°. \(f\to\infty\): 0 ve −90°</div><p>Grafiği çizmek için bu üç nokta yeter.</p></div></li>
+<li class="ans"><div>Negatif f'de genlik aynıdır, faz işaret değiştirir. Gerçel sinyallerde hep böyledir: genlik çift, faz tek.</div></li>
+</ol>
+<h3>Bilmen gereken çiftler</h3>
+<div class="scroll"><table><tr><th>x(t)</th><th>X(ω)</th><th>Nereden gelir</th></tr>
+<tr><td>\(\delta(t)\)</td><td>\(1\)</td><td>impuls \(t=0\)'ı seçer</td></tr>
+<tr><td>\(\delta(t-t_0)\)</td><td>\(e^{-j\omega t_0}\)</td><td>impuls \(t_0\)'ı seçer</td></tr>
+<tr><td>\(1\)</td><td>\(2\pi\delta(\omega)\)</td><td>yalnızca 0 frekansı</td></tr>
+<tr><td>\(e^{j\omega_0t}\)</td><td>\(2\pi\delta(\omega-\omega_0)\)</td><td>tek frekans, tek çizgi</td></tr>
+<tr><td>\(\cos\omega_0t\)</td><td>\(\pi[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)]\)</td><td>iki üstelin toplamı</td></tr>
+<tr><td>\(\sin\omega_0t\)</td><td>\(-j\pi[\delta(\omega-\omega_0)-\delta(\omega+\omega_0)]\)</td><td>iki üstelin farkı</td></tr>
+<tr><td>\(\text{sgn}(t)\)</td><td>\(\frac2{j\omega}\)</td><td>aşağıdaki alıştırma</td></tr>
+<tr><td>\(u(t)\)</td><td>\(\pi\delta(\omega)+\frac1{j\omega}\)</td><td>\(\frac12+\frac12\text{sgn}(t)\)</td></tr>
+<tr><td>\(u(-t)\)</td><td>\(\pi\delta(\omega)-\frac1{j\omega}\)</td><td>\(\frac12-\frac12\text{sgn}(t)\)</td></tr>
+<tr><td>\(e^{-at}u(t)\)</td><td>\(\frac1{a+j\omega}\)</td><td>yukarıda türettik</td></tr>
+<tr><td>\(te^{-at}u(t)\)</td><td>\(\frac1{(a+j\omega)^2}\)</td><td>Ders 13, t ile çarpma</td></tr>
+<tr><td>\(e^{-a|t|}\)</td><td>\(\frac{2a}{a^2+\omega^2}\)</td><td>aşağıdaki alıştırma</td></tr>
+<tr><td>\(\frac1{a^2+t^2}\)</td><td>\(\frac\pi a\,e^{-a|\omega|}\)</td><td>Ders 13, dualite</td></tr>
+<tr><td>\(e^{-at^2}\)</td><td>\(\sqrt{\frac\pi a}\,e^{-\omega^2/4a}\)</td><td>çan eğrisi yine çan eğrisi</td></tr>
+<tr><td>−a…a darbesi \(p_a(t)\)</td><td>\(\frac{2\sin a\omega}\omega\)</td><td>yukarıda türettik</td></tr>
+<tr><td>\(\frac{\sin at}{\pi t}\)</td><td>−a…a darbesi \(p_a(\omega)\)</td><td>bir üst satırın dualitesi</td></tr>
+<tr><td>\(\sum_k\delta(t-kT)\)</td><td>\(\omega_0\sum_k\delta(\omega-k\omega_0)\)</td><td>\(\omega_0=\frac{2\pi}T\), impuls treni</td></tr></table></div>
+<div class="trap"><b>Slaytta hata: s.142</b>\(\frac1{a^2+t^2}\)'nin karşılığında \(\frac\pi a\) çarpanı eksik. Doğrusu \(\frac\pi ae^{-a|\omega|}\). Kanıtı 13. derste.</div>
+<h3>Alıştırma</h3>
+<details><summary>\(\Pi(t/\tau)\), \(\delta(t+3)\), \(2\cos\omega_0t\) (s.113, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(\Pi(t/\tau)\): −τ/2…τ/2 darbesi, \(\frac{2\sin(\omega\tau/2)}\omega\)</div><p>Darbe sonucunda \(a=\frac\tau2\) koyduk. τ toplam genişlik olduğu için yarısı alınır.</p></div></li>
+<li><div class="b"><div>\(\delta(t+3)\): \(t_0=-3\), \(e^{j3\omega}\)</div><p>\(t+3=t-(-3)\). Eksi eksi artı oldu.</p></div></li>
+<li><div class="b"><div>\(2\cos\omega_0t\): \(2\pi[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)]\)</div><p>Tablodaki π'yi 2 ile çarptık.</p></div></li>
+</ol>
+</details>
+<details><summary>\(e^{-a|t|}\), \(a&gt;0\) (s.118–119)</summary>
+<ol class="st">
+<li><div class="b"><div>\(t&lt;0\)'da \(e^{at}\), \(t&gt;0\)'da \(e^{-at}\)</div><p>Mutlak değeri aç. Negatif t'de \(|t|=-t\).</p></div></li>
+<li><div class="b"><div>Sol yarı: \(\int_{-\infty}^0e^{(a-j\omega)t}dt=\frac1{a-j\omega}\)</div><p>\(c=a-j\omega\). Bu kez alt sınırda, −∞'da söner.</p></div></li>
+<li><div class="b"><div>Sağ yarı: \(\frac1{a+j\omega}\)</div><p>Az önce türettiğimiz dönüşüm.</p></div></li>
+<li><div class="b"><div>Topla: \(\frac{(a+j\omega)+(a-j\omega)}{(a-j\omega)(a+j\omega)}\)</div><p>Paydaları eşitledik. Üstte \(j\omega\)'lar birbirini götürür, altta \(a^2+\omega^2\) kalır.</p></div></li>
+<li class="ans"><div>\(\frac{2a}{a^2+\omega^2}\). Tepesi \(\frac2a\). \(\omega=\pm a\)'da yarısına iner.</div></li>
+</ol>
+</details>
+<details><summary>\(\text{sgn}(t)\): t>0'da 1, t&lt;0'da −1 (s.119, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(\text{sgn}(t)=\lim_{a\to0}\left[e^{-at}u(t)-e^{at}u(-t)\right]\)</div><p>sgn hiç sönmediği için doğrudan integral alınmaz. Önce azıcık söndür, sonra sönmeyi kaldır.</p></div></li>
+<li><div class="b"><div>\(\frac1{a+j\omega}-\frac1{a-j\omega}=\frac{-2j\omega}{a^2+\omega^2}\)</div><p>Bir önceki sorudaki iki yarının bu kez farkı.</p></div></li>
+<li><div class="b"><div>\(a\to0\): \(\frac{-2j}\omega=\frac2{j\omega}\)</div><p>\(-j=\frac1j\).</p></div></li>
+<li><div class="b"><div>Genlik \(\frac2{|\omega|}\), faz \(\omega&gt;0\)'da −90°, \(\omega&lt;0\)'da +90°</div><p>\(-j\), çemberde −90° noktasıdır.</p></div></li>
+<li class="ans"><div>\(\frac2{j\omega}\). Buradan \(u=\frac12+\frac12\text{sgn}\) için \(\pi\delta(\omega)+\frac1{j\omega}\) de çıkar.</div></li>
+</ol>
+</details>
+<details><summary>−1…0'da −A, 0…1'de A olan darbe (s.117)</summary>
+<ol class="st">
+<li><div class="b"><div>Sol parça: \(-A\int_{-1}^0e^{-j\omega t}dt=\frac{A(1-e^{j\omega})}{j\omega}\)</div><p>\(-A\cdot\frac{1-e^{j\omega}}{-j\omega}\), eksiler gitti.</p></div></li>
+<li><div class="b"><div>Sağ parça: \(A\int_0^1e^{-j\omega t}dt=\frac{A(1-e^{-j\omega})}{j\omega}\)</div><p>\(A\cdot\frac{e^{-j\omega}-1}{-j\omega}\), eksiyi paya dağıttık.</p></div></li>
+<li><div class="b"><div>Topla: \(\frac{A(2-e^{j\omega}-e^{-j\omega})}{j\omega}=\frac{2A(1-\cos\omega)}{j\omega}\)</div><p>\(e^{j\omega}+e^{-j\omega}=2\cos\omega\).</p></div></li>
+<li class="ans"><div>\(X(\omega)=\frac{j2A}\omega(\cos\omega-1)\), çünkü \(\frac1j=-j\). Sinyal tek, dönüşümü de tamamen sanal çıktı.</div></li>
+</ol>
+</details>
+<details><summary>Üçgen \(\Lambda(t/\tau)\) (s.118, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(\Pi(\frac t\tau)*\Pi(\frac t\tau)\), tabanı −τ…τ ve tepesi τ olan üçgendir</div><p>Aynı genişlikte iki darbenin konvolüsyonu üçgendir (Ders 8). Tepe, tam örtüşmedeki alan: \(1\cdot1\cdot\tau\).</p></div></li>
+<li><div class="b"><div>\(\Lambda(\frac t\tau)=\frac1\tau\,\Pi*\Pi\)</div><p>Tepeyi 1'e indirmek için τ'ya böldük.</p></div></li>
+<li><div class="b"><div>\(X=\frac1\tau\left[\frac{2\sin(\omega\tau/2)}\omega\right]^2\)</div><p>Zamanda konvolüsyon, frekansta çarpmadır (Ders 13). İki aynı çarpan kare oldu.</p></div></li>
+<li><div class="b"><div>\(\frac{2\sin(\omega\tau/2)}\omega=\tau\cdot\frac{\sin(\omega\tau/2)}{\omega\tau/2}\)</div><p>Yalnızca yazımı düzelttik, sıfırda 1 olan biçime getirdik.</p></div></li>
+<li class="ans"><div>\(X(\omega)=\tau\left[\frac{\sin(\omega\tau/2)}{\omega\tau/2}\right]^2\)</div></li>
+</ol>
+</details>
+<details><summary>Yüksekliği A, genişliği b olan darbe, f ile (s.122–124)</summary>
+<ol class="st">
+<li><div class="b"><div>\(X(f)=A\int_{-b/2}^{b/2}e^{-j2\pi ft}dt\)</div><p>\(\omega=2\pi f\) yazdık. Slayt bu integrali \(u=-j2\pi ft\) değişkeniyle alıyor.</p></div></li>
+<li><div class="b"><div>\(=A\cdot\frac{2\sin(\pi fb)}{2\pi f}\)</div><p>Az önceki darbe sonucu, \(a=\frac b2\) ve \(\omega=2\pi f\).</p></div></li>
+<li><div class="b"><div>\(=Ab\cdot\frac{\sin(\pi fb)}{\pi fb}\)</div><p>2'ler gitti, payı ve paydayı b ile çarptık.</p></div></li>
+<li class="ans"><div>\(X(f)=Ab\;\text{sinc}(fb)\). \(\text{sinc}(x)=\frac{\sin\pi x}{\pi x}\), 0'da 1, öbür tamsayılarda 0'dır.</div></li>
+</ol>
+</details>
+<details><summary>\(\text{rect}(t/\tau)\)'nun genliği ve fazı (s.124, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(X(f)=\tau\,\text{sinc}(f\tau)\)</div><p>Bir önceki sonuç, \(A=1\) ve \(b=\tau\).</p></div></li>
+<li><div class="b"><div>Genlik \(\tau\,|\text{sinc}(f\tau)|\), sıfırları \(f=\pm\frac1\tau,\pm\frac2\tau,\dots\)</div><p>Genlik eksi olamaz, eksi tepeler yukarı katlanır.</p></div></li>
+<li><div class="b"><div>Faz: sinc artıyken 0, eksiyken ±180°</div><p>\(-1=e^{\pm j\pi}\). Genlikte kaybolan eksi işareti fazda saklanır.</p></div></li>
+</ol>
+</details>
+</div></section>
+<section class="band lesson" id="d13" data-t="Fourier özellikleri"><div class="in"><h2>Ders 13. Özelliklerle kısa yoldan Fourier</h2><p class="src">Slayt 120–121 ve 126–137</p><p class="goal">İntegral almadan, bildiğin dönüşümlerden yenilerini üreteceksin.</p>
+<div class="two"><div>
+<table><tr><th>Zamanda</th><th>Frekansta</th></tr><tr><td>\(x(t-t_0)\)</td><td>\(e^{-j\omega t_0}X(\omega)\)</td></tr><tr><td>\(x(at)\)</td><td>\(\frac1{|a|}X(\frac\omega a)\)</td></tr><tr><td>\(e^{j\omega_0t}x(t)\)</td><td>\(X(\omega-\omega_0)\)</td></tr><tr><td>\(x'(t)\)</td><td>\(j\omega X(\omega)\)</td></tr><tr><td>\(t\,x(t)\)</td><td>\(jX'(\omega)\)</td></tr><tr><td>\(\int_{-\infty}^tx(\tau)d\tau\)</td><td>\(\frac{X(\omega)}{j\omega}+\pi X(0)\delta(\omega)\)</td></tr><tr><td>\(x*h\)</td><td>\(X(\omega)H(\omega)\)</td></tr><tr><td>\(X(t)\) (dualite)</td><td>\(2\pi x(-\omega)\)</td></tr></table>
+</div><div>
+<div class="q" data-k="14" data-a="0"><p>\(x(t-3)\) hangisini değiştirir?</p><div class="row"><button>Yalnızca fazı</button><button>Yalnızca genliği</button><button>İkisini</button></div><p class="why">Çarpan e^(−j3ω)'nın büyüklüğü 1.</p></div>
+<h3>Öteleme kuralı neden böyle? (s.120)</h3>
+<ol class="st">
+<li><div class="b"><div>\(\int x(t-t_0)\,e^{-j\omega t}dt\)</div><p>Kaymış sinyalin dönüşümünü yazdık.</p></div></li>
+<li><div class="b"><div>\(\sigma=t-t_0\): \(\int x(\sigma)\,e^{-j\omega(\sigma+t_0)}d\sigma\)</div><p>t gördüğün yere \(\sigma+t_0\) yaz.</p></div></li>
+<li><div class="b"><div>\(=e^{-j\omega t_0}X(\omega)\)</div><p>σ içermeyen çarpan dışarı çıktı, kalan integral X'in tanımı.</p></div></li>
+</ol>
+<h3>Türev neden \(j\omega\) ile çarpmaktır? (s.121)</h3>
+<ol class="st">
+<li><div class="b"><div>\(x(t)=\frac1{2\pi}\int X(\omega)\,e^{j\omega t}d\omega\)</div><p>Ters dönüşüm.</p></div></li>
+<li><div class="b"><div>\(x'(t)=\frac1{2\pi}\int j\omega X(\omega)\,e^{j\omega t}d\omega\)</div><p>t'ye göre türevde yalnızca üstel etkilenir, önüne \(j\omega\) iner.</p></div></li>
+</ol>
+</div></div>
+<h3>Yalnızca \(X(\omega)=\frac{5(1+j\omega)}{8-\omega^2+j6\omega}\) verilmiş (s.126)</h3>
+<ol class="st">
+<li><div class="b"><div>\(x(t-3)\to e^{-j3\omega}X(\omega)\)</div><p>Öteleme, \(t_0=3\). x'i bulmaya hiç gerek yok.</p></div></li>
+<li><div class="b"><div>\(x(4t)\to\frac14X\left(\frac\omega4\right)\)</div><p>Ölçekleme, \(a=4\). Her ω yerine \(\frac\omega4\) yazılacak.</p></div></li>
+<li><div class="b"><div>\(=\frac14\cdot\frac{5\left(1+j\frac\omega4\right)}{8-\frac{\omega^2}{16}+j\frac{6\omega}4}=\frac{5(4+j\omega)}{128-\omega^2+j24\omega}\)</div><p>Üstü ve altı 16 ile çarptık. Altta \(8\cdot16=128\) ve \(\frac64\cdot16=24\) oldu. Üstte \(\frac{16}4=4\) kaldı ve parantezin içine girdi.</p></div></li>
+<li><div class="b"><div>\(e^{-j2t}x(t)\to X(\omega+2)\)</div><p>Modülasyon, \(\omega_0=-2\), \(\omega-(-2)=\omega+2\).</p></div></li>
+<li><div class="b"><div>\(=\frac{5(1+j\omega+j2)}{4-\omega^2-4\omega+j6\omega+j12}\)</div><p>Her ω yerine \(\omega+2\): \(8-(\omega+2)^2=4-4\omega-\omega^2\), \(j6(\omega+2)=j6\omega+j12\).</p></div></li>
+<li><div class="b"><div>\(x(-2t)\to\frac12X\left(-\frac\omega2\right)\)</div><p>Ölçekleme, \(a=-2\). Öndeki çarpanda mutlak değer var, içeride işaret kalır.</p></div></li>
+</ol>
+<details><summary>\(X(\omega)=\frac9{9+\omega^2}\) ise \(x(2t-1)\), \(\frac d{dt}x(2t)\), \(\int_{-\infty}^tx\) (s.127, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(x(2t)\to\frac12\cdot\frac9{9+\omega^2/4}=\frac{18}{36+\omega^2}\)</div><p>Ölçekleme, \(a=2\). Payı ve paydayı 4 ile çarptık.</p></div></li>
+<li><div class="b"><div>\(x(2t-1)=x\left(2(t-\frac12)\right)\to\frac{18}{36+\omega^2}\,e^{-j\omega/2}\)</div><p>Ders 6'daki gibi önce 2'yi paranteze al. Kayma 1 değil ½.</p></div></li>
+<li><div class="b"><div>\(\frac d{dt}x(2t)\to\frac{18j\omega}{36+\omega^2}\)</div><p>Türev, \(j\omega\) ile çarpmaktır.</p></div></li>
+<li><div class="b"><div>\(\int_{-\infty}^tx\to\frac9{j\omega(9+\omega^2)}+\pi\delta(\omega)\)</div><p>\(j\omega\)'ya böl, \(\pi X(0)\delta(\omega)\) ekle. \(X(0)=\frac99=1\).</p></div></li>
+</ol>
+</details>
+<h3>Türev yöntemi: köşeli sinyaller</h3>
+<p>Düz çizgilerden oluşan bir sinyalin iki kez türevini alırsan yalnızca impulslar kalır. Her impulsun katsayısı o köşedeki <b>eğim değişimidir</b>. İmpulsun dönüşümü ise hazır: \(c\,\delta(t-t_0)\to c\,e^{-j\omega t_0}\).</p>
+<h3>Köşeleri (−3, 0), (−2, 4), (2, −4), (3, 0) olan sinyal (s.127–129)</h3>
+<ol class="st">
+<li><div class="b"><div>Eğimler: 4, −2, 4. Dışarıda 0</div><p>Eğim = yükseklik farkı / zaman farkı. Ortada \(\frac{-4-4}{2-(-2)}=-2\).</p></div></li>
+<li><div class="b"><div>Eğim değişimleri: −3'te +4, −2'de −6, 2'de +6, 3'te −4</div><p>Sağdaki eğim eksi soldaki eğim. −2'de \(-2-4=-6\).</p></div></li>
+<li><div class="b"><div>\(x''(t)=4\delta(t+3)-6\delta(t+2)+6\delta(t-2)-4\delta(t-3)\)</div><p>Birinci türev basamak basamak bir sinyaldir. İkinci türev o basamakların impulslarıdır.</p></div></li>
+<li><div class="b"><div>\((j\omega)^2X=4e^{j3\omega}-6e^{j2\omega}+6e^{-j2\omega}-4e^{-j3\omega}\)</div><p>Solda iki türev var, \(j\omega\) iki kez çarpar. Sağda her impulsun dönüşümü.</p></div></li>
+<li><div class="b"><div>\(=4\left(e^{j3\omega}-e^{-j3\omega}\right)-6\left(e^{j2\omega}-e^{-j2\omega}\right)\)</div><p>Aynı katsayılı çiftleri eşleştirdik. Slaytın bu satırında +6 yazıyor, −6 olmalı. Sonucu doğru.</p></div></li>
+<li><div class="b"><div>\(=8j\sin3\omega-12j\sin2\omega\)</div><p>Euler: \(e^{j\theta}-e^{-j\theta}=2j\sin\theta\).</p></div></li>
+<li><div class="b"><div>\((j\omega)^2=-\omega^2\)'ye böl</div><p>Eksi, iki terimin de işaretini çevirir.</p></div></li>
+<li class="ans"><div>\(X(\omega)=\frac j{\omega^2}\left(12\sin2\omega-8\sin3\omega\right)\)</div></li>
+</ol>
+<details><summary>Köşeleri (−2, 0), (−1, −4), (1, 4), (2, 0) olan sinyal (s.129, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>Eğimler: −4, 4, −4</div><p>Ortada \(\frac{4-(-4)}{1-(-1)}=4\).</p></div></li>
+<li><div class="b"><div>Eğim değişimleri: −2'de −4, −1'de +8, 1'de −8, 2'de +4</div><p>Başta ve sonda dışarının eğimi 0'dır, onu unutma.</p></div></li>
+<li><div class="b"><div>\((j\omega)^2Y=-4e^{j2\omega}+8e^{j\omega}-8e^{-j\omega}+4e^{-j2\omega}\)</div><p>Her impuls bir üstel oldu.</p></div></li>
+<li><div class="b"><div>\(=-8j\sin2\omega+16j\sin\omega\)</div><p>Çiftleri eşleştirip Euler uyguladık.</p></div></li>
+<li class="ans"><div>\(Y(\omega)=\frac j{\omega^2}\left(8\sin2\omega-16\sin\omega\right)\)</div></li>
+</ol>
+</details>
+<h3>Modülasyon</h3>
+<h3>\(g_1=2\cos200\pi t\) ile \(g_2=5\cos1000\pi t\) çarpılıyor (s.130–131)</h3>
+<ol class="st">
+<li><div class="b"><div>\(10\cos200\pi t\cdot\frac{e^{j1000\pi t}+e^{-j1000\pi t}}2\)</div><p>Hızlı olan cos'u Euler ile açtık.</p></div></li>
+<li><div class="b"><div>\(5\cos200\pi t\leftrightarrow5\pi\left[\delta(\omega-200\pi)+\delta(\omega+200\pi)\right]\)</div><p>Yavaş cos: ±200π'de iki çizgi.</p></div></li>
+<li><div class="b"><div>\(e^{j1000\pi t}\) bu iki çizgiyi 1000π sağa, \(e^{-j1000\pi t}\) 1000π sola taşır</div><p>Modülasyon özelliği: \(e^{j\omega_0t}x(t)\to X(\omega-\omega_0)\).</p></div></li>
+<li><div class="b"><div>Çizgiler \(\pm1200\pi\) ve \(\pm800\pi\)'de, hepsi \(5\pi\) boyunda</div><p>1000 + 200 ve 1000 − 200.</p></div></li>
+<li class="ans"><div>\(g_3(t)=5\cos1200\pi t+5\cos800\pi t\). AM radyo sesi yüksek frekansa böyle taşır.</div></li>
+</ol>
+<h3>Simetri hesabı yarıya indirir</h3>
+<p>\(X(\omega)=\int x(t)\cos\omega t\,dt-j\int x(t)\sin\omega t\,dt\). x <b>çift</b> ise ikinci integral 0'dır, <b>tek</b> ise birincisi 0'dır (Ders 4). Kalanı da sağ yarının iki katı olarak hesaplarsın.</p>
+<h3>Çift sinyal: \(|t|&lt;1\)'de \(2|t|\), \(1&lt;|t|&lt;2\)'de 2 (s.134–135)</h3>
+<ol class="st">
+<li><div class="b"><div>\(X=2\int_0^\infty x(t)\cos\omega t\,dt\)</div><p>Çift sinyal, yalnızca cos kısmı kaldı. Sağ yarının iki katı.</p></div></li>
+<li><div class="b"><div>\(=4\int_0^1t\cos\omega t\,dt+4\int_1^2\cos\omega t\,dt\)</div><p>Sağ yarıda sinyal 0–1'de 2t, 1–2'de 2.</p></div></li>
+<li><div class="b"><div>\(\int_0^1t\cos\omega t\,dt=\left[\frac{t\sin\omega t}\omega\right]_0^1-\int_0^1\frac{\sin\omega t}\omega dt=\frac{\sin\omega}\omega+\frac{\cos\omega-1}{\omega^2}\)</div><p>Kısmi integral (Ders 0), \(u=t\) ve \(dv=\cos\omega t\,dt\).</p></div></li>
+<li><div class="b"><div>\(\int_1^2\cos\omega t\,dt=\frac{\sin2\omega-\sin\omega}\omega\)</div><p>cos'un integrali sin, içerideki ω bölen olur.</p></div></li>
+<li><div class="b"><div>Topla: \(\frac{4\sin\omega}\omega\) ile \(-\frac{4\sin\omega}\omega\) birbirini götürür</div><p>Geriye \(\frac{4\sin2\omega}\omega+\frac{4(\cos\omega-1)}{\omega^2}\) kalır.</p></div></li>
+<li class="ans"><div>\(X(\omega)=\frac4{\omega^2}\left[\omega\sin2\omega+\cos\omega-1\right]\), tamamen gerçel.</div></li>
+</ol>
+<details><summary>Aynı sinyalin tek hali: 0–1'de 2t, 1–2'de 2, solda eksilisi (s.136, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(X=-2j\int_0^\infty x(t)\sin\omega t\,dt\)</div><p>Tek sinyal, yalnızca sin kısmı kaldı.</p></div></li>
+<li><div class="b"><div>\(\int_0^12t\sin\omega t\,dt=-\frac{2\cos\omega}\omega+\frac{2\sin\omega}{\omega^2}\)</div><p>Kısmi integral. sin'in integrali \(-\frac{\cos\omega t}\omega\).</p></div></li>
+<li><div class="b"><div>\(\int_1^22\sin\omega t\,dt=\frac{2\cos\omega-2\cos2\omega}\omega\)</div><p>Üst eksi alt, iki eksi yer değiştirdi.</p></div></li>
+<li><div class="b"><div>Toplam: \(\frac{2\sin\omega}{\omega^2}-\frac{2\cos2\omega}\omega\)</div><p>\(\cos\omega\)'lı terimler gitti.</p></div></li>
+<li class="ans"><div>\(-2j\) ile çarp: \(X(\omega)=\frac{4j}{\omega^2}\left[\omega\cos2\omega-\sin\omega\right]\), tamamen sanal.</div></li>
+</ol>
+</details>
+<h3>Parseval: enerji iki tarafta aynı</h3>
+<p>$$\int_{-\infty}^\infty|x(t)|^2dt=\frac1{2\pi}\int_{-\infty}^\infty|X(\omega)|^2d\omega$$</p>
+<p>Zor olan tarafı bırak, kolay olandan hesapla. \(\frac{\sin at}{\pi t}\)'nin karesini zamanda integre etmek zordur, frekansta ise düz bir darbedir.</p>
+<h3>\(e^{-at}u(t)\) ile doğrulama (s.137)</h3>
+<ol class="st">
+<li><div class="b"><div>Zamanda \(E=\frac1{2a}\)</div><p>Ders 3'te bulduk.</p></div></li>
+<li><div class="b"><div>\(|X(\omega)|^2=\frac1{a^2+\omega^2}\)</div><p>\(\frac1{a+j\omega}\)'nın büyüklüğünün karesi, eşlenikle çarp.</p></div></li>
+<li><div class="b"><div>\(\int_{-\infty}^\infty\frac{d\omega}{a^2+\omega^2}=\left[\frac1a\arctan\frac\omega a\right]_{-\infty}^\infty=\frac\pi a\)</div><p>arctan, iki uçta \(\frac\pi2\) ve \(-\frac\pi2\)'dir.</p></div></li>
+<li><div class="b"><div>\(\frac1{2\pi}\cdot\frac\pi a=\frac1{2a}\)</div><p>Baştaki \(\frac1{2\pi}\)'yi unutma.</p></div></li>
+<li class="ans"><div>İki taraf da \(\frac1{2a}\).</div></li>
+</ol>
+<details><summary>\(te^{-at}u(t)\leftrightarrow\frac1{(a+j\omega)^2}\) nereden gelir? (s.133)</summary>
+<ol class="st">
+<li><div class="b"><div>\(e^{-at}u(t)\leftrightarrow X=\frac1{a+j\omega}\)</div><p>Bildiğimiz çift.</p></div></li>
+<li><div class="b"><div>\(X'(\omega)=\frac{-j}{(a+j\omega)^2}\)</div><p>\(\frac1v\)'nin türevi \(-\frac{v'}{v^2}\), burada \(v'=j\).</p></div></li>
+<li><div class="b"><div>\(t\,x(t)\leftrightarrow jX'=\frac{-j^2}{(a+j\omega)^2}\)</div><p>Tablodaki "t ile çarpma" satırı. \(-j^2=1\).</p></div></li>
+<li class="ans"><div>\(\frac1{(a+j\omega)^2}\)</div></li>
+</ol>
+</details>
+<details><summary>s.142'de \(\frac\pi a\) neden olmalı? Dualite ile göster</summary>
+<ol class="st">
+<li><div class="b"><div>\(e^{-a|t|}\leftrightarrow\frac{2a}{a^2+\omega^2}\)</div><p>Bildiğimiz çift.</p></div></li>
+<li><div class="b"><div>Dualite: \(\frac{2a}{a^2+t^2}\leftrightarrow2\pi\,e^{-a|-\omega|}\)</div><p>\(X(t)\leftrightarrow2\pi x(-\omega)\). X'te ω yerine t, x'te t yerine −ω yazdık.</p></div></li>
+<li><div class="b"><div>İki tarafı \(2a\)'ya böl</div><p>\(\frac{2\pi}{2a}=\frac\pi a\) ve \(|-\omega|=|\omega|\).</p></div></li>
+<li class="ans"><div>\(\frac1{a^2+t^2}\leftrightarrow\frac\pi a\,e^{-a|\omega|}\)</div></li>
+</ol>
+</details>
+</div></section>
+<section class="band lesson" id="d14" data-t="Frekans cevabı ve filtre"><div class="in"><h2>Ders 14. Frekans cevabı, ters dönüşüm, filtreler</h2><p class="src">Slayt 132–133 ve 138–147</p><p class="goal">Diferansiyel denklemden h(t)'yi bulacak, kısmi kesirle zamana dönecek, filtrelerin çıkışını söyleyeceksin.</p>
+<p>Zamanda konvolüsyon, frekansta çarpmadır: \(Y(\omega)=X(\omega)H(\omega)\). Zor integral yerine cebir yaparsın. \(H(\omega)=\frac{Y(\omega)}{X(\omega)}\) sistemin <b>frekans cevabıdır</b> ve h(t)'nin Fourier dönüşümüdür.</p>
+<h3>Konvolüsyonu çarpmayla yapmak: \(e^{-at}u(t)*e^{-bt}u(t)\) (s.132)</h3>
+<ol class="st">
+<li><div class="b"><div>\(Y=\frac1{a+j\omega}\cdot\frac1{b+j\omega}\)</div><p>Her sinyali ayrı dönüştür, sonra çarp.</p></div></li>
+<li><div class="b"><div>\(=\frac A{a+j\omega}+\frac B{b+j\omega}\)</div><p>Çarpımın tersini tabloda bulamayız, basit kesirlerin tersini buluruz (Ders 0, Araç 5).</p></div></li>
+<li><div class="b"><div>\(A=\frac1{b-a}\)</div><p>\((a+j\omega)\)'yı kapat, \(j\omega=-a\) koy.</p></div></li>
+<li><div class="b"><div>\(B=\frac1{a-b}=-\frac1{b-a}\)</div><p>\((b+j\omega)\)'yı kapat, \(j\omega=-b\) koy.</p></div></li>
+<li class="ans"><div>\(y(t)=\frac{e^{-at}-e^{-bt}}{b-a}\,u(t)\). 9. derste integralle bulduğumuzun aynısı.</div></li>
+</ol>
+<details><summary>Ya \(a=b\) ise? (s.133)</summary>
+<ol class="st">
+<li><div class="b"><div>\(Y=\frac1{(a+j\omega)^2}\)</div><p>İki çarpan aynı oldu. Yukarıdaki formül \(\frac00\) verir, kullanılamaz.</p></div></li>
+<li><div class="b"><div>Tabloda \(te^{-at}u(t)\leftrightarrow\frac1{(a+j\omega)^2}\)</div><p>Ders 13'te kanıtladık.</p></div></li>
+<li class="ans"><div>\(y(t)=te^{-at}u(t)\)</div></li>
+</ol>
+</details>
+<h3>Diferansiyel denklemden h(t)</h3>
+<ol><li>Her türev yerine \(j\omega\), ikinci türev yerine \((j\omega)^2\) yaz.</li><li>\(H=\frac YX\) kesrini kur, paydayı çarpanlarına ayır.</li><li>Payın derecesi paydaya eşitse önce böl, bir δ çıkar.</li><li>Kısmi kesirlere ayır, tablodan zamana dön.</li></ol>
+<h3>\(y'+2y=x+x'\) (s.139)</h3>
+<ol class="st">
+<li><div class="b"><div>\((j\omega+2)Y=(1+j\omega)X\)</div><p>Türev kuralı: \(y'\to j\omega Y\), \(x'\to j\omega X\). Ortak çarpanları paranteze aldık.</p></div></li>
+<li><div class="b"><div>\(H=\frac YX=\frac{1+j\omega}{2+j\omega}\)</div><p>İki tarafı X'e ve \((j\omega+2)\)'ye böldük.</p></div></li>
+<li><div class="b"><div>\(=\frac{(2+j\omega)-1}{2+j\omega}=1-\frac1{2+j\omega}\)</div><p>Pay ile payda aynı derecede, tabloda karşılığı yok. Payı paydaya benzettik: \(1=2-1\).</p></div></li>
+<li class="ans"><div>\(h(t)=\delta(t)-e^{-2t}u(t)\)</div></li>
+</ol>
+<h3>\(y''+4y'+3y=x'+2x\) (s.139–140)</h3>
+<ol class="st">
+<li><div class="b"><div>\(H=\frac{j\omega+2}{(j\omega)^2+4j\omega+3}\)</div><p>y'li taraf paydaya, x'li taraf paya gelir.</p></div></li>
+<li><div class="b"><div>\(s=j\omega\): \(\frac{s+2}{(s+1)(s+3)}\)</div><p>Yazmayı kolaylaştırdık. Çarpımı 3, toplamı 4 olan sayılar 1 ve 3.</p></div></li>
+<li><div class="b"><div>\(A=\frac{-1+2}{-1+3}=\frac12\)</div><p>\((s+1)\)'i kapat, \(s=-1\) koy.</p></div></li>
+<li><div class="b"><div>\(B=\frac{-3+2}{-3+1}=\frac12\)</div><p>\((s+3)\)'ü kapat, \(s=-3\) koy. Eksi bölü eksi artı.</p></div></li>
+<li><div class="b"><div>\(H=\frac{1/2}{j\omega+1}+\frac{1/2}{j\omega+3}\)</div><p>Kontrol, \(s=0\): \(\frac23\) ve \(\frac12+\frac16=\frac23\).</p></div></li>
+<li class="ans"><div>\(h(t)=\frac12\left(e^{-t}+e^{-3t}\right)u(t)\)</div></li>
+</ol>
+<h3>Aynı sisteme \(x(t)=e^{-t}u(t)\) girerse (s.140)</h3>
+<ol class="st">
+<li><div class="b"><div>\(Y=HX=\frac{s+2}{(s+1)(s+3)}\cdot\frac1{s+1}=\frac{s+2}{(s+1)^2(s+3)}\)</div><p>Girişin dönüşümü \(\frac1{1+j\omega}\). \((s+1)\) iki kez geldi: katlı kök.</p></div></li>
+<li><div class="b"><div>\(=\frac A{s+1}+\frac B{(s+1)^2}+\frac C{s+3}\)</div><p>Katlı kökte her kuvvete ayrı bir kesir yazılır.</p></div></li>
+<li><div class="b"><div>\(B=\frac{-1+2}{-1+3}=\frac12\)</div><p>\((s+1)^2\)'yi kapat, \(s=-1\) koy.</p></div></li>
+<li><div class="b"><div>\(C=\frac{-3+2}{(-3+1)^2}=-\frac14\)</div><p>\((s+3)\)'ü kapat, \(s=-3\) koy.</p></div></li>
+<li><div class="b"><div>A kapatmayla çıkmaz. \(s=0\) koy: \(\frac23=A+\frac12-\frac1{12}\), \(A=\frac14\)</div><p>İki taraf her s için eşittir. Kolay bir s seçince tek bilinmeyenli denklem kalır.</p></div></li>
+<li><div class="b"><div>\(\frac1{(s+1)^2}\)'nin tersi \(te^{-t}u(t)\)</div><p>Öbür ikisi düz üstel.</p></div></li>
+<li class="ans"><div>\(y(t)=\left[\frac14e^{-t}+\frac12te^{-t}-\frac14e^{-3t}\right]u(t)\). Kontrol: \(y(0)=\frac14-\frac14=0\).</div></li>
+</ol>
+<h3>Ters dönüşüm: paydada \(j\omega-2\) görürsen</h3>
+<p>\(e^{2t}u(t)\) sonsuza gider, Fourier dönüşümü yoktur. Onun yerine negatif zamanda yaşayan sinyali kullan: \(e^{2t}u(-t)\leftrightarrow\int_{-\infty}^0e^{(2-j\omega)t}dt=\frac1{2-j\omega}\).</p>
+<h3>\(G(\omega)=\frac{10j\omega}{(-j\omega+2)(j\omega+3)}\) (s.143–144)</h3>
+<ol class="st">
+<li><div class="b"><div>\(s=j\omega\): \(\frac{10s}{(2-s)(s+3)}=\frac{-10s}{(s-2)(s+3)}\)</div><p>\((2-s)=-(s-2)\). Eksiyi paya aldık.</p></div></li>
+<li><div class="b"><div>\(A=\frac{-10\cdot2}{2+3}=-4\)</div><p>\((s-2)\)'yi kapat, \(s=2\) koy.</p></div></li>
+<li><div class="b"><div>\(B=\frac{-10\cdot(-3)}{-3-2}=-6\)</div><p>\((s+3)\)'ü kapat, \(s=-3\) koy.</p></div></li>
+<li><div class="b"><div>\(\frac{-4}{j\omega-2}=\frac4{2-j\omega}\to4e^{2t}u(-t)\)</div><p>Payı ve paydayı −1 ile çarp, yukarıdaki çiftle eşleşsin. <b>Slayt burada −4 yazmış, doğrusu +4.</b></p></div></li>
+<li><div class="b"><div>\(\frac{-6}{j\omega+3}\to-6e^{-3t}u(t)\)</div><p>Bildiğimiz çift, \(a=3\).</p></div></li>
+<li class="ans"><div>\(g(t)=4e^{2t}u(-t)-6e^{-3t}u(t)\)</div></li>
+</ol>
+<h3>\(Y(\omega)=\frac{\delta(\omega)}{(j\omega+1)(j\omega+2)}\) (s.143–144)</h3>
+<ol class="st">
+<li><div class="b"><div>\(y(t)=\frac1{2\pi}\int\frac{\delta(\omega)\,e^{j\omega t}}{(j\omega+1)(j\omega+2)}d\omega\)</div><p>Ters dönüşümün tanımı. δ varsa kısmi kesre gerek yok.</p></div></li>
+<li><div class="b"><div>\(=\frac1{2\pi}\cdot\frac{e^0}{1\cdot2}\)</div><p>İmpuls \(\omega=0\)'daki değeri seçer.</p></div></li>
+<li class="ans"><div>\(y(t)=\frac1{4\pi}\), her t için aynı sabit.</div></li>
+</ol>
+<details><summary>\(\frac{e^{-j2\omega}}{1+j\omega}\) ve \(\frac{\pi\delta(\omega)}{(5+j\omega)(2+j\omega)}\) (s.144, ödev)</summary>
+<ol class="st">
+<li><div class="b"><div>\(\frac1{1+j\omega}\to e^{-t}u(t)\)</div><p>Önce üsteli görmezden gel, kalanı tablodan bul.</p></div></li>
+<li><div class="b"><div>\(e^{-j2\omega}\) çarpanı 2 sağa kaydırır: \(e^{-(t-2)}u(t-2)\)</div><p>Öteleme özelliği. <b>Her</b> t yerine \(t-2\).</p></div></li>
+<li><div class="b"><div>İkincide δ, \(\omega=0\)'ı seçer: \(\frac1{2\pi}\cdot\frac\pi{5\cdot2}=\frac1{20}\)</div><p>Öndeki \(\frac1{2\pi}\) ile π'yi sadeleştir.</p></div></li>
+<li class="ans"><div>\(e^{-(t-2)}u(t-2)\) ve \(\frac1{20}\)</div></li>
+</ol>
+</details>
+<div class="two"><div>
+<h3>İdeal filtreler (s.145–147)</h3>
+<p>Filtre, bazı frekansları 1 ile çarpıp geçirir, bazılarını 0 ile çarpıp siler. \(Y=XH\) olduğu için filtrelemek, spektrumun bir parçasını kesmektir.</p>
+<table><tr><th>Filtre</th><th>Geçen frekanslar</th></tr><tr><td>Alçak geçiren</td><td>\(|\omega|&lt;\omega_c\)</td></tr><tr><td>Yüksek geçiren</td><td>\(|\omega|&gt;\omega_c\)</td></tr><tr><td>Bant geçiren</td><td>\(\omega_1&lt;|\omega|&lt;\omega_2\)</td></tr><tr><td>Bant durduran</td><td>bunun dışındakiler</td></tr></table>
+<h3>\(x(t)=\frac{\sin at}{\pi t}\), alçak geçiren filtreden geçiyor (s.146–147)</h3>
+<ol class="st">
+<li><div class="b"><div>\(X(\omega)\): −a…a arasında 1</div><p>Tablodaki darbe satırı. Zamanda karışık görünen sinyal frekansta düz bir kutu.</p></div></li>
+<li><div class="b"><div>\(H(\omega)\): \(-\omega_c\dots\omega_c\) arasında 1</div><p>Alçak geçiren filtrenin tanımı.</p></div></li>
+<li><div class="b"><div>\(Y=XH\): <b>dar olan</b> kutu kalır</div><p>Çarpım ancak ikisi de 1 iken 1'dir.</p></div></li>
+<li><div class="b"><div>\(a&lt;\omega_c\) ise \(y=x\)</div><p>Sinyalin bütün frekansları geçti.</p></div></li>
+<li><div class="b"><div>\(a&gt;\omega_c\) ise \(y(t)=\frac{\sin\omega_ct}{\pi t}\)</div><p>Kutu \(\omega_c\)'de kesildi. Aynı tablo satırıyla zamana döndük.</p></div></li>
+</ol>
+</div><div>
+<div class="lab"><h3>Alçak geçiren filtre (s.146)</h3><p class="cap">Frekans: dolu alan geçen kısım, kesikli çizgi filtre</p><svg id="l1" style="height:130px"></svg><p class="cap">Zaman: kesikli giriş, kalın çıkış</p><svg id="l2" style="height:170px"></svg><label for="la">Giriş a<input type="range" id="la" min="1" max="8" step="0.5" value="6"><output id="lao"></output></label><label for="lc">Filtre ω_c<input type="range" id="lc" min="1" max="8" step="0.5" value="3"><output id="lco"></output></label><p class="say" id="lsay"></p></div>
+<div class="q" data-k="15" data-a="1"><p>\(\cos2t+\cos10t\), \(\omega_c=5\) alçak geçirenden ne olarak çıkar?</p><div class="row"><button>cos10t</button><button>cos2t</button><button>0</button></div><p class="why">Yalnızca 2 rad/s, 5'in altında.</p></div>
+</div></div>
+</div></section>
+</main>
+
+<section class="band" id="formul"><div class="in"><h2>Sınavdan önce bak: formül kağıdı</h2>
+<div class="two"><div><h3>Matematik</h3>
+<p>$$e^{j\theta}=\cos\theta+j\sin\theta,\qquad\frac1j=-j$$</p>
+<p>$$\cos\theta=\frac{e^{j\theta}+e^{-j\theta}}2,\quad\sin\theta=\frac{e^{j\theta}-e^{-j\theta}}{2j}$$</p>
+<p>$$\cos^2\theta=\tfrac12(1+\cos2\theta),\quad\int_0^\infty e^{-at}dt=\frac1a$$</p>
+<p>$$\sum_{k=0}^n\alpha^k=\frac{1-\alpha^{n+1}}{1-\alpha},\quad\sum_{k=0}^\infty\alpha^k=\frac1{1-\alpha}$$</p>
+<h3>Sinyaller</h3>
+<p>$$T=\frac{2\pi}\omega,\quad\frac{T_1}{T_2}=\frac km\Rightarrow T=mT_1,\quad\frac\omega{2\pi}=\frac kN$$</p>
+<p>$$P\{A\cos\}=\frac{A^2}2,\quad E\{e^{-at}u\}=\frac1{2a}$$</p>
+<p>$$x_{e,o}=\frac{x(t)\pm x(-t)}2,\quad x(at+b)=x\big(a(t+\tfrac ba)\big)$$</p>
+<p>$$\int\varphi(t)\,\delta(t-a)\,dt=\varphi(a),\quad\delta(at)=\frac{\delta(t)}{|a|}$$</p>
+</div><div><h3>Konvolüsyon</h3>
+<p>$$y(t)=\int x(\tau)h(t-\tau)d\tau,\quad y[n]=\sum_kx[k]h[n-k]$$</p>
+<p>Alt sınır başlangıçların büyüğü, üst sınır bitişlerin küçüğü.</p>
+<p>$$e^{-at}u*e^{-bt}u=\frac{e^{-at}-e^{-bt}}{b-a}u(t)$$</p>
+<p>$$a^nu*b^nu=\frac{a^{n+1}-b^{n+1}}{a-b}u[n],\quad h[n]=s[n]-s[n-1]$$</p>
+<h3>Fourier</h3>
+<p>$$X(\omega)=\int x(t)e^{-j\omega t}dt,\quad e^{-at}u(t)\leftrightarrow\frac1{a+j\omega}$$</p>
+<p>$$x(t-t_0)\leftrightarrow e^{-j\omega t_0}X,\quad x'\leftrightarrow j\omega X,\quad x(at)\leftrightarrow\tfrac1{|a|}X(\tfrac\omega a)$$</p>
+<p>$$H=\frac YX,\quad\int|x|^2dt=\frac1{2\pi}\int|X|^2d\omega$$</p>
+</div></div>
+<h3>Slaytlarda düzeltilmesi gereken yerler</h3>
+<ul><li><b>s.88 ve s.100:</b> \(e^{-t}u(t)\) ve \(nu[n]\) belleksiz değil, bellekli.</li><li><b>s.142:</b> \(\frac1{a^2+t^2}\)'nin dönüşümünde \(\frac\pi a\) çarpanı eksik.</li><li><b>s.144:</b> \(-4e^{2t}u(-t)\) değil \(+4e^{2t}u(-t)\).</li><li>s.8: \(\omega/T\) değil \(2\pi/T\).</li><li>s.9: grafikteki etiketler çubuk sayısıyla uyuşmuyor, bir desende 4 çubuk var.</li><li>s.24: ikinci satır \(y_e\) değil \(y_o\).</li><li>s.47: şekle göre \(1-t\) yerine \(1-t/2\).</li><li>s.50: \(B=4\) sola değil <b>yukarı</b> kaydırır.</li><li>s.59: \(x[n/2]\) nedensel değil, \(y[-2]=x[-1]\).</li><li>s.73 ve s.86: koşul \(0&lt;\tau&lt;t\) olmalı.</li><li>s.75: h(t), 0–2 arasında 1 değil 2.</li><li>s.93: açılımdaki son \(\delta[n-1]\), \(\delta[n-2]\) olmalı.</li><li>s.94: \(y[0]=0\) ve \(y[5]=1\). Aradaki değerler 1, 2, 3, 2.</li><li>s.96: ilk formülde üs \(n-1\) değil \(n+1\).</li><li>s.129: ara satırda +6 değil −6. Sonuç doğru.</li></ul></div></section>
+<section class="band plan" id="sinav"><div class="in"><h2>Deneme sınavı</h2>
+<p>12 soru, 90 dakika, kâğıt üzerinde. Sorular slaytlarda yok ama aynı yöntemleri ölçer. Bitirmeden çözüm açma. 9 ve üstü doğru iyi durumdasın demektir. Yanlış yaptığın sorunun dersine dön.</p>
+<details><summary>1. \(\cos4t+\sin6t\) sinyalinin temel periyodu?</summary>
+<ol class="st">
+<li><div class="b"><div>\(T_1=\frac{2\pi}4=\frac\pi2,\quad T_2=\frac{2\pi}6=\frac\pi3\)</div><p>Her terime \(2\pi/\omega\).</p></div></li>
+<li><div class="b"><div>\(\frac{T_1}{T_2}=\frac32\)</div><p>Rasyonel ve en sade halde.</p></div></li>
+<li><div class="b"><div>\(T=2T_1=\pi\)</div><p>Payda 2. Kontrol: \(3T_2=\pi\).</p></div></li>
+<li class="ans"><div>\(T=\pi\) (Ders 2)</div></li>
+</ol>
+</details>
+<details><summary>2. \(\cos(3n)\) periyodik mi?</summary>
+<ol class="st">
+<li><div class="b"><div>\(\frac\omega{2\pi}=\frac3{2\pi}\)</div><p>Ayrıkta bu oran rasyonel olmalı.</p></div></li>
+<li><div class="b"><div>π irrasyonel, oran da irrasyonel</div><p>Hiçbir tamsayı N, \(3N\)'yi \(2\pi\)'nin tam katı yapamaz.</p></div></li>
+<li class="ans"><div>Periyodik değil. (Ders 2)</div></li>
+</ol>
+</details>
+<details><summary>3. \(3e^{-2t}u(t)\) hangi tür, değeri kaç?</summary>
+<ol class="st">
+<li><div class="b"><div>\(|x|^2=9e^{-4t}\)</div><p>3'ün karesi 9, üs ikiye katlandı.</p></div></li>
+<li><div class="b"><div>\(E=9\int_0^\infty e^{-4t}dt=\frac94\)</div><p>\(\int_0^\infty e^{-at}dt=\frac1a\), burada \(a=4\).</p></div></li>
+<li class="ans"><div>Enerji sinyali, \(E=2.25\). (Ders 3)</div></li>
+</ol>
+</details>
+<details><summary>4. \(\int_{-\infty}^\infty(t^3+1)\,\delta(2t-4)\,dt\)</summary>
+<ol class="st">
+<li><div class="b"><div>\(\delta(2t-4)=\delta(2(t-2))=\frac12\delta(t-2)\)</div><p>Katsayıyı paranteze al, sonra \(\frac1{|a|}\) kuralı.</p></div></li>
+<li><div class="b"><div>\(\frac12(2^3+1)=4.5\)</div><p>\(t=2\)'deki değer çarpı ½.</p></div></li>
+<li class="ans"><div>4.5 (Ders 5)</div></li>
+</ol>
+</details>
+<details><summary>5. x(t): 0–1'de 3t, 1–2'de 3. \(x(1-\frac t2)\)'yi çiz.</summary>
+<ol class="st">
+<li><div class="b"><div>\(1-\frac t2=t_0\) ise \(t=2-2t_0\)</div><p>Parantezin içini eski köşeye eşitle.</p></div></li>
+<li><div class="b"><div>Köşeler 0→2, 1→0, 2→−2</div><p>t'nin önü eksi olduğu için sıra tersine döndü.</p></div></li>
+<li><div class="b"><div>−2…0'da 3, 0…2'de \(3(1-\frac t2)=3-\frac{3t}2\)</div><p>Düz kısım solda, eğik kısım sağda. Uçlar: \(t=0\)'da 3, \(t=2\)'de 0.</p></div></li>
+<li class="ans"><div>\(t=0\)'a kadar 3'te düz giden, sonra 2'de sıfıra inen sinyal. (Ders 6)</div></li>
+</ol>
+</details>
+<details><summary>6. \(y[n]=x[n]\,x[n-1]\) için dört özellik?</summary>
+<ol class="st">
+<li><div class="b"><div>Lineer değil</div><p>Girişi 2 katına çıkarınca çıkış 4 katına çıkar.</p></div></li>
+<li><div class="b"><div>Zamanla değişmez</div><p>İki hesap da \(x[n-n_0]\,x[n-1-n_0]\) verir.</p></div></li>
+<li><div class="b"><div>Nedensel</div><p>Yalnızca n ve \(n-1\).</p></div></li>
+<li><div class="b"><div>Kararlı</div><p>\(|x|\le B\) ise \(|y|\le B^2\).</p></div></li>
+<li class="ans"><div>Lineer değil, değişmez, nedensel, kararlı. (Ders 7)</div></li>
+</ol>
+</details>
+<details><summary>7. 0–2 arası birim darbenin kendisiyle konvolüsyonu?</summary>
+<ol class="st">
+<li><div class="b"><div>Aralıklar: \(\{0,2\}+\{0,2\}\), yani 0, 2, 4. Pencere \(t-2\) ile t arası</div><p>Köşeleri topla.</p></div></li>
+<li><div class="b"><div>\(0&lt;t&lt;2\): \(\int_0^t1\,d\tau=t\)</div><p>Pencere giriyor.</p></div></li>
+<li><div class="b"><div>\(2&lt;t&lt;4\): \(\int_{t-2}^21\,d\tau=4-t\)</div><p>Pencere çıkıyor.</p></div></li>
+<li><div class="b"><div>Kontrol: \(t=2\)'de ikisi de 2. Alan \(2\times2=4\) ve üçgenin alanı \(\frac{4\cdot2}2=4\)</div><p>İki kontrol de tutuyor.</p></div></li>
+<li class="ans"><div>Tabanı 0–4, tepesi 2 olan üçgen. (Ders 8)</div></li>
+</ol>
+</details>
+<details><summary>8. \(\{1,2,1\}*\{1,-1\}\)</summary>
+<ol class="st">
+<li><div class="b"><div>Kopyalar: \(\{1,2,1\}\) ve 1 sağda \(\{-1,-2,-1\}\)</div><p>İkinci dizinin her elemanı bir kopya verir.</p></div></li>
+<li><div class="b"><div>Sütunlar: 1, \(2-1=1\), \(1-2=-1\), −1</div><p>Üst üste binenleri topla.</p></div></li>
+<li><div class="b"><div>Kontrol: \(4\cdot0=0\) ve \(1+1-1-1=0\)</div><p>Toplamların çarpımı.</p></div></li>
+<li class="ans"><div>\(\{1,1,-1,-1\}\) (Ders 10)</div></li>
+</ol>
+</details>
+<details><summary>9. \(y[n]-0.5y[n-1]=x[n]\): h[n] ve basamak cevabı?</summary>
+<ol class="st">
+<li><div class="b"><div>\(h[n]=(0.5)^nu[n]\)</div><p>\(y[n]-a\,y[n-1]=\delta[n]\) kalıbı, \(a=0.5\).</p></div></li>
+<li><div class="b"><div>\(s[n]=\sum_{k=0}^n(0.5)^k=\frac{1-(0.5)^{n+1}}{0.5}\)</div><p>h'yi biriktir, geometrik toplam.</p></div></li>
+<li><div class="b"><div>\(=2-(0.5)^n\)</div><p>\(\frac{(0.5)^{n+1}}{0.5}=(0.5)^n\). Kontrol: \(s[0]=1\), \(s[1]=1.5\).</p></div></li>
+<li class="ans"><div>\(h=(0.5)^nu[n]\), \(s=\left(2-(0.5)^n\right)u[n]\) (Ders 9 ve 11)</div></li>
+</ol>
+</details>
+<details><summary>10. \(e^{-3(t-2)}u(t-2)\) dönüşümü?</summary>
+<ol class="st">
+<li><div class="b"><div>\(e^{-3t}u(t)\leftrightarrow\frac1{3+j\omega}\)</div><p>Önce kaymamış halini tablodan bul.</p></div></li>
+<li><div class="b"><div>2 sağa kayma \(e^{-j2\omega}\) ile çarpar</div><p>Öteleme özelliği.</p></div></li>
+<li class="ans"><div>\(\frac{e^{-j2\omega}}{3+j\omega}\) (Ders 13)</div></li>
+</ol>
+</details>
+<details><summary>11. \(y''+5y'+6y=x\), h(t)?</summary>
+<ol class="st">
+<li><div class="b"><div>\(H=\frac1{(j\omega)^2+5j\omega+6}=\frac1{(s+2)(s+3)}\), \(s=j\omega\)</div><p>Çarpımı 6, toplamı 5 olan sayılar 2 ve 3.</p></div></li>
+<li><div class="b"><div>\(A=\frac1{-2+3}=1,\quad B=\frac1{-3+2}=-1\)</div><p>Sırayla kapat: \(s=-2\), sonra \(s=-3\).</p></div></li>
+<li><div class="b"><div>Kontrol, \(s=0\): \(\frac16\) ve \(\frac12-\frac13=\frac16\)</div><p>Tutuyor.</p></div></li>
+<li class="ans"><div>\(h(t)=\left(e^{-2t}-e^{-3t}\right)u(t)\) (Ders 14)</div></li>
+</ol>
+</details>
+<details><summary>12. \(\frac{\sin4t}{\pi t}\), \(\omega_c=2\) alçak geçirenden geçiyor. Çıkış ve enerjisi?</summary>
+<ol class="st">
+<li><div class="b"><div>Girişin spektrumu −4…4 kutusu, filtre −2…2</div><p>Dar olan kalır: filtre.</p></div></li>
+<li><div class="b"><div>\(y(t)=\frac{\sin2t}{\pi t}\)</div><p>−2…2 kutusunun zamandaki karşılığı.</p></div></li>
+<li><div class="b"><div>\(E=\frac1{2\pi}\int_{-2}^21\,d\omega=\frac4{2\pi}\)</div><p>Parseval. Kutunun karesi yine 1.</p></div></li>
+<li class="ans"><div>\(E=\frac2\pi\approx0.64\) (Ders 13 ve 14)</div></li>
+</ol>
+</details>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i),all=(s,e=document)=>[...e.querySelectorAll(s)];
+const tex=e=>{if(window.renderMathInElement)renderMathInElement(e,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})};
+const KEY='sinyal-kitap-1';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}S.done=S.done||{};S.q=S.q||{};S.g=S.g||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fmt=v=>String(Math.round(v*100)/100).replace('-','−');
+
+/* çizim */
+function plot(id,o){const s=$(id),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const X=v=>14+(v-o.x[0])/(o.x[1]-o.x[0])*(W-28),Y=v=>H-24-(v-o.y[0])/(o.y[1]-o.y[0])*(H-40);
+ let g='';const tx=(x,y,t,c,a)=>`<text x="${x}" y="${y}" font-size="13" text-anchor="${a||'middle'}" fill="${c||'var(--soft)'}">${t}</text>`;
+ for(const r of o.s){const c=r.c||'var(--ink)',w=r.w||2;
+  if(r.stem){for(const[n,v]of r.stem)g+=`<path d="M${X(n)} ${Y(0)}V${Y(v)}" stroke="${c}" stroke-width="3"/><circle cx="${X(n)}" cy="${Y(v)}" r="5" fill="${c}"/>`+tx(X(n),Y(v)+(v<0?18:-9),fmt(v),c);continue}
+  if(r.arr){const[n,v,t]=r.arr;g+=`<path d="M${X(n)} ${Y(0)}V${Y(v)+8}" stroke="${c}" stroke-width="3.5"/><path d="M${X(n)-6} ${Y(v)+10}h12l-6 -12z" fill="${c}"/>`+tx(X(n)+10,Y(v)+10,t,c,'start');continue}
+  const a=r.r?r.r[0]:o.x[0],b=r.r?r.r[1]:o.x[1];let d='';if(b<=a)continue;
+  for(let i=0;i<=700;i++){const t=a+(b-a)*i/700;d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(r.f(t)).toFixed(1)}
+  g+=r.fill?`<path d="${d}L${X(b)} ${Y(0)}L${X(a)} ${Y(0)}Z" fill="${r.fill}"/>`:`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${r.dash?'stroke-dasharray="6 5"':''}/>`}
+ g=`<path d="M8 ${Y(0)}H${W-8}M${X(0)} 6V${H-20}" stroke="var(--soft)"/>`+g;
+ for(const t of o.xt||[])g+=tx(X(t),H-6,fmt(t))+`<path d="M${X(t)} ${Y(0)-3}v6" stroke="var(--soft)"/>`;
+ for(const t of o.yt||[])g+=tx(X(0)-6,Y(t)+4,fmt(t),0,'end');
+ for(const l of o.l||[])g+=tx(X(l[0]),Y(l[1]),l[2],l[3],l[4]);
+ if(o.dot)g+=`<circle cx="${X(o.dot[0])}" cy="${Y(o.dot[1])}" r="7" fill="var(--blue)"/>`;
+ s.innerHTML=g}
+const u=t=>t>=0?1:0,box=(a,b)=>t=>t>=a&&t<=b?1:0,rng=(a,b,k=1)=>{const r=[];for(let i=a;i<=b;i+=k)r.push(i);return r};
+
+/* konvolüsyon */
+const C=[
+ {n:'Basamak ve yamuk (s.75)',m:u,k:t=>t<-2||t>2?0:t<0?2+t:2,v:[-4,5],y:6.5,h:2.6,a:[[-2,'Örtüşme yok, y = 0'],[0,'Rampaya giriyor, y = t²/2 + 2t + 2'],[2,'Düz kısma girdi, y = 2t + 2'],[99,'Tamamı örtüştü, y = 6']]},
+ {n:'Üstel ve basamak (s.79, a=1)',m:u,k:t=>t<0?0:Math.exp(-t),v:[-2,6],y:1.2,h:1.3,a:[[0,'Örtüşme yok, y = 0'],[99,'Alan doyuma gidiyor, y = 1 − e^(−t)']]},
+ {n:'t² ve darbe (s.81)',m:t=>t>=0&&t<=1?t*t:0,k:box(-1,1),v:[-2.5,3],y:.45,h:1.3,a:[[-1,'Örtüşme yok, y = 0'],[0,'Giriyor, y = (t+1)³/3'],[1,'Tamamı içeride, y = 1/3'],[2,'Çıkıyor, y = 1/3 − (t−1)³/3'],[99,'Örtüşme bitti, y = 0']]},
+ {n:'Darbe ve t (s.78 ödevi)',m:box(0,1),k:t=>t>=0&&t<=2?t:0,v:[-1.5,4],y:1.8,h:2.4,a:[[0,'Örtüşme yok, y = 0'],[1,'Giriyor, y = t²/2'],[2,'Pencere içeride, y = t − 1/2'],[3,'Çıkıyor, y = 2 − (t−1)²/2'],[99,'Örtüşme bitti, y = 0']]},
+ {n:'Darbe ve sin πt (s.84 ödevi)',m:box(0,1),k:t=>t>=0&&t<=1?Math.sin(Math.PI*t):0,v:[-1,3],y:.75,h:1.3,a:[[0,'Örtüşme yok, y = 0'],[1,'Giriyor, y = (1 − cos πt)/π'],[2,'Çıkıyor, y = (1 − cos πt)/π'],[99,'Örtüşme bitti, y = 0']]}];
+const conv=(c,t)=>{const a=c.v[0]-2,b=c.v[1]+2,N=Math.round((b-a)*100),d=.01;let s=0;for(let i=0;i<N;i++){const q=a+(i+.5)*d;s+=c.m(t-q)*c.k(q)}return s*d};
+function lab(p){let last=-1,tab=[],timer=0;const q=i=>$(p+i);q('p').innerHTML=C.map((c,i)=>`<option value="${i}">${c.n}</option>`).join('');
+ const draw=()=>{const c=C[+q('p').value],R=q('t');if(last!==q('p').value){last=q('p').value;R.min=c.v[0];R.max=c.v[1];tab=[];const m=Math.round((c.v[1]-c.v[0])*20);for(let i=0;i<=m;i++)tab.push(conv(c,c.v[0]+i/20))}
+  const t=+R.value,at=v=>{const p=Math.max(0,Math.min(tab.length-1,(v-c.v[0])*20)),i=Math.floor(p+1e-6);return tab[i]+((tab[i+1]??tab[i])-tab[i])*(p-i)},xt=rng(Math.ceil(c.v[0]),c.v[1]);
+  q('to').textContent=fmt(t);
+  plot(p+'1',{x:c.v,y:[0,c.h],xt,s:[{f:q=>c.m(t-q)*c.k(q),fill:'var(--fill)'},{f:c.k,w:3},{f:q=>c.m(t-q),c:'var(--blue)',w:3}],l:[[c.v[0],c.h*.95,'mavi kayan, öbür çizgi sabit, dolgu çarpım','var(--soft)','start']]});
+  plot(p+'2',{x:c.v,y:[0,c.y],xt,s:[{f:at,dash:1,c:'var(--soft)'},{f:at,r:[c.v[0],t],c:'var(--blue)',w:4}],dot:[t,at(t)],l:[[c.v[0],c.y*.93,'y(t) = dolgunun alanı','var(--soft)','start']]});
+  q('say').textContent=c.a.find(r=>t<r[0]||r[0]===99)[1]+'. Şu an y ≈ '+fmt(at(t))+'.'};
+ const stop=()=>{clearInterval(timer);timer=0;q('play').textContent='Oynat'};
+ q('play').onclick=()=>{if(timer)return stop();const R=q('t');if(+R.value>=+R.max)R.value=R.min;q('play').textContent='Durdur';timer=setInterval(()=>{R.value=+R.value+.05;draw();if(+R.value>=+R.max-.001)stop()},45)};
+ q('p').onchange=()=>{stop();draw()};q('t').oninput=draw;
+ return{draw,go(i,t){stop();q('p').value=i;draw();q('t').value=t;draw()}}}
+const L1=lab('c'),L8=lab('v');
+
+/* euler çemberi */
+function du(){const s=$('u0'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const d=+$('ua').value,a=d*Math.PI/180,r=Math.min(W,H)/2-34,x=W/2,y=H/2,c=Math.cos(a),n=Math.sin(a),px=x+r*c,py=y-r*n,k=26;$('uao').textContent=d;
+ const tx=(X,Y,t,f,an)=>`<text x="${X}" y="${Y}" font-size="15" fill="${f}" stroke="var(--panel)" stroke-width="5" paint-order="stroke" text-anchor="${an||'middle'}">${t}</text>`;
+ s.innerHTML=`<path d="M${x-r-18} ${y}H${x+r+18}M${x} ${y-r-18}V${y+r+18}" stroke="var(--soft)"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M${x} ${y}H${px}" stroke="var(--blue)" stroke-width="6"/><path d="M${px} ${y}V${py}" stroke="var(--fill)" stroke-width="6"/><path d="M${x} ${y}L${px} ${py}" stroke="var(--ink)" stroke-width="2.5"/>`
+ +(d>9&&d<360?`<path d="M${x+k} ${y}A${k} ${k} 0 ${d>180?1:0} 0 ${x+k*c} ${y-k*n}" fill="none" stroke="var(--ink)"/>`:'')+`<circle cx="${px}" cy="${py}" r="8" fill="var(--ink)"/>`
+ +(Math.abs(c)>.3?tx((x+px)/2,n>=0?y+20:y-9,'cos θ','var(--ink)'):'')+(Math.abs(n)>.3?tx(px+(c>=0?9:-9),(y+py)/2+5,'sin θ','var(--ink)',c>=0?'start':'end'):'');
+ $('usay').textContent=`e^(jθ) = ${fmt(c)} ${n<-.004?'−':'+'} ${fmt(Math.abs(n))}j. Merkeze uzaklık yine 1.`}
+$('ua').oninput=du;
+
+/* alfabe ve darbe laboratuvarı */
+function dm(){const o={x:[-2.4,2.4],y:[0,1.7]},b={c:'var(--blue)',w:3};plot('m1',{...o,s:[{f:u,...b}],l:[[-.35,.9,'1']]});plot('m2',{...o,s:[{arr:[0,1.35,'1'],c:'var(--blue)'}]});plot('m3',{...o,s:[{f:t=>t<0?0:Math.min(t,1.6),r:[-2.4,1.6],...b}]});
+ plot('m4',{...o,s:[{f:box(-1.1,1.1),...b}],l:[[-1.1,-.5,'−τ/2'],[1.1,-.5,'τ/2'],[-.3,1.15,'1']]});plot('m5',{...o,s:[{f:t=>Math.max(0,1-Math.abs(t)/1.8),...b}],l:[[-1.8,-.5,'−τ'],[1.8,-.5,'τ'],[-.35,1.15,'1']]})}
+function ds(){const k=+$('sk').value,A=+$('sa').value,c=+$('sc').value,w=+$('sw').value,h=k?w:w/2,T=c?`(t ${c>0?'−':'+'} ${Math.abs(c)})`:'t';$('sao').textContent=A;$('sco').textContent=fmt(c);$('swo').textContent=w;
+ plot('s1',{x:[-9,10],y:[0,6],xt:[c-h,c,c+h],s:[{f:t=>k?Math.max(0,A*(1-Math.abs(t-c)/w)):Math.abs(t-c)<=h?A:0,c:'var(--blue)',w:3.5}],l:[[c,A+.35,'yükseklik '+A,'var(--ink)']]});
+ $('ssay').textContent=`${A>1?A:''}${k?'Λ':'Π'}(${T}/${w}). Merkez ${fmt(c)}, iki yana ${fmt(h)} birim: ${fmt(c-h)} ile ${fmt(c+h)} arası.`}
+for(const i of['sk','sa','sc','sw'])$(i).oninput=ds;
+
+/* katla ve ötele */
+function dk(){const t=+$('kt').value,h=q=>q>=0&&q<=2?2-q:0;$('kto').textContent=fmt(t);
+ plot('k1',{x:[-5.6,4.6],y:[0,2.9],xt:rng(-5,4),s:[{f:h,dash:1,c:'var(--soft)',w:2.5},{f:q=>h(t-q),c:'var(--blue)',w:3.5}],l:[[-5.6,2.7,'kesikli h(τ), mavi h(t−τ)','var(--soft)','start']]});
+ $('ksay').textContent=(t?'':'Yalnızca katlanmış hali. ')+`h'nin 0 noktası τ = ${fmt(t)} konumunda, 2 noktası τ = ${fmt(t-2)} konumunda.`}
+$('kt').oninput=dk;
+
+/* frekans ara */
+const sg=t=>Math.cos(3*t)*Math.exp(-t*t/6),SX=w=>Math.sqrt(6*Math.PI)/2*(Math.exp(-1.5*(w-3)**2)+Math.exp(-1.5*(w+3)**2));
+function dq(){const w=+$('qw').value,v=SX(w),p=t=>sg(t)*Math.cos(w*t);$('qwo').textContent=fmt(w);
+ plot('q1',{x:[-6,6],y:[-1.15,1.15],s:[{f:p,fill:'var(--fill)'},{f:sg,dash:1,c:'var(--soft)'},{f:p,c:'var(--blue)',w:2.5}]});
+ plot('q2',{x:[0,6],y:[0,2.7],xt:rng(0,6),s:[{f:SX,c:'var(--blue)',w:3}],dot:[w,v]});
+ $('qsay').textContent=(Math.abs(w-3)<.35?'İki dalga birlikte inip çıkıyor, çarpım neredeyse hep artı.':v>.1?'Dalgalar kısmen uyuşuyor.':'Artı ve eksi alanlar birbirini götürüyor.')+' Net alan ≈ '+fmt(v)+'.'}
+$('qw').oninput=dq;
+
+/* fark denklemi tablosu */
+const f3=v=>String(+v.toFixed(3)).replace('-','−');
+function dr(){const[a,b,K,y0]=['ra','rb','rk','ry'].map(i=>+$(i).value.replace(',','.').replace('−','-')),e=$('rt');if([a,b,K,y0].some(v=>!isFinite(v))){e.textContent='Dört kutuya da sayı yaz.';return}
+ let y=y0,r='<table><tr><th>n</th><th>a·önceki + giriş</th><th>y[n]</th><th>Formül</th></tr>';const es=Math.abs(a-b)<1e-9;
+ for(let n=0;n<6;n++){const p=y,g=K*b**n;y=a*p+g;const f=y0*a**(n+1)+(es?K*(n+1)*a**n:K*(b**(n+1)-a**(n+1))/(b-a));r+=`<tr><td>${n}</td><td>${f3(a)}·(${f3(p)}) + (${f3(g)})</td><td><b>${f3(y)}</b></td><td>${f3(f)}</td></tr>`}
+ e.innerHTML=r+'</table>'+(es?'<p class="cap">a = b olunca paydada 0 çıkar. Formül yerine K(n+1)aⁿ kullanıldı.</p>':'')}
+for(const i of['ra','rb','rk','ry'])$(i).oninput=dr;
+
+/* çözümleri adım adım aç */
+const btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b};
+for(const o of all('details .st')){const li=[...o.children],r=document.createElement('div');let k=1;r.className='row';
+ const sh=()=>{li.forEach((x,i)=>x.hidden=i>=k);r.hidden=k>=li.length;n.textContent=`Sonraki adım (${k}/${li.length})`;if(r.contains(document.activeElement)&&r.hidden)o.parentElement.firstElementChild.focus({preventScroll:true})};
+ const n=btn('',()=>{k++;sh()});r.append(n,btn('Hepsini göster',()=>{k=li.length;sh()}));o.after(r);sh()}
+const jump=(b,id)=>{if(innerWidth>800)return;const e=$(id);let k=e.querySelector('.back');if(!k){k=btn('Adıma geri dön');k.className='back';e.append(k)}k.onclick=()=>b.scrollIntoView({block:'center'});e.scrollIntoView({block:'start'})};
+for(const b of all('[data-c]'))b.onclick=()=>{L8.go(...b.dataset.c.split(','));jump(b,'vlab')};
+for(const b of all('[data-x]'))b.onclick=()=>{b.dataset.x.split(',').forEach((v,k)=>$(['ta','tb','tA','tB'][k]).value=v);dt();jump(b,'tlab')};
+
+/* periyot */
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function dp(){const a=+$('pa').value,b=+$('pb').value,g=gcd(a,b),L=a*b/g;$('pao').textContent=a;$('pbo').textContent=b;
+ plot('p1',{x:[0,2*L],y:[-2.2,2.6],xt:[0,L,2*L],s:[{f:t=>2.2,r:[0,L],fill:'var(--tint)'},{f:t=>-2.2,r:[0,L],fill:'var(--tint)'},{f:t=>Math.cos(2*Math.PI*t/a)+Math.sin(2*Math.PI*t/b),c:'var(--blue)',w:2.5}],l:[[L/2,2.3,'bir periyot','var(--ink)']]});
+ $('psay').textContent=`T₁/T₂ = ${a/g}/${b/g}. T = ${b/g}·${a} = ${L}.`}
+$('pa').oninput=$('pb').oninput=dp;
+
+/* çift tek */
+const E=[['Birim basamak u(t)',u,1.3],['0–1 arası darbe',box(0,1),1.3],['e^(−t) u(t)',t=>t<0?0:Math.exp(-t),1.3],['t² + t',t=>t*t+t,7],['cos t + sin t',t=>Math.cos(t)+Math.sin(t),1.6]];
+$('es').innerHTML=E.map((e,i)=>`<option value="${i}">${e[0]}</option>`).join('');
+function de(){const[,f,m]=E[+$('es').value],o={x:[-2.5,2.5],y:[-m,m],xt:[-2,-1,1,2]};plot('e1',{...o,s:[{f,w:3}]});plot('e2',{...o,s:[{f:t=>(f(t)+f(-t))/2,c:'var(--blue)',w:3}]});plot('e3',{...o,s:[{f:t=>(f(t)-f(-t))/2,c:'var(--blue)',w:3}]})}
+$('es').onchange=de;
+
+/* dönüşüm */
+const x0=t=>t<0||t>2?0:t<1?3*t:3;
+function dt(){let a=+$('ta').value,b=+$('tb').value,A=+$('tA').value,B=+$('tB').value;for(const[i,v]of[['ta',a],['tb',b],['tA',A],['tB',B]])$(i+'o').textContent=fmt(v);
+ if(!a){$('tsay').textContent='a = 0 olursa zaman kaybolur, sinyal sabit kalır. Başka bir a seç.'}
+ else{const k=b/a,p=[];if(a<0)p.push('aynala');if(Math.abs(a)>1)p.push(fmt(Math.abs(a))+' kat sıkıştır');if(Math.abs(a)<1)p.push(fmt(1/Math.abs(a))+' kat genişlet');if(k)p.push(fmt(Math.abs(k))+(k>0?' sola':' sağa')+' kaydır');if(A!==1)p.push('genliği '+fmt(A)+' ile çarp');if(B)p.push(fmt(Math.abs(B))+(B>0?' yukarı':' aşağı')+' taşı');
+ const c=[0,1,2].map(q=>(q-b)/a);$('tsay').textContent=(p.length?'Sırayla: '+p.join(', ')+'. ':'Değişiklik yok. ')+'Köşeler 0; 1; 2 → '+c.map(fmt).join('; ')+'.'}
+ const m=Math.max(6,Math.abs(b/(a||1))+Math.abs(2/(a||1))+1),st=m>10?4:m>6?2:1;
+ plot('t1',{x:[-m,m],y:[-9.5,9.5],xt:rng(-Math.floor(m/st)*st,m,st),yt:[-6,-3,3,6],s:[{f:x0,dash:1,c:'var(--soft)'},{f:t=>A*x0(a*t+b)+B,c:'var(--blue)',w:3.5}]})}
+for(const i of['ta','tb','tA','tB'])$(i).oninput=dt;
+
+/* ayrık konvolüsyon */
+const nums=s=>s.split(/[,;\s]+/).filter(Boolean).map(Number);
+function dd(){const x=nums($('dx').value),h=nums($('dh').value),a=parseInt($('dxs').value),b=parseInt($('dhs').value);
+ if(!x.length||!h.length||[...x,...h,a,b].some(v=>!isFinite(v))||x.length>8||h.length>8){$('dt').textContent='1 ile 8 arasında sayı yaz, virgülle ayır (ondalık için nokta). Başlangıç tamsayı olmalı.';return}
+ const L=x.length+h.length-1,y=Array(L).fill(0);let r='<table class="num"><tr><td>n</td>'+y.map((_,i)=>`<td>${fmt(a+b+i)}</td>`).join('')+'</tr>';
+ h.forEach((hv,i)=>{r+=`<tr><td>h[${fmt(b+i)}]·x</td>`+y.map((_,n)=>{const v=x[n-i];if(v===undefined)return'<td></td>';y[n]+=v*hv;return`<td>${fmt(v*hv)}</td>`}).join('')+'</tr>'});
+ $('dt').innerHTML=r+'<tr><td>y[n]</td>'+y.map(v=>`<td>${fmt(v)}</td>`).join('')+'</tr></table>';
+ const lo=Math.min(0,...y),hi=Math.max(0,...y),p=(hi-lo||1)*.2;plot('d1s',{x:[Math.min(0,a+b)-1,Math.max(0,a+b+L)+.5],y:[lo<0?lo-p:0,hi+p],xt:y.map((_,i)=>a+b+i),s:[{stem:y.map((v,i)=>[a+b+i,v]),c:'var(--blue)'}]})}
+for(const i of['dx','dh','dxs','dhs'])$(i).oninput=dd;
+
+/* fourier ve filtre */
+function df(){const a=+$('fa').value;$('fao').textContent=fmt(a);plot('f1',{x:[-4,4],y:[0,1.3],xt:[-a,a],s:[{f:box(-a,a),w:3}]});const z=Math.PI/a;
+ plot('f2',{x:[-14,14],y:[-1.5,6.3],xt:[-10,-5,5,10],s:[{f:w=>Math.abs(w)<1e-6?2*a:2*Math.sin(a*w)/w,c:'var(--blue)',w:3}],l:[[.6,2*a,'2a = '+fmt(2*a),'var(--ink)','start']]});$('fsay').textContent=`İlk sıfır ω = π/a ≈ ${fmt(z)}. Tepe, darbenin alanı: ${fmt(2*a)}.`}
+$('fa').oninput=df;
+const sn=a=>t=>Math.abs(t)<1e-6?a/Math.PI:Math.sin(a*t)/(Math.PI*t);
+function dl(){const a=+$('la').value,c=+$('lc').value,m=Math.min(a,c);$('lao').textContent=fmt(a);$('lco').textContent=fmt(c);
+ plot('l1',{x:[-9,9],y:[0,1.4],xt:[-8,-4,4,8],s:[{f:t=>1,r:[-m,m],fill:'var(--fill)'},{f:box(-a,a),w:3},{f:w=>Math.abs(w)<=c?1.15:0,c:'var(--blue)',dash:1,w:2.5}]});
+ plot('l2',{x:[-5,5],y:[-.7,2.8],xt:[-4,-2,2,4],s:[{f:sn(a),dash:1,c:'var(--soft)'},{f:sn(m),c:'var(--blue)',w:3.5}]});
+ $('lsay').textContent=a<=c?`a ≤ ω_c: hepsi geçer, çıkış girişin aynısı: sin(${fmt(a)}t)/πt.`:`a > ω_c: fazlası kesilir, y = sin(${fmt(c)}t)/πt. Tepe alçaldı, dalga genişledi.`}
+$('la').oninput=$('lc').oninput=dl;
+
+/* sistem oyunu: lineer, değişmez, nedensel, kararlı */
+const R=String.raw,G=[
+[R`y(t)=x^2(t)`,0,1,1,1,'Kare lineerliği bozar.'],[R`y(t)=t\,x(t)`,1,0,1,0,'t katsayısı zamanla değiştirir, x=1 için çıkış t büyür.'],[R`y[n]=x[n-2]`,1,1,1,1,'Saf gecikme, dört özelliği de sağlar.'],[R`y[n]=2x[n]+3`,0,1,1,1,'Sıfır girişe 3 verir, lineer değil.'],[R`y[n]=x[-n]`,1,0,0,1,'y[−4]=x[4] gelecektir. Ayna, ötelemeyi ters yöne çevirir.'],[R`y(t)=x(2t)`,1,0,0,1,'y(1)=x(2) gelecektir. 2 öteleme çıkışta 1 olur.'],[R`y(t)=\int_{-\infty}^t x(\tau)d\tau`,1,1,1,0,'u(t) girince rampa çıkar, kararsız.'],[R`y(t)=x(t)\cos(t+1)`,1,0,1,1,'cos yalnızca katsayı: nedensel ama zamanla değişir.'],[R`y(t)=e^{x(t)}`,0,1,1,1,'|x|<B ise çıkış e^B altında.'],[R`y[n]=2x^2[n+1]`,0,1,0,1,'n+1 gelecektir, kare lineer değildir.'],[R`y[n]=2n\,x[n]`,1,0,1,0,'n katsayısı hem değiştirir hem büyütür.'],[R`y(t)=\frac{x(t)}{1+x(t-1)}`,0,1,1,0,'x=−1 olursa payda 0.'],[R`y(t)=x(t+1)+2x(t)-3x(t-1)`,1,1,0,1,'x(t+1) gelecektir.'],[R`y'(t)+3y(t)=x(t)`,1,1,1,1,'Sabit katsayılı, başlangıç koşulu sıfır ve sistem nedensel kabul edilir: h=e^(−3t)u(t).'],[R`y(t)=\sin[x(t)]`,0,1,1,1,'sin çıkışı ±1 ile sınırlar ama lineer değildir.'],[R`y[n]=x[1-n]`,1,0,0,1,'y[0]=x[1] gelecektir.']];
+const PN=['Lineer','Zamanla değişmez','Nedensel','Kararlı'];let gi=S.gi||0,ans=[];
+function dg(){ans=[];const g=G[gi];$('gs').innerHTML='';const sp=document.createElement('div');sp.textContent='$$'+g[0]+'$$';$('gs').append(sp);tex(sp);
+ $('gb').innerHTML=PN.map((p,i)=>`<div class="row" style="align-items:center"><span style="flex:1 1 9em">${p} mi?</span><button data-i="${i}" data-v="1" aria-pressed="false">Evet</button><button data-i="${i}" data-v="0" aria-pressed="false">Hayır</button></div>`).join('');$('gw').textContent='';gk()}
+const gk=()=>{$('gk').textContent=`Sistem ${gi+1} / ${G.length}. Dördünü birden bildiğin: ${Object.keys(S.g).length}`};
+$('gb').onclick=e=>{const b=e.target.closest('button');if(!b)return;ans[b.dataset.i]=+b.dataset.v;all(`button[data-i="${b.dataset.i}"]`,$('gb')).forEach(q=>q.setAttribute('aria-pressed',q===b))};
+$('gc').onclick=()=>{const g=G[gi];if([0,1,2,3].some(i=>ans[i]===undefined)){$('gw').textContent='Önce dört soruyu da yanıtla.';return}
+ const bad=PN.filter((_,i)=>ans[i]!==g[i+1]);if(!bad.length){S.g[gi]=1;save()}gk();$('gw').textContent=(bad.length?'Yanlış olan: '+bad.join(', ')+'. ':'Dördü de doğru. ')+g[5]};
+$('gn').onclick=()=>{gi=(gi+1)%G.length;S.gi=gi;save();dg()};
+
+/* testler, ilerleme */
+const L=all('.lesson');
+$('nav').innerHTML='<a href="#plan">Plan</a>'+L.map((l,i)=>`<a href="#${l.id}">${l.id.slice(1)}. ${l.dataset.t}</a>`).join('')+'<a href="#formul">Formüller</a><a href="#sinav">Sınav</a>';
+all('.q').forEach(q=>{const k=q.dataset.k,bs=all('button',q),pick=i=>{q.classList.add('done');bs.forEach((b,j)=>{b.classList.toggle('yes',j===+q.dataset.a);b.classList.toggle('no',j===i&&j!==+q.dataset.a)})};if(k in S.q)pick(S.q[k]);bs.forEach((b,i)=>b.onclick=()=>{S.q[k]=i;save();pick(i);prog()})});
+L.forEach(l=>{const b=document.createElement('button');b.style.marginTop='24px';b.onclick=()=>{S.done[l.id]=!S.done[l.id];save();prog()};l.dataset.b=1;l.firstElementChild.append(b);l._b=b});
+function prog(){let n=0;for(const l of L){const d=!!S.done[l.id];n+=d;l._b.setAttribute('aria-pressed',d);l._b.textContent=d?'Bitirildi':'Bu dersi bitirdim';$('nav').querySelector(`[href="#${l.id}"]`).classList.toggle('ok',d)}
+ const Q=all('.q'),ok=Q.filter(q=>S.q[q.dataset.k]===+q.dataset.a).length;$('prog').innerHTML=`<b>${n} / ${L.length} ders bitti.</b> Testlerde ${ok} / ${Q.length} doğru. İlerlemen bu tarayıcıda saklanır.`}
+prog();tex(document.body);dg();
+const draw=()=>{L1.draw();L8.draw();du();dm();ds();dk();dq();dp();de();dt();dd();df();dl()};draw();dr();
+let wid=document.body.clientWidth;const ro=new ResizeObserver(()=>{const w=document.body.clientWidth;if(w!==wid){wid=w;draw()}});ro.observe(document.body);
+}</script>
+</body></html>
